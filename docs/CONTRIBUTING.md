@@ -91,8 +91,11 @@ Root folder: `webmethods-bpms-academy/`
   - `build_diagrams.js` — writes assets/diagrams/*.svg from js/diagrams.js
   - `agent_scan.py` — Python version of the scan
   - `verify_official.py` — fetches every official IBM page behind the v3.1 content and confirms the supporting sentence is still there (`python3 tools/verify_official.py`)
+  - `merge_knowledge_bilingual.mjs` — one-shot merge of EN + ZH knowledge into bilingual `js/knowledge.js`
   - `make_synthetic.py`
 - `tests/`
+  - `check_bilingual_kb.mjs` — every knowledge family/topic fact has matching `en`/`zh`
+  - `run_for_real_verify.py` — Run-it-for-real file cross-check (no IBM entitlement)
   - `smoke_test.py` — headless browser check of every section
 
 </details>
@@ -136,9 +139,9 @@ All text lives in `js/content.js` in one `window.ACADEMY` object, so content cha
   Shape: `[title, url][]`\
   Rendered in: Market → Sources
 
-The knowledge base lives in `js/knowledge.js` as `window.KNOWLEDGE`: `family` (`[component, role][]`), `topics` (`{ id, title, summary, facts[], practice, sources: number[] }[]`), `glossary`, `quiz` and numbered `sources`. Its glossary terms, quiz questions and sources are merged into the main course automatically.
+The knowledge base lives in `js/knowledge.js` as `window.KNOWLEDGE`. **Family rows and topic text are bilingual in one place:** `family` is `{ name: { en, zh }, role: { en, zh } }[]`, and each topic is `{ id, title: { en, zh }, summary: { en, zh }, facts: { en, zh }[], practice: { en, zh }, sources: number[], reviewed?, image?, official? }`. A short resolver at the end of the file picks `en` or `zh` from `window.LANG` (the language toggle reloads the page). Do **not** put topic translations in `js/zh/guides.js` any more. `glossary`, `quiz` and numbered `sources` stay English in this file (Chinese for those still comes from the zh overlays). Glossary terms, quiz questions and sources are merged into the main course automatically.
 
-Rules for content: cite a public source for every factual claim, keep dates absolute (e.g. "Oct 2027", not "next year"), and never add customer names, revenue figures or non-public material.
+Rules for content: cite a public source for every factual claim, keep dates absolute (e.g. "Oct 2027", not "next year"), never add customer names, revenue figures or non-public material, and always fill both `en` and `zh` for every new fact. Run `node tests/check_bilingual_kb.mjs` before opening a PR that touches knowledge text.
 
 </details>
 
@@ -148,12 +151,14 @@ Rules for content: cite a public source for every factual claim, keep dates abso
 ```bash
 pip install playwright
 playwright install chromium
+node tests/check_bilingual_kb.mjs
+python3 tests/run_for_real_verify.py
 python3 tests/smoke_test.py
 ```
 
-GitHub Actions runs the same test (`.github/workflows/smoke-test.yml`) on every pull request and every push to `main`. Turn on branch protection for `main` (require the `smoke` check) so that a failing change cannot be merged. 
+GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on every pull request and every push to `main`. Turn on branch protection for `main` (require the `smoke` check) so that a failing change cannot be merged.
 
-**What the test checks.** It serves the site locally, opens every section at phone width (390 × 844), and checks the IBM webMethods title, knowledge counter, family table and cited knowledge topics, the beginner path, every how-to guide, the demo script and the hands-on lab with its progress tracker, troubleshooting search and filters, a role self-check and the class agenda, exercises the Start-here interactions, runs the simulator to completion and the Agent Scan Lab on the synthetic sample, checks that `read.html` has five diagrams, a complete quiz and answer key and all sections filled, checks the phone guide, the sections menu, Previous/Next on every section, back to top, no horizontal overflow at 360 px in any section, and that the manifest icons and service worker exist, and fails on any JavaScript error.
+**What the gates check.** `check_bilingual_kb.mjs` asserts every knowledge topic/family row has matching `en`/`zh` text. `run_for_real_verify.py` cross-checks the Process Engine track files (compose, env, config, scripts, READMEs, not-verified lists) without an IBM entitlement, and runs `docker compose config` when Docker is present. The Playwright smoke test serves the site locally, opens every section at phone width (390 × 844), and checks the IBM webMethods title, knowledge counter, family table and cited knowledge topics, the beginner path, every how-to guide, the demo script and the hands-on lab with its progress tracker, troubleshooting search and filters, a role self-check and the class agenda, exercises the Start-here interactions, runs the simulator to completion and the Agent Scan Lab on the synthetic sample, checks that `read.html` has five diagrams, a complete quiz and answer key and all sections filled, checks the phone guide, the sections menu, Previous/Next on every section, back to top, no horizontal overflow at 360 px in any section, and that the manifest icons and service worker exist, and fails on any JavaScript error.
 
 </details>
 

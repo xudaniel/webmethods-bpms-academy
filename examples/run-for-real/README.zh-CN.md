@@ -28,6 +28,7 @@
 - 没有设 `DCC_BIN` 的 `scripts/dcc.sh`：打印三条命令，以 2 退出。
 - `scripts/render-config.sh`：生成 `config/application.properties`，没有残留占位符。
 - 每个脚本都通过 `sh -n`。`docker-compose.yml` 和 `helm/values-sketch.yaml` 能被解析为 YAML。sketch 里折叠写法的建主题脚本，展开后是两条独立的 `runUMTool.sh` 命令。
+- CI 每次 PR 跑 `python3 tests/run_for_real_verify.py`：不需要 IBM 授权，交叉核对产品代码、镜像名、库名、主题和「没有核实的事」是否仍对齐。
 
 📄 **和出处一致**（2026 年 11 月 29 日读过）：镜像名、端口、授权登录和 4 GB 内存（IS 12.1 Docker 指南、UM 12.1 容器页）；`SAG_IS_LICENSE_FILE`、`SAG_IS_CONFIG_PROPERTIES`、`SAG_IS_ADMIN_PASSWORD`（12.1 环境变量页）；组件名和 Archive 的规则（Installer 12.1）；`-d pgsql`、`-v latest`、`-pc`（DCC 命令，11.1）；`WmPRT` 是安装的，不是部署的（Deployer 12.1）；Shared Durable 连接工厂 `local_um` 和主题 ACL（[Process Engine 12.1](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-universal-messaging)）；`peproperty.watt.prt.externalcluster`、`optimizeBrokerURL`、`uploadMetadata`（[Process Engine 12.1 模板表](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=cmpe-configuring-process-engine-properties-using-msr-configuration-variables-template)）；产品代码、DCC 命令、主题和 CSQ 规则（helm 示例）。
 

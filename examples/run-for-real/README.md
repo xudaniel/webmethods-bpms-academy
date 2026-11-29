@@ -92,6 +92,8 @@ How to build the image: the chart points at its utilities `image-creator-using-a
 | `helm/values-sketch.yaml` | The process-engine values, filled for these database names. A sketch, not a chart |
 | `.env.example` | Image names and the local password |
 
+CI runs `python3 tests/run_for_real_verify.py` on every pull request. It needs no IBM entitlement: it checks that product codes, image names, databases, topics and the "not verified" lists stay aligned across these files, runs `bash -n` on the scripts, and runs `docker compose --profile engine config` when Docker is installed.
+
 `postgres:16` is a choice of this example. IBM does not publish that image and does not state that tag.
 
 ## Steps

@@ -134,9 +134,8 @@
     if (m && m[1] === m[2]) award("quiz");
   }, 30));
 
-  // Did you know?
-  // In Chinese, facts come from the translated knowledge base; until it exists, hide the box
-  const K = ZF && !window.ZH.knowledge ? null : window.KNOWLEDGE;
+  // Did you know? Facts are bilingual in js/knowledge.js (resolved for LANG).
+  const K = window.KNOWLEDGE;
   if (!K && $("dyk")) $("dyk").hidden = true;
   if (K && $("dyk-text")) {
     const pool = []; K.topics.forEach((t) => t.facts.forEach((f) => pool.push([t.id, t.title, f])));
