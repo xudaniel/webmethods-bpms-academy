@@ -6,6 +6,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- 📝 **Audit log, Section 3:** `docs/link-audit-2026-11-29.txt` adds 87 more old → IBM page pairs found while fixing the same dead links in the author's notes, the 4 sources with no IBM equivalent, and the upstream helm-charts report (IBM/webmethods-helm-charts#124).
 - ✅ **Run it for real: verification status** (`run.html`, `examples/run-for-real/`, English and 中文). A "Last checked: 29 Nov 2026" card marks each claim as ✅ ran it, 📄 matches the cited page, or ❓ not verified. Ran without an IBM entitlement: PostgreSQL with `db/init.sql` (three databases, UTF8), the denied UM pull, `dcc.sh`, `render-config.sh`, `up.sh`'s failure path, and shell and YAML parsing. All 24 cited links were opened in a browser.
 - **Enabling a process without My webMethods** is now described as IBM documents it: Designer can enable a version during build and upload, and Monitor has the service `pub.monitor.process.modelControl:changeModelEnabled` (Monitor 12.1). The page used to say enabling always needs My webMethods Server. Neither route was run.
 - `local_um` and Shared Durable are now cited to the Process Engine 12.1 procedure, and the three `peproperty.watt.prt.*` keys to the Process Engine 12.1 template table.
