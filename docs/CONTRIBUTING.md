@@ -180,6 +180,8 @@ GitHub Actions runs the same test (`.github/workflows/smoke-test.yml`) on every 
 - [x] Module on moving webMethods Business Rules to IBM ODM decision services (knowledge topic)
 - [ ] Agent Scan Lab: adjustable thresholds and CSV export
 
+**Done in v3.0.1:** English is the official default language on every page, with 中文 one tap away (#117); the 11.1 fact cites IBM's own lifecycle page.
+
 **Done in v3.0.0:** *Run it for real* (`run.html`, `examples/run-for-real/`): a cited path from the simulator to a BPM 12.1 Process Engine; the README shortened to one screen, with the long guide, contributor notes and sources moved to `docs/`.
 
 **Done in v2.7.0:** *BPMS Quest* (`play.html`), a six-level game course in one offline file with stars and a certificate; hands-on tools in ten knowledge topics (join lab, task life cycle, vote calculator, Code Engine picker, CSV import lab, resubmit lab, support timeline, invoice matcher, archive-run explainer, version-enabled check, task-rule game) and guess-first questions; quiz answers spread evenly over all four positions; call activity and boundary event facts follow the documentation wording.
