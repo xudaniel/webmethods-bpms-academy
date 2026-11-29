@@ -1,5 +1,7 @@
 #!/bin/sh
 # Create the two JMS topics the Process Engine example creates.
+# The two commands run separately on purpose: in the helm example they sit in one
+# YAML folded block and only the first runs (IBM/webmethods-helm-charts#115).
 # Command and flags are copied from IBM/webmethods-helm-charts
 # microservicesruntime/examples/process-engine/values.yaml
 # (job deploy-pe-assets-to-um, image sagcr.azurecr.io/universalmessaging-tools:10.15).
@@ -19,5 +21,5 @@ for topic in PEBroadcastTopic PERestartTopic; do
 done
 echo "Topics requested: PEBroadcastTopic, PERestartTopic."
 echo "A Shared Durable connection factory named local_um is still a manual step."
-echo "That name is in the 11.1 'Configuring Process Engine for Universal Messaging' page."
-echo "The 12.1 overview says to create a connection factory and does not repeat the name."
+echo "Type Shared Durable, name local_um: Process Engine 12.1, 'Configuring Process Engine"
+echo "for Universal Messaging'. Enterprise Manager > Realms > umserver > JNDI tab."
