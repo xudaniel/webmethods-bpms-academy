@@ -41,6 +41,7 @@ python3 -m http.server 8000
 - `kit.html` — 不插电课堂套件：棋盘、卡片、审计日志表和主持人说明（打印用）
 - `play.html` — BPMS 闯关：独立的六关小游戏课程（单个文件，可离线，中英文）
 - `run.html` — 在真引擎上跑：真正的 Process Engine 这条课程页（中英文）
+- `upgrade.html` — 升级规划，10.15 → 12.1：倒计时、准备度自查和升级步骤，只用 IBM 官方页面（中英文）；数据在 `js/upgrade-data.js`，渲染在 `js/upgrade.js`，页面文字在 `js/zh/upgrade.js`
 - `README.md` — 英文说明
 - `README.zh-CN.md` — 中文说明（本文件）
 - `CHANGELOG.md` — 版本更新日志
@@ -86,6 +87,7 @@ python3 -m http.server 8000
 - `tools/`
   - `build_diagrams.js` — 由 js/diagrams.js 生成 assets/diagrams/*.svg
   - `agent_scan.py` — 扫描方法的 Python 版本
+  - `verify_official.py` — 逐个打开 v3.1 内容所依据的 IBM 官方页面，确认支撑它的原文还在（`python3 tools/verify_official.py`）
   - `make_synthetic.py`
 - `tests/`
   - `smoke_test.py` — 用无头浏览器检查每个栏目
@@ -174,6 +176,8 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 - [x] 网站界面中文版（#68）
 - [x] 从 webMethods Business Rules 迁移到 IBM ODM 决策服务的模块（知识库主题）
 - [ ] 扫描实验室：可调整门槛，可导出 CSV
+
+**v3.1.0 已完成：** 升级规划（`upgrade.html`），以及补丁、用户和登录、容器、高可用和备份四个知识主题，全部来自 IBM 官方页面；`tools/verify_official.py` 可以复核。
 
 **v3.0.2 已完成：** 所有文档链接都换成核对过的 IBM 页面，事实也按这些页面重新核对（#120；日志见 `docs/link-audit-2026-11-29.txt`）。
 

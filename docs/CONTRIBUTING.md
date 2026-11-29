@@ -42,6 +42,7 @@ Root folder: `webmethods-bpms-academy/`
 - `kit.html` — unplugged classroom kit: board, cards, audit log sheet and facilitator notes (print)
 - `play.html` — BPMS Quest: a self-contained six-level game course (one file, works offline, EN + 中文)
 - `run.html` — Run it for real: the course page for a real Process Engine (EN + 中文)
+- `upgrade.html` — Upgrade planner, 10.15 → 12.1: countdown, readiness check and steps from official IBM pages only (EN + 中文); data in `js/upgrade-data.js`, rendering in `js/upgrade.js`, page text in `js/zh/upgrade.js`
 - `README.md` — English README
 - `README.zh-CN.md` — Chinese README (中文说明)
 - `CHANGELOG.md` — release history
@@ -89,6 +90,7 @@ Root folder: `webmethods-bpms-academy/`
 - `tools/`
   - `build_diagrams.js` — writes assets/diagrams/*.svg from js/diagrams.js
   - `agent_scan.py` — Python version of the scan
+  - `verify_official.py` — fetches every official IBM page behind the v3.1 content and confirms the supporting sentence is still there (`python3 tools/verify_official.py`)
   - `make_synthetic.py`
 - `tests/`
   - `smoke_test.py` — headless browser check of every section
@@ -179,6 +181,8 @@ GitHub Actions runs the same test (`.github/workflows/smoke-test.yml`) on every 
 - [x] Chinese user interface (#68)
 - [x] Module on moving webMethods Business Rules to IBM ODM decision services (knowledge topic)
 - [ ] Agent Scan Lab: adjustable thresholds and CSV export
+
+**Done in v3.1.0:** an upgrade planner (`upgrade.html`) and four knowledge topics on patching, users and sign-on, containers, and high availability and backup, all from official IBM pages; `tools/verify_official.py` re-checks them.
 
 **Done in v3.0.2:** every documentation link points to a verified IBM page, and the facts were re-checked against those pages (#120; log in `docs/link-audit-2026-11-29.txt`).
 

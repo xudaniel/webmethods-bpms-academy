@@ -538,6 +538,7 @@ a.tile { display: block; text-decoration: none; color: inherit; }
 .up-questions input { margin-top: .3rem; flex: 0 0 auto; width: 1.1rem; height: 1.1rem; }
 .up-phase { margin: 1.1rem 0 .3rem; font-size: 1rem; color: var(--primary-dark); }
 .up-step.done strong { text-decoration: line-through; color: var(--muted); }
+.upgrade-page main p, .upgrade-page main li { overflow-wrap: anywhere; }
 #up-plan li { border-left: 3px solid var(--primary); padding-left: .6rem; }
 @media print {
   .upgrade-page #up-print, .upgrade-page #up-reset, .upgrade-page .up-questions, .upgrade-page .lang-toggle { display: none !important; }

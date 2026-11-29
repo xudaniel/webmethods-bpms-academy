@@ -11,7 +11,7 @@
     "run.what.note": "Daniel Yuanpeng Xu 的独立学习资源。不是 IBM 官方网站，未获 IBM 或 Software AG 背书。只用公开资料。某一步对不上公开页面时，文中会写明。本仓库没有拉取这些镜像。",
     "run.pre.h": "前提",
     "run.pre.1": "一份 IBM 授权。12.1 Docker 指南写明，没有授权时拉取会被拒绝。密钥在 myibm.ibm.com → Container Software &amp; Entitlement Keys 创建。",
-    "run.pre.2": "Microservices Runtime 许可证文件。Docker 从 <code>SAG_IS_LICENSE_FILE</code> 读取。Helm chart 也要求同一份密钥，除非镜像里已经带了。",
+    "run.pre.2": "Microservices Runtime 许可证文件（如果你的环境仍然用它）。Docker 从 <code>SAG_IS_LICENSE_FILE</code> 读取；Helm chart 也要求同一份密钥，除非镜像里已经带了。IBM 的 12.1 页面 <a href=\"https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-microservices-runtime-vs-integration-server\">Microservices Runtime vs Integration Server</a> 写明，许可证密钥不适用于 webMethods 12.1 产品，以后的补丁或版本可能重新引入。",
     "run.pre.3": "Docker。12.1 指南要求主机至少 4 GB 内存。",
     "run.pre.4": "IBM webMethods 安装里的 Database Component Configurator（<code>dbConfigurator.sh</code>）。公开的 MSR 镜像里没有核实到这个程序。",
     "run.steps.h": "步骤",

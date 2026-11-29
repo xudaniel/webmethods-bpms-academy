@@ -13,6 +13,7 @@ The short [README](../README.md) links here. Everything below is the previous RE
 - 🛠️ **Fix a problem**: 16 searchable symptoms → [Troubleshooting](https://xudaniel.github.io/webmethods-bpms-academy/#trouble)
 - 🎲 **Teach without laptops**: print a board and cards and play the engine around a table → [Classroom kit](https://xudaniel.github.io/webmethods-bpms-academy/kit.html)
 - 🎮 **Play it**: follow one purchase order through six levels in 15 minutes, earn stars and a certificate → [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html)
+- ⏳ **Plan the upgrade**: 10.15 support ends 31 Oct 2027; a countdown, a readiness check and IBM's upgrade steps, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
 - 🌐 **Read it in Chinese** → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 
 <details>
@@ -22,6 +23,7 @@ The short [README](../README.md) links here. Everything below is the previous RE
 - 📦 **Follow one story**: Mia's $1,200 laptop request travels through the whole course with Sam (manager), Priya (analyst), Leo (developer) and Omar (operations); each section shows the next moment and where her request is now → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **Know nothing? Take the 10-minute course**: five 2-minute steps (what a BPMS is, who does each step, the IBM webMethods parts, drawing to running, why it matters for AI agents), one picture each, then three quick checks → [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
 - 🧱 **Learn the fundamentals first**: seven 2-minute lessons (process vs instance, who does each step, five BPMN shapes, rules vs process, tasks, the engine and audit trail, drawing to running), each with a picture and one question → [Basics 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
+- ⏳ **Plan the upgrade**: 10.15 support ends 31 Oct 2027; a countdown, a readiness check and IBM's upgrade steps, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
 - 🌐 **Read it in Chinese**: tap **中文** in the header (or open `?lang=zh`). English is the official language and always opens first; 中文 is one tap away, and your choice is remembered on your device. The whole site is translated: every course section, diagrams, games and quizzes, the reading version and both executive briefs → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 - 🌱 **Understand every word**: tap any underlined term (BPMN, IS, MWS, Hot Deploy…) for a one-line plain-English explanation, and switch on **Beginner mode** to see only the 17 sections you need first → Everywhere
 - 🗺️ **See the whole product in one picture**, from model to audit trail, and tap any box to jump to its guide → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
@@ -94,7 +96,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **Six hands-on steps** for a general audience: before and after a BPMS, who owns which job, and an AI agent governed by a rulebook (see *Start here: the public explainer* below).
 
 ### Learn: a cited knowledge base and diagrams
-**21 topics and 165 facts**, each linked to public IBM or Software AG documentation, plus a practitioner note per topic:
+**25 topics and 199 facts**, each linked to public IBM documentation, plus a practitioner note per topic:
 
 - **Releases and lifecycle**: 10.15 (GA Oct 2022; end of support 31 Oct 2027, paid extended support to Oct 2028 and Oct 2030; check AIX and z/Linux against the target release's system requirements), 11.1 (Sep 2024), 12.1 (Java 21, Jakarta EE 10, FIPS 140-3, containers)
 - **Process Engine runtime and quality of service**: Transition documents; the speed-versus-guarantee trade-off; **Optimize Locally** (on by default), **Volatile Transition Documents** (on), **Volatile Tracking** (off); Universal Messaging as JMS provider; Broker deprecated
@@ -114,6 +116,10 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **Building, versioning and deploying process models**: Versions and the metadata tables an upload fills, the generation receipt, repository-based deployment with the Asset Build Environment and Deployer, composites, and the limits to plan for
 - **Upgrading from 10.15**: Side-by-side upgrade: Database Component Configurator, migration utilities or Command Central, keeping in-flight instances, re-versioning models, post-upgrade checks; what the 12.1 Pre-Upgrade Analyzer does and does not cover; license keys and metering after the upgrade
 - **What changes for BPM from 10.15 to 12.1**: The Java path (11, 17, 21), Jakarta EE 10, My webMethods Server and Task Engine changes in 11.1, Business Rules removals and date patterns, deprecated Broker and webMethods subprocesses, a security fix to apply, and what the public 12.1 material does not yet say
+- **Keeping 12.1 patched** ✅ *official IBM sources only*: Update Manager 12.0, Passport Advantage Online with an IBMid and entitlement key, fix images built from a tested environment, fix backups for rollback, and what security bulletins list after end of support
+- **Users, roles and sign-on for BPM** ✅ *official IBM sources only*: My webMethods Server directories (system, LDAP, ADSI, ADAM, database), WEBM_CLUSTERUSER, SAML and Kerberos sign-on, TOTP, access versus functional privileges, Monitor data-level security and ACLs, WmTaskClient ACL, FIPS 140-3 mode for Integration Server
+- **Containers: what IBM documents for BPM 12.1** ✅ *official IBM sources only*: certified Integration Server, Microservices Runtime and Universal Messaging images; building your own My webMethods Server image with mws-docker.sh; SKIP_DCC, start-up checks, volumes and /health; Task Engine and WmTaskClient in containers; Upload Model for process metadata; StatefulSet and Ingress on Kubernetes
+- **High availability and backup** ✅ *official IBM sources only*: the active/active My webMethods Server cluster, Front End URL and sticky sessions, why the database needs failover, per-node Process Engine settings and Client ID, Storage Cleaner, the Universal Messaging 51% quorum and consistent backups
 - **IBM Integration (formerly webMethods Hybrid Integration, IWHI)**: What it is (announced May 2025, renamed IBM Integration in 2026), which runtimes its hybrid control plane manages, how it is sold, its six capability areas (BPM is not one), REST APIs as MCP tools, and why BPMS keeps running in the webMethods estate rather than moving
 - **Agents and human tasks across IBM's process products**: Human tasks in watsonx Orchestrate flows, MCP access to workflows, cases and tasks in Business Automation Workflow 26.0, MCP servers in Cloud Pak for Business Automation, MCP tools in webMethods Integration, and what the BPM 12.1 Task Engine API offers today
 - **Practitioner design checklist**: Ten checks for design reviews and upgrades
@@ -191,7 +197,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **4. Overview** · Reading + family table\
   The core idea, and IBM webMethods at a glance (9 components)
 - **5. Knowledge base** · Cited reference + interactive diagram\
-  21 topics, 165 facts on how the product behaves
+  25 topics, 199 facts on how the product behaves
 - **6. Controls** · Control map + framework panel\
   For banks and insurers: seven controls, the frameworks that ask for them (SR 26-2, OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA) and the BPMS evidence
 - **7. How to use** · Role guides, cheat sheets, self-checks, demo script\

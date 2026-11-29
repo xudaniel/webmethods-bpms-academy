@@ -6,6 +6,7 @@
   Object.assign(Z.page, {
     "kb.h2": "IBM webMethods BPMS 知识库",
     "kb.lead": "实际使用者需要知道的 IBM webMethods BPMS 运行机制：版本、Process Engine 和它的服务质量设置、执行历史、Task Engine、Business Rules，以及一份设计清单。每个主题都引用公开文档。",
+    "kb.up": "⏳ <strong>10.15 的支持在 2027 年 10 月 31 日结束。</strong><a href=\"upgrade.html?lang=zh\">升级规划</a>把 IBM 12.1 升级指南变成倒计时、准备度自查和分步计划，只用 IBM 官方来源。",
     "ht.h2": "IBM webMethods BPMS 使用指南",
     "ht.lead": "给每天和产品打交道的人准备的分步指南。选你的身份。每份指南最后都告诉你怎么确认成功了，并附上官方文档链接。",
     "ht.src": "菜单路径按 Software AG / IBM 公开文档；不同版本的界面文字可能略有不同，所以保留英文原名，方便你在产品里对照。",
@@ -166,7 +167,7 @@
       upgrade: { title: "从 10.15 升级",
         summary: "10.15 的支持在 2027 年 10 月 31 日结束。升级的做法是并排安装新版本，然后迁移数据库、配置和流程模型。",
         facts: [
-          "IBM 每个版本都发布一份升级指南；12.1 的指南涵盖从 9.9 或更高版本升级到 12.1。请使用目标版本的指南。",
+          "IBM 每个版本都发布一份升级指南；12.1 的指南涵盖从 9.9 或更高版本升级到 12.1。指南里的升级路径表显示：10.1 到 11.1（包括 10.15）可以直接升级到 12.1，而 9.9、9.10 和 9.12 只能直接升级到 10.15；表里没有标出的路径，IBM 不测试也不支持。请使用目标版本的指南。",
           "先安装新版本，用 Database Component Configurator 迁移数据库组件，再用迁移工具或 Command Central（12.1 起已弃用）迁移产品配置、数据和资产。",
           "如果想在新环境里把进行中的实例跑完，或者重新提交已完成、已失败的实例，就要迁移 ProcessEngine 和 ProcessAudit 两个数据库组件。",
           "对于还有实例在跑的流程模型，在新版 Designer 里重新生成之前，先把它的版本号调高；在 My webMethods 里启用新版本时，如果问你要不要升级正在运行的流程，回答 No。",
@@ -272,6 +273,60 @@
           "本站查阅的 12.1 公开资料讲了平台变化（Java 21、Jakarta EE 10、FIPS 140-3、容器），但没有 BPM 专门的新增或移除功能清单（2026 年 11 月 19 日核）。"
         ],
         practice: "把这次升级当成平台迁移来规划，而不只是产品升级：Java 从 11 到 17 再到 21；Jakarta EE 10 下自定义 Java 或 CAF 代码要从 javax 改成 jakarta。迁移前先找出用了自定义日期格式或外部事件规则的规则，转换旧的 webMethods 子流程，换掉 Broker，并把 My webMethods Server 打到最新补丁。Integration Server 部分用 12.1 Pre-Upgrade Analyzer 扫描；My webMethods 页面、任务应用和 LDAP 登录要单独测试，因为扫描工具不覆盖它们。" },
+      fixes: { title: "让 12.1 保持最新补丁：Update Manager、补丁镜像和安全公告",
+        summary: "12.1 的补丁通过 IBM webMethods Update Manager 安装。IBM 自己的页面建议先测试补丁，再用补丁镜像安装生产环境，这样每台服务器拿到的正是你测试过的那些补丁。",
+        facts: [
+          "IBM webMethods Update Manager 12.0 是管理 12.1 补丁和支持补丁的独立工具。它要装在被更新产品所在的同一台机器上，可以管理 10.5 及以上版本的安装。",
+          "在线模式下，Update Manager 连接 Passport Advantage Online，所以需要能上网（直连或通过代理）和有效的凭据。IBM 的下载页面写明：用户名填你的 IBMid 邮箱，密码填授权密钥；密钥在 IBM Dashboard 的 Container Software & Entitlement Keys 里创建。",
+          "同一个 IBM 页面说，安装程序和 Update Manager 可以从 IBM Fix Central 下载，并且你们的网络团队要放行 sdc.webmethods.io 和 cdn.sdc.webmethods.io。",
+          "Passport Advantage Online 只提供每个补丁的最新版本，而镜像会原样保留你下载进去的版本。IBM 建议用镜像，让各套安装长期保持一致；从镜像安装的机器，空闲磁盘至少要有镜像大小的两倍。",
+          "不能上网的机器，可以让 Update Manager 生成一份清单，列出它的产品和已装补丁；把清单拷到能上网的机器上，再做出包含所需补丁的镜像。",
+          "IBM 建议先在开发或测试环境验证补丁，再推到生产；并且从验证过的环境做补丁镜像，用它安装生产环境。",
+          "Update Manager 会安装选中的补丁，以及它们依赖的其他补丁。如果某个产品打补丁前必须停机，Update Manager 会要产品的连接信息，替你把它停掉。",
+          "每装一个补丁都会生成一份备份，可以用它卸载这个补丁、回到上一个补丁版本。如果删掉了最新版本的备份，就再也卸载不了最新的补丁。",
+          "产品版本过了维护截止日期之后，只有买了延长维护才能看到最新的补丁。已经同时装有 IBM webMethods 和 Software AG 产品的安装，不能再往里装补丁。",
+          "IBM 把安全公告发在 IBM Support 页面上，公告里提到的补丁用 Update Manager 安装。公告里的「受影响的产品和版本」只打算列出仍受支持、没有过支持期或保修期的版本。"
+        ],
+        practice: "补丁只朝一个方向走：先测试，再推广。先在开发或测试环境装补丁，读每个补丁的 readme，从这套测试过的安装做补丁镜像，再用镜像装生产。保留最新的补丁备份以便回退，并定期查看 IBM 的安全公告。为 2027 年 10 月 31 日做好准备：版本过了支持期以后，安全公告不打算再列出它，最新补丁也要靠延长维护。" },
+      security: { title: "BPM 的用户、角色和登录",
+        summary: "人通过 My webMethods Server 进入 BPM：它的目录决定你是谁，角色把人归组，权限决定能看什么、能改什么，底下的服务则由 Integration Server 的 ACL 把守。",
+        facts: [
+          "My webMethods Server 把系统目录服务里的用户、组和角色存在自己的数据库里；IBM 说它适合用户和组数量不多的情况。它也能连接外部的 LDAP、ADSI 或 ADAM 目录；把数据库接成外部数据源之后，还能把数据库当目录用。",
+          "安装后，集群用户账户是 WEBM_CLUSTERUSER，口令是 manage。不要删除它；在集群的一个节点上改口令，然后重启所有节点才会生效。",
+          "角色成员可以是静态的，像组一样逐个指定；也可以是动态的。My webMethods Users 角色默认只包含 My webMethods Server 管理员，其他用户都要你自己加进去。",
+          "单点登录基于 SAML，用户必须在来源服务器和目标两边都存在。使用第三方身份提供方时，My webMethods Server 是 SAML 使用方，身份提供方是 SAML 授权方。也支持 Kerberos；Kerberos 登录失败时，会退回到表单登录页。",
+          "My webMethods Server 可以要求用基于时间的一次性口令（TOTP）做双因素认证。口令复杂度策略只对系统目录有效，对外部目录服务无效。",
+          "访问权限决定用户能看到什么；功能权限决定能改什么，而授予功能权限的前提是先授予访问权限。只有 My webMethods Server 管理员角色的成员，才能授予重新提交这类 Monitor 操作。",
+          "Monitor 还能限制用户可以操作哪些业务流程、服务或文档。IBM 把这叫作基于内容的访问，或数据级安全，要分配给角色。",
+          "使用集中用户管理时，要在托管 Monitor 的 Integration Server 上，把 My webMethods Users 角色加进 MonitorAdministrators 和 MonitorUsers 两个 ACL。Task Engine 的权限涵盖任务交互的三个方面；WmTaskClient 包里的服务由一个 Integration Server ACL 把守，默认是 Internal。",
+          "在 12.1 里，给 Integration Server 打开 FIPS 140-3 模式的方法是把环境变量 WM_ENABLE_FIPS 设成 true 并重启。之后口令最少 10 个字符；IBM 也写明 Integration Server 本身不算通过 FIPS 140 认证。"
+        ],
+        practice: "把 My webMethods Server 接到公司目录，用 SAML 单点登录，让大家用平常的账号登录。第一天就改掉 WEBM_CLUSTERUSER 的口令。Resubmit、Modify and Resubmit 这类 Monitor 操作通过角色授予，不要直接给某个人，再用数据级安全收窄范围。如果需要 FIPS 140-3，要按产品逐个规划：IBM 为 Integration Server 和 Universal Messaging 写了文档，这里查过的页面没有写 My webMethods Server、Process Engine、Task Engine 或 Monitor 的（2026 年 11 月 29 日核对）。" },
+      containers: { title: "容器：IBM 为 BPM 12.1 写了什么",
+        summary: "IBM 发布了经过认证的 Integration Server、Microservices Runtime 和 Universal Messaging 镜像。My webMethods Server 以及装在它上面的 Task Engine，要你自己从配置好的安装做成镜像。",
+        facts: [
+          "认证的 Integration Server 镜像（比如 ibm-webmethods-integration-integrationserver:12.1）基于 Red Hat Universal Base Image 9 Minimal；Microservices Runtime 镜像有 ubi9-minimal 和带 musl JDK 的 Alpine 两种。IBM 的 12.1 页面写明，许可证密钥不适用于 webMethods 12.1 产品，以后的补丁或版本可能重新引入。",
+          "这些页面里没有可以直接拉取的 My webMethods Server 镜像：MWS/tools/docker/bin 里的 mws-docker.sh 脚本会从你自己的安装生成 Dockerfile 和镜像。只有单实例安装可以容器化；IBM 建议用完全配置好、所有应用和附加产品都已装好的安装来构建。",
+          "镜像默认带 Database Component Configurator，所以 My webMethods Server 容器启动时会执行数据库脚本，并尝试迁移数据库；设置 SKIP_DCC 变量可以跳过这一步。每个容器启动时还会检查数据库连通性、数据库完整性和卷的一致性，任何一项失败，容器就退出。",
+          "数据卷存放搜索索引和 Task Engine 轻量事件队列里的事件，不能在不同容器之间复用。容器提供 /health 端点；带 Task Engine 的容器默认会检查能否连到托管 Process Engine 的 Integration Server。",
+          "装在 My webMethods Server 上的 Task Engine 实例随它一起容器化。在 Integration Server 或 Microservices Runtime 容器里，WmTaskClient 包在启动时通过 application.properties 文件配置。",
+          "把 BPM 包复制进镜像，并不会把流程元数据写进那个环境的 Process Audit 库。在 WmPRT 主页上打开 Upload Model（Advanced > Upload Model）后，Process Engine 可以自己部署这些元数据。",
+          "My webMethods Server 的容器集群不能混搭（容器加物理机或虚拟机）。集群交给 Docker 原生方式和 Kubernetes 这类编排工具；在 Kubernetes 上，IBM 说要用 StatefulSet 和 Ingress 对象来定义 My webMethods Server。"
+        ],
+        practice: "把容器当成一条构建流水线，而不是下载。Integration Server、Microservices Runtime 和 Universal Messaging 用 IBM 的认证镜像；My webMethods Server 从完全配置好的安装自己构建镜像，并打开 Upload Model，让流程元数据进到审计库。每个 My webMethods Server 容器给独立的数据卷和日志卷，并盯住 /health。这里查过的页面，除了 StatefulSet 和 Ingress 那一句，没有 BPM 组件在 Kubernetes 上的 Helm chart 或支持声明（2026 年 11 月 29 日核对）；定方案之前请先问 IBM。" },
+      "ha-backup": { title: "高可用和备份",
+        summary: "集群能分摊工作，但它本身扛不住数据库的故障。IBM 的页面把数据库、Universal Messaging 和一致的备份放在可用性的中心。",
+        facts: [
+          "My webMethods Server 集群是双活（active/active）的：所有节点同时运行、共用一个数据库，并通过 Universal Messaging 交换 JMS 事件来同步缓存。没有设置 Universal Messaging URL，或者它不可用时，节点会进入维护模式。",
+          "一个集群只有一个前端 URL（Front End URL），放在负载均衡后面，负载均衡必须使用粘性会话。集群本身不提供高可用：数据库服务器必须具备故障切换能力。",
+          "如果所有 Notification 节点都宕了，通知请求会在队列里不断堆积。部署到一个节点的组件，不会自动部署到其他节点。",
+          "Process Engine 的配置不会在集群里自动同步：要在每个节点上分别设置。在集群或分布式的 Integration Server 环境里，JMS 的 Connection Client ID 必须在所有节点上一致。",
+          "集群里至少要有一个 Process Engine 节点打开 Storage Cleaner，最好是好几个；如果一直没有节点在跑它，重新加入的节点可能要传输大量数据，导致内存不足。",
+          "Universal Messaging 的双活集群需要 51% 的 realm 才能正常组成集群。所有节点要在同一时间段内备份；复制 realm 的数据目录之前要先停掉它，因为在运行中备份可能得到不一致或损坏的数据。",
+          "My webMethods Server 数据库里还存着 Task Engine 的任务状态、分配和业务数据。IBM 建议定期清理 IS Core Audit Log 和 Process Audit Log 两个库里的审计数据；归档后的数据仍然可以在 Archive 库里用 SQL 查询。",
+          "关于升级，IBM 写明：备份之前要停掉所有连着数据库组件的产品；My webMethods Server 的安装目录要和它的数据库一起备份；在线上数据库上原地升级有风险，回退也复杂。"
+        ],
+        practice: "从下往上设计可用性：先是能故障切换的数据库，再是至少三个 realm 的 Universal Messaging 集群，然后才是上面的 Integration Server 和 My webMethods Server 集群。准备一份节点清单，让每个 Process Engine 的设置和 Client ID 都一致；在不止一个节点上打开 Storage Cleaner；组件要部署到每个 My webMethods Server 节点。数据库、安装目录和 Universal Messaging 的数据要一起备份，并在真正需要之前演练一次恢复。" },
       iwhi: { title: "IBM Integration（原 webMethods Hybrid Integration，IWHI）",
         summary: "IWHI 现在以 IBM Integration 的名字销售，是 IBM 的集成产品，有一个统一的混合控制平面。它把各种运行时放在一起集中管理；BPMS 继续在它所管理的 webMethods 环境里运行。",
         facts: [

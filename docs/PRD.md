@@ -5,7 +5,7 @@
 > ### ✍️ Author and product owner: **Daniel Yuanpeng Xu**
 > Daniel created the IBM webMethods BPMS Academy. He conceived, designed, directed, reviewed and published the curriculum, the knowledge base, the guides, the diagrams, the lab, this PRD and every *Author's view*, and he maintains every release. [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**Status:** live · **Current release:** [v3.0.2](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.2), 29 Nov 2026 · **First release:** v1.0.0, 15 Nov 2026
+**Status:** live · **Current release:** [v3.1.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.1.0), 29 Nov 2026 · **First release:** v1.0.0, 15 Nov 2026
 **Live site:** <https://xudaniel.github.io/webmethods-bpms-academy/> · **Changelog:** [CHANGELOG.md](../CHANGELOG.md)
 
 > Independent learning resource. Not an official IBM site, and not affiliated with or endorsed by IBM. This document uses public information only.
@@ -14,7 +14,7 @@
 
 - **What:** A free, phone-first website that teaches IBM webMethods BPMS: what it is, how it behaves, how to use it day to day, and why process platforms matter now that AI agents are arriving. Fully bilingual (English and Simplified Chinese), installable, works offline and prints cleanly.
 - **For whom:** First for **beginners** and **customers**. Then for the **people who use the product every day** (business users, process developers, business analysts, operations) and the **trainers and presenters** who teach it.
-- **What it includes today (v3.0.2):** 26 course sections; a cited knowledge base of 21 topics and 165 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; and a Run it for real track (a cited BPM 12.1 Process Engine you start yourself). The role picker is the front door. The README is one screen.
+- **What it includes today (v3.1.0):** 26 course sections; a cited knowledge base of 25 topics and 199 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; a Run it for real track (a cited BPM 12.1 Process Engine you start yourself); and an upgrade planner for 10.15 → 12.1 built from official IBM sources only. The role picker is the front door. The README is one screen.
 
 ## 2. Problem
 
@@ -74,7 +74,7 @@
 
 ## 6. Scope and acceptance criteria
 
-### 6.1 What the product includes (v3.0.2)
+### 6.1 What the product includes (v3.1.0)
 
 Every item below is checked by the smoke test on each pull request, at phone width (390 × 844), with no JavaScript errors.
 
@@ -82,7 +82,7 @@ Every item below is checked by the smoke test on each pull request, at phone wid
 | --- | --- | --- |
 | Start | Role picker with seven 3–5 step paths; one-picture map; Mia's story across 17 sections | Each role shows its path; the map links to guides; story cards render |
 | Learn first | 10-minute course (5 steps, 3 checks); Basics 101 (7 lessons) | Steps advance; checks answer; progress saved |
-| Knowledge | 21 cited topics, 165 facts, 9-component family table, interactive quality-of-service diagram, last-reviewed dates | Counter shows the numbers; every topic cites sources |
+| Knowledge | 25 cited topics, 199 facts (four marked official IBM sources only: patching, users and sign-on, containers, high availability and backup), 9-component family table, interactive quality-of-service diagram, last-reviewed dates | Counter shows the numbers; every topic cites sources |
 | Controls | 7 controls mapped to SR 26-2 (which superseded SR 11-7 on 17 Apr 2026), OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA; executive briefs for banking and insurance | Rows and frameworks render; briefs print on one A4 page each |
 | How to use | 4 role guides, cheat sheets, self-checks, beginner path, demo script | Each guide contains its key step (Accept, Execution Enabled, Hot Deploy, Resubmit) |
 | Practise | Hands-on lab (8 stages), decision lab, Fix the diagram (5 levels), Swipe sort, on-call drills (3), simulator with time machine, Agent Scan Lab, capstone (clothing-store markdown approval), BPMS Quest game course (play.html, 6 levels), hands-on tools in 10 knowledge topics | Each tool runs end to end in the test |
@@ -91,6 +91,7 @@ Every item below is checked by the smoke test on each pull request, at phone wid
 | Teach | 3-hour workshop plan; unplugged classroom kit with board, 12 request cards, rule and control cards, 8 event cards, audit log sheet and answer key | Kit renders in both languages without sideways scrolling; Teach links to it |
 | Read and print | Reading version (23 chapters, figures, answer keys); optimization primer page | Pages load in both languages |
 | Run it for real | `run.html` and `examples/run-for-real/`: a cited BPM 12.1 Process Engine after the lab | Page loads in both languages, cites the helm example, no sideways scroll at 360 px |
+| Upgrade planner | `upgrade.html`: countdown to 31 Oct 2027, a 12-item readiness check that builds a cited plan, 15 upgrade steps in the order of IBM's 12.1 guide, and what IBM's pages do not say; `tools/verify_official.py` re-checks a sentence on every official page | Page loads in both languages; every link goes to www.ibm.com; ticking a check adds a cited item; no sideways scroll at 360 px |
 | Languages | English and Simplified Chinese everywhere | Every section, page and diagram has Chinese text |
 | Phone | Installable, offline, Sections menu, Previous / Next, no sideways scrolling at 360 px | No sideways scrolling at narrow widths; manifest and service worker present |
 
@@ -174,6 +175,7 @@ Because the site collects no analytics by design, success is measured from outsi
 
 | Version | Date | What shipped |
 | --- | --- | --- |
+| 3.1.0 | 2026-11-29 | Upgrade planner (`upgrade.html`) and four knowledge topics for adoption and migration, built from official IBM pages only (25 topics, 199 facts); `tools/verify_official.py` confirms 152 sentences on 87 IBM pages. |
 | 3.0.2 | 2026-11-29 | All 120 dead documentation.softwareag.com links now point to verified IBM Documentation pages; facts corrected against them (Volatile Tracking, Suspend, invoke defaults, SR 26-2 and more). Audit log in `docs/link-audit-2026-11-29.txt` (#120). |
 | 3.0.1 | 2026-11-29 | English is the official default language on every page; 中文 is opt-in via the header or `?lang=zh` (#117). The 11.1 fact cites IBM's own lifecycle page instead of a third-party copy. |
 | 3.0.0 | 2026-11-29 | Run it for real (`run.html`, `examples/run-for-real/`): a cited path from the browser simulator to a BPM 12.1 Process Engine, EN + 中文. README shortened to one screen; course opens on the role picker. |

@@ -20,6 +20,15 @@ def serve(port=8765):
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return srv
 
+async def home_kb_check(browser):
+    pg = await browser.new_page(viewport={"width": 390, "height": 844})
+    await pg.goto("http://127.0.0.1:8765/index.html#knowledge")
+    ok = await pg.locator("#kb-upgrade-cta a[href='upgrade.html']").count() == 1
+    ok = ok and await pg.locator("#kb-topics .kb-topic .up-badge").count() >= 4
+    await pg.close()
+    return ok
+
+
 async def main():
     srv = serve()
     errors, failures = [], []
@@ -34,7 +43,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v3.0.2" not in await page.inner_text("#version"):
+        if "v3.1.0" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -882,7 +891,7 @@ async def main():
         first = await home.evaluate("document.querySelector('#start .card').id")
         if first != "path-card":
             failures.append("start page should open on the role picker")
-        for href in ["read.html", "play.html", "run.html", "kit.html", "brief.html", "optimization.html"]:
+        for href in ["read.html", "play.html", "run.html", "upgrade.html", "kit.html", "brief.html", "optimization.html"]:
             if await home.locator(f"#entry-branches a[href='{href}']").count() != 1:
                 failures.append(f"entry branches missing {href}")
         if await home.locator("#lab-real a[href='run.html']").count() != 1:
@@ -903,6 +912,32 @@ async def main():
             if await rp.evaluate("document.documentElement.scrollWidth") > 360:
                 failures.append(f"run.html ({lang}) scrolls sideways at 360 px")
             await rp.close()
+        # Upgrade planner (v3.1): official IBM sources only, countdown, readiness check, steps, both languages
+        if await home_kb_check(browser) is False:
+            failures.append("knowledge base should link to the upgrade planner and badge official topics")
+        for lang, phrase in [("en", "Official sources only"), ("zh", "只用官方来源")]:
+            up = await browser.new_page(viewport={"width": 360, "height": 780})
+            up.on("pageerror", lambda e: errors.append(f"upgrade.html: {e}"))
+            await up.goto(f"http://127.0.0.1:8765/upgrade.html?lang={lang}")
+            body = await up.inner_text("body")
+            if phrase not in body:
+                failures.append(f"upgrade.html ({lang}) should say it uses official sources only")
+            if await up.locator("#up-count .tile").count() != 3:
+                failures.append(f"upgrade.html ({lang}) countdown missing")
+            if await up.locator("#up-questions input[type=checkbox]").count() < 10:
+                failures.append(f"upgrade.html ({lang}) readiness check missing")
+            if await up.locator("#up-steps .up-step").count() < 12:
+                failures.append(f"upgrade.html ({lang}) upgrade steps missing")
+            await up.locator("#up-questions input[data-check=inflight]").check()
+            if await up.locator("#up-plan li").count() != 1 or await up.locator("#up-plan li a[href*='ibm.com']").count() < 1:
+                failures.append(f"upgrade.html ({lang}) ticking a check should add a cited plan item")
+            hrefs = await up.eval_on_selector_all("main a[href^='http']", "els => els.map(e => e.href)")
+            bad = [h for h in hrefs if not h.startswith("https://www.ibm.com/")]
+            if bad:
+                failures.append(f"upgrade.html ({lang}) links outside www.ibm.com: {bad[:3]}")
+            if await up.evaluate("document.documentElement.scrollWidth") > 360:
+                failures.append(f"upgrade.html ({lang}) scrolls sideways at 360 px")
+            await up.close()
         await browser.close()
     srv.shutdown()
     # Diagram images referenced by knowledge topics must exist (missing ones are hidden on the page, but reported here)
@@ -923,11 +958,12 @@ async def main():
     for rel in ["docs/FEATURES.md", "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.md", "docs/CONTRIBUTING.zh-CN.md",
                 "docs/SOURCES.md", "docs/SOURCES.zh-CN.md", "docs/RELEASE-NOTES-v3.0.0.md",
                 "examples/run-for-real/README.md", "examples/run-for-real/docker-compose.yml",
-                "examples/run-for-real/scripts/dcc.sh", "run.html"]:
+                "examples/run-for-real/scripts/dcc.sh", "run.html", "upgrade.html", "tools/verify_official.py"]:
         if not os.path.exists(rel):
             failures.append("missing " + rel)
-    if "wm-academy-v3.0.2" not in open("sw.js", encoding="utf-8").read() or "run.html" not in open("sw.js", encoding="utf-8").read():
-        failures.append("service worker cache should be v3.0.2 and include run.html")
+    sw = open("sw.js", encoding="utf-8").read()
+    if "wm-academy-v3.1.0" not in sw or "run.html" not in sw or "upgrade.html" not in sw or "js/upgrade-data.js" not in sw:
+        failures.append("service worker cache should be v3.1.0 and include run.html and upgrade.html")
     link_re = re.compile(r'\]\(([^)]+)\)')
     for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
                 "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",

@@ -272,7 +272,7 @@
     $("kb-family-src").innerHTML = T("Sources: ", "来源：") + srcLinks(K.familySources.concat([9, 17]));
     $("kb-tabs").innerHTML = K.topics.map((t) => `<button class="tile" data-kb="${t.id}"><strong>${esc(t.title)}</strong></button>`).join("");
     $("kb-topics").innerHTML = K.topics.map((t) => `<div class="card kb-topic" id="kb-${t.id}">
-      <h3>${esc(t.title)}</h3><p class="lead">${esc(t.summary)}</p>
+      <h3>${esc(t.title)}${t.official ? ` <span class="up-badge">${T("✅ Official IBM sources only", "✅ 只用 IBM 官方来源")}</span>` : ""}</h3><p class="lead">${esc(t.summary)}</p>
       ${t.image ? `<figure class="kb-fig"><img src="${esc(t.image)}" alt="${T("Diagram: ", "示意图：")}${esc(t.title)}" loading="lazy" onerror="this.closest('figure').remove()"></figure>` : ""}
       <ul class="kb-facts">${t.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
       <p class="callout"><strong>${T("In practice:", "实践建议：")}</strong> ${esc(t.practice)}</p>
