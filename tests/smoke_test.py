@@ -34,7 +34,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v3.0.1" not in await page.inner_text("#version"):
+        if "v3.0.2" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -926,8 +926,8 @@ async def main():
                 "examples/run-for-real/scripts/dcc.sh", "run.html"]:
         if not os.path.exists(rel):
             failures.append("missing " + rel)
-    if "wm-academy-v3.0.1" not in open("sw.js", encoding="utf-8").read() or "run.html" not in open("sw.js", encoding="utf-8").read():
-        failures.append("service worker cache should be v3.0.1 and include run.html")
+    if "wm-academy-v3.0.2" not in open("sw.js", encoding="utf-8").read() or "run.html" not in open("sw.js", encoding="utf-8").read():
+        failures.append("service worker cache should be v3.0.2 and include run.html")
     link_re = re.compile(r'\]\(([^)]+)\)')
     for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
                 "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",
