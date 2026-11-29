@@ -10,9 +10,19 @@ if [ -f .env ]; then
   set +a
 fi
 
-echo "Starting PostgreSQL and Universal Messaging."
-echo "The UM image is pulled from cp.icr.io. docker login is in README.md."
-docker compose up -d db um
+echo "Starting PostgreSQL (public Docker Official Image, no IBM entitlement needed)."
+docker compose up -d db
+
+echo "Starting Universal Messaging. The image is pulled from cp.icr.io."
+if ! docker compose up -d um; then
+  echo ""
+  echo "Universal Messaging did not start. Most often the pull was denied because"
+  echo "this machine is not logged in to cp.icr.io (IBM entitlement needed)."
+  echo "PostgreSQL was started; on its first start db/init.sql creates wmpe, wmpa and wmarchive."
+  echo "Next: docker login cp.icr.io -u cp -p <entitlement key> (see README.md, step 1),"
+  echo "then run this script again."
+  exit 1
+fi
 
 echo "Waiting for PostgreSQL."
 i=0

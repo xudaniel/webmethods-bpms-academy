@@ -8,9 +8,10 @@
 # Pool names, function names and the peproperty.* keys are the ones in IBM's
 # published Process Engine example (helm chart, "Values as plain text"):
 # https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/examples/process-engine/README.md
-# peproperty.* and settings.watt.* below were not in the 12.1 asset table checked
-# for this track. They are copied from that example, which points at the 10.15
-# Process Engine configuration page.
+# The three peproperty.watt.prt.* keys below are also in Process Engine 12.1,
+# "Configuring Process Engine Properties Using an MSR Configuration Variables Template":
+# https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=cmpe-configuring-process-engine-properties-using-msr-configuration-variables-template
+# settings.watt.* are copied from the helm example and were not checked on a 12.1 page.
 #
 # db and um are the Docker Compose service names in this folder.
 # __WM_DB_USER__ and __WM_DB_PASSWORD__ are filled by scripts/render-config.sh.

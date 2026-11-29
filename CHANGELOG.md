@@ -3,6 +3,19 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- ✅ **Run it for real: verification status** (`run.html`, `examples/run-for-real/`, English and 中文). A "Last checked: 29 Nov 2026" card marks each claim as ✅ ran it, 📄 matches the cited page, or ❓ not verified. Ran without an IBM entitlement: PostgreSQL with `db/init.sql` (three databases, UTF8), the denied UM pull, `dcc.sh`, `render-config.sh`, `up.sh`'s failure path, and shell and YAML parsing. All 24 cited links were opened in a browser.
+- **Enabling a process without My webMethods** is now described as IBM documents it: Designer can enable a version during build and upload, and Monitor has the service `pub.monitor.process.modelControl:changeModelEnabled` (Monitor 12.1). The page used to say enabling always needs My webMethods Server. Neither route was run.
+- `local_um` and Shared Durable are now cited to the Process Engine 12.1 procedure, and the three `peproperty.watt.prt.*` keys to the Process Engine 12.1 template table.
+- The track explains why its topic script runs the two `CreateJMSTopic` commands separately: in the helm example they share one folded YAML line and only the first runs (IBM/webmethods-helm-charts#115).
+
+### Fixed
+- `scripts/up.sh` starts PostgreSQL before Universal Messaging. When the UM pull is denied it now says why and what to do next, instead of stopping on a bare registry error.
+- Two dead links in the track (docs.webmethods.io, a documentation.softwareag.com Monitor page) replaced with IBM 12.1 pages. The **Settings → JDBC Pools** path is no longer attributed to the Monitor archive page, which does not contain it.
+- The smoke test checks the verification card in both languages and that the track does not link to retired webMethods documentation hosts.
+
 ## [3.0.2] — 2026-11-29
 
 Working documentation links, and facts re-checked against IBM. **Author: Daniel Yuanpeng Xu.**
