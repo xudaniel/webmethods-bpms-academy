@@ -181,6 +181,8 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 - [x] 从 webMethods Business Rules 迁移到 IBM ODM 决策服务的模块（知识库主题）
 - [ ] 扫描实验室：可调整门槛，可导出 CSV
 
+**v3.1.1 已完成：** 知识库的中英文放进 `js/knowledge.js` 同一个文件，并有 CI 检查；Run it for real 加了不需要 IBM 授权的校验（#125）。
+
 **v3.1.0 已完成：** 升级规划（`upgrade.html`），以及补丁、用户和登录、容器、高可用和备份四个知识主题，全部来自 IBM 官方页面；`tools/verify_official.py` 可以复核。
 
 **v3.0.2 已完成：** 所有文档链接都换成核对过的 IBM 页面，事实也按这些页面重新核对（#120；日志见 `docs/link-audit-2026-11-29.txt`）。
