@@ -45,12 +45,12 @@
         summary: "对今天大多数环境来说，有三个版本最重要：10.15（长期支持的本地部署版本）、11.1 和 12.1。",
         facts: [
           "webMethods 10.15 于 2022 年 10 月 18 日正式发布（GA）。",
-          "10.15 的支持在 2027 年 10 月 31 日结束。付费的延长支持分两段：第一阶段到 2028 年 10 月 31 日，后续阶段到 2030 年 10 月 31 日（只含使用咨询和已知缺陷）。10.15 是最后一个支持 AIX 和 z/Linux 的版本。",
+          "10.15 的支持在 2027 年 10 月 31 日结束。付费的延长支持分两段：第一阶段到 2028 年 10 月 31 日，后续阶段到 2030 年 10 月 31 日（只含使用咨询和已知缺陷）。每个版本支持哪些操作系统，列在 IBM Clearing House 网站上的系统要求报告里。",
           "IBM webMethods 11.1 于 2024 年 9 月 13 日正式发布（GA）。",
           "IBM webMethods Integration 12.1 换成了基于 Java 21 和 Jakarta EE 10 的新运行时，增加了 FIPS 140-3 支持，也更容易在容器里运行。",
           "12.1 主要面向自己管理的、本地部署的、容器和混合部署；SaaS 则按 IBM 的持续交付模式更新。"
         ],
-        practice: "在 2027 年 10 月之前尽早规划升级：盘点自定义 Java 服务、各个包和操作系统平台（AIX / z-Linux 环境不仅要换版本，还要换平台）。" },
+        practice: "在 2027 年 10 月之前尽早规划升级：盘点自定义 Java 服务、各个包和操作系统平台，并对照目标版本的系统要求逐个核对平台（比如 AIX 或 z/Linux）。" },
       engine: { title: "Process Engine 运行机制和服务质量",
         summary: "Process Engine 在 Integration Server 里运行，用「转移文档」（transition document）在步骤之间传递工作，可以在本机传，也可以经过消息层。",
         facts: [
@@ -60,15 +60,15 @@
           "这些设置按流程模型分别设定，所以每个流程都可以落在两个极端之间的任何位置。",
           "Optimize Locally（默认开）：相邻步骤在同一台 Integration Server 上运行时，不发布转移文档。",
           "Volatile Transition Documents（默认开）：转移文档只放在内存里；更快，尤其是 2 MB 及以上的文档，但步骤进行到一半时消息层出故障，就不会自动恢复。",
-          "Volatile Tracking（默认关）：流程状态只放在内存里；更快，但步骤进行到一半时服务器出故障，状态就会丢失。",
+          "Volatile Tracking（默认关）：流程状态只放在内存里；更快，但步骤进行到一半时服务器出故障，状态就会丢失；如果开着审计日志，Monitor 里的步骤迭代次数会不准。在集群里这个设置会被忽略。",
           "Process Engine 可以用 Universal Messaging 作为 JMS 提供方（默认地址 nsp://localhost:9000）；webMethods Broker 已被弃用。"
         ],
-        practice: "长时间运行、需要审计的流程（审批、理赔）用有保证的设置；易失设置只留给短小、量大、可以重放的流程。还要记住：Volatile Tracking 会让你在 Monitor 里看不到它。" },
+        practice: "长时间运行、需要审计的流程（审批、理赔）用有保证的设置；易失设置只留给短小、量大、可以重放的流程。还要记住：Monitor 能显示什么取决于流程的日志级别，设成 1 - None 时看不到流程状态。" },
       history: { title: "执行历史和审计",
         summary: "执行数据存在三个地方，其中只有两个是给你做分析用的。",
         facts: [
           "Process Engine 数据库保存引擎自己用的、实时的实例状态，不对外。",
-          "Process Audit 数据库在 PRA_ 开头的表里（9.6 之前是 WM*）保存流程和步骤的状态、转移、记录的字段和错误；Monitor 读的就是它。",
+          "Process Audit 数据库在大多以 PRA_ 开头的表里（少数表如 WMPROCESSDEFINITION 和 WMSERVICE 仍以 WM 开头）保存流程和步骤的状态、转移、记录的字段和错误；Monitor 读的就是它。",
           "具体写进去什么，取决于每个流程设置的日志级别（流程状态、步骤状态、转移、记录的字段）。",
           "在 10.15 里，任务状态默认不写进 Process Audit；任务历史要从 Task Engine 的审计（getTaskAudit）或任务归档里取。"
         ],
@@ -106,7 +106,7 @@
           "包含人工决定（Task Action）的决策表必须标为 Process Aware；要映射 TaskData，让任务的输入输出和表的一致，ProcessData 只做向外映射（绝不能覆盖或丢弃它）。",
           "要在流程里使用规则动作，把流程的 Minimum Logging Level 设为 5（流程及所有步骤）。",
           "事件规则需要目标 Integration Server 上有对应的 JMS 触发器。",
-          "Hot Deploy 可以在 My webMethods 的 Business Rules 界面里或通过 Deployer，把规则项目推到一台或多台 Integration Server；事先要在 Administration > My webMethods > System Settings > webMethods Business Rules Settings 里配置好每台 Integration Server 的连接（主机、端口、用户、密码）。只改规则时，不需要重新构建流程模型。",
+          "Hot Deploy 可以在 My webMethods 的 Business Rules 界面里或通过 Deployer，把规则项目推到一台或多台 Integration Server；事先要在 Administration > My webMethods > System Settings > Business Rules Settings 里配置好 Integration Server 的连接（主机、端口、用户、密码）；集群或共用数据库组件的一组服务器，配一台就够了。",
           "规则任务的高级属性（Process Developer 模式下）包括 Integration Server Name、Allow Parallel Execution 和 Compensating 标记。"
         ],
         practice: "把规则输出设计成清楚的枚举值（APPROVE / REFER / REJECT）。生产环境中把规则引擎放在专用的、或者可以横向扩展的 IS 节点上。把流程审计（走了哪条路、花了多久）和规则决策日志（输入和结果）结合起来，才能把决定完整地解释清楚。" },
@@ -129,15 +129,15 @@
         facts: [
           "规则是在 Integration Server 文档类型上写的。每个文档类型映射成一个数据模型，存在规则项目里；运行时，规则引擎用这个数据模型的实例。",
           "文档类型改了以后，在 Rules Explorer 里右键数据模型，选 Sync Data Model。文档提醒：文档类型的字段改动可能让决策实体失效。",
-          "事件规则由一个事件和一个或多个结果组成。内部事件的写法是 WHENEVER 某个事件源 CHANGED THEN 结果，变化来自其他事件规则或决策表；结果可以赋值，也可以执行动作。事件规则必须放在规则集里才能正常工作。",
+          "事件规则由一个事件和一个或多个结果组成。写法是 WHENEVER 某个事件源 CHANGED THEN 结果（10.11 起只有 CHANGED 这一种事件类型），变化来自其他事件规则或决策表；结果可以赋值，也可以执行动作。事件规则必须放在规则集里才能正常工作。",
           "规则可以在导出前在 Designer 里本地测试：用 Run As 运行决策表、决策树、事件规则或规则集，结果显示在 Results 视图。测试输入可以保存、再加载；启动配置可以设成启动时提示输入数据。",
           "数据提供服务是一个外部 REST 服务，分配给决策表的某一列，为单元格的下拉列表提供值和说明；STRICT 模式下只能选列表里的值。",
           "校验服务通过 POST 收到决策表的一列（JSON），返回若干条消息，每条带说明、行号，以及 ERROR 或 WARNING 两种严重程度之一。",
           "My webMethods 的 CSV 导入给已有决策表加规则：导入的行追加在最后一条规则之后，不会覆盖；列按位置对应，列数要和表一致（In Effect 列除外），导入的规则一律始终生效，动作结果列不能导入。",
-          "Integration Server 的 REST 服务 POST …/businessrules/projects/invoke 接收 projectName、invocationTarget（RS/、DT/ 或 D3/）、inputs、desiredOutputs 和 createMissingInputs，后者默认为 false；项目不存在时 error 字段返回 404。流服务里用的 pub.businessrules.client:invoke 则默认会自动补上缺的输入。",
+          "Integration Server 的 REST 服务 POST …/businessrules/projects/invoke 接收 projectName、invocationTarget（RS/、DT/ 或 D3/）、inputs、desiredOutputs 和 createMissingInputs，后者默认为 false；项目不存在时 error 字段返回 404。流服务里用的 pub.businessrules.client:invoke 的 Create Missing Inputs 也默认为 false（10.7 起；10.5 时默认为 true）。",
           "要把 Business Rules 审计信息写进数据库表，给服务器加 Java 系统属性 RulesAuditingDBOnOff=On（比如在 Command Central 里）；这套做法不适用于 Microservices Runtime。一条「项目已部署」记录包括事件时间、关联 ID、Integration Server 的主机和端口，以及项目名。"
         ],
-        practice: "把规则背后的文档类型当成契约：改字段名之前先查哪些规则项目在用，改完同步、修好失效的表、重跑测试。每个项目带一小组保存好的测试输入（每个边界、每种客户类型、一个缺输入），每次热部署前都跑一遍。业务自己改表时，枚举列配 STRICT 下拉，范围重叠这类跨行检查放进校验服务，CSV 只用来追加。给其他系统调用规则时走 REST 服务、保持 createMissingInputs 为 false；在流服务里调用前先校验输入；上线前打开数据库审计。" },
+        practice: "把规则背后的文档类型当成契约：改字段名之前先查哪些规则项目在用，改完同步、修好失效的表、重跑测试。每个项目带一小组保存好的测试输入（每个边界、每种客户类型、一个缺输入），每次热部署前都跑一遍。业务自己改表时，枚举列配 STRICT 下拉，范围重叠这类跨行检查放进校验服务，CSV 只用来追加。REST 服务和流服务的 Create Missing Inputs 都保持默认的 false，调用之前先校验输入；上线前打开数据库审计。" },
       "cloud-deploy": { title: "在 IBM Cloud 上部署决策服务：Code Engine、ODM 和 Decision Optimization",
         summary: "流程周边的规则和优化在 IBM Cloud 上能放在哪：Code Engine 三种形态各有硬性时间上限；ODM 容器只支持认证的 Kubernetes，在 OpenShift 上支持最全；优化模型可以部署成托管的 Decision Optimization 作业。",
         facts: [
@@ -159,15 +159,15 @@
           "重新提交之前，你可以修改某一步的 pipeline 数据，如果失败是坏数据引起的，这很有用。只有由 webMethods 执行的流程才能重新提交。",
           "Resubmit Closest：如果失败的步骤可以重新提交，就从它重跑，否则从它之前、离它最近的可重新提交且已经跑过的步骤重跑；Resubmit Earliest：从第一个可重新提交的步骤开始重跑这个实例余下的部分。",
           "Monitor 里的操作需要 My webMethods Server 管理员授予功能权限，比如 Business Monitoring > Resubmit 和 Business Monitoring > Modify and Resubmit。",
-          "Optimize for Process 自带 KPI，开发人员还可以加自定义 KPI；KPI 可以把业务数据和流程、步骤指标结合起来，比如「按客户统计的流程周期时间」。",
+          "Designer 自带预定义的流程级 KPI（Volume、Cycle Time、Error Count），上传到 Optimize for Process，开发人员还可以加自定义 KPI；KPI 可以把业务数据和流程、步骤指标结合起来，比如「按客户统计的流程周期时间」。",
           "Process Analytics 页面（Monitoring > Business > Process Analytics）分析当天或前一天的流程活动。"
         ],
         practice: "上线之前就决定哪些步骤必须能重跑，并把它们设为可重新提交：已经在跑的实例没法再补加。Modify and Resubmit 权限要少给，因为它会改动线上数据。" },
       upgrade: { title: "从 10.15 升级",
         summary: "10.15 的支持在 2027 年 10 月 31 日结束。升级的做法是并排安装新版本，然后迁移数据库、配置和流程模型。",
         facts: [
-          "webMethods 10.15 的升级指南说明，它适用于 10.15 迁移框架及之后的所有版本；请查阅目标版本的指南，看看有没有变化。",
-          "先安装新版本，用 Database Component Configurator 迁移数据库组件，再用迁移工具或 Command Central 迁移产品配置、数据和资产。",
+          "IBM 每个版本都发布一份升级指南；12.1 的指南涵盖从 9.9 或更高版本升级到 12.1。请使用目标版本的指南。",
+          "先安装新版本，用 Database Component Configurator 迁移数据库组件，再用迁移工具或 Command Central（12.1 起已弃用）迁移产品配置、数据和资产。",
           "如果想在新环境里把进行中的实例跑完，或者重新提交已完成、已失败的实例，就要迁移 ProcessEngine 和 ProcessAudit 两个数据库组件。",
           "对于还有实例在跑的流程模型，在新版 Designer 里重新生成之前，先把它的版本号调高；在 My webMethods 里启用新版本时，如果问你要不要升级正在运行的流程，回答 No。",
           "迁移完成后，把 ProcessEngine 和 ProcessAudit 功能连到它们的数据库组件（Integration Server Administrator > Settings > JDBC Pools），重新加载 WmMonitor 包，并确认所有 webMethods Messaging 触发器都启用了文档获取。",
@@ -180,13 +180,13 @@
         summary: "开发用一台 Integration Server 上的一个 Process Engine 就够了；生产环境通常有好几台。公开的指南描述了三种布局，服务器之间共享什么，决定了它们怎么表现。",
         facts: [
           "最简单的形态，是 Process Engine（WmPRT 包）装在一台 Integration Server 上，配自己的 Process Engine 数据库。指南说这对流程模型开发、测试或很小的方案够用；大多数流程方案会用两台或更多 Integration Server。",
-          "在集群的 Integration Server 上，各个 Process Engine 共用一个 Process Engine 数据库，必须是外部 RDBMS。Software AG 不支持一个 Process Engine 访问或共用多个数据库。",
+          "在集群的 Integration Server 上，各个 Process Engine 共用一个 Process Engine 数据库，必须是外部 RDBMS。IBM 不支持一个 Process Engine 访问或共用多个数据库。",
           "在 Integration Server 集群里，每个节点都有已生成并上传的流程模型的全部步骤，消息层把每条流程消息只交给一台服务器，所以一个步骤只会运行一次。页面说的是 webMethods Broker（现已弃用）在做这件事；Universal Messaging 怎么做，待核。",
           "外部集群（external cluster）把流程分散到没有正式组成集群的 Integration Server 上。你要在每个 Process Engine 上打开 External Cluster 设置，它才会遵守集群规则，比如锁定步骤上下文；各节点仍然共用一个 Process Engine 数据库和同一个消息客户端前缀。",
           "分布式（非集群）模式下，每台服务器有自己的消息客户端前缀，你要把流程模型设计成让流程的特定部分在特定服务器上运行；各服务器的步骤加起来才是完整的流程，它们仍然共用同一个外部 Process Engine 数据库。",
           "My webMethods Server 上的 Task Engine 可以连到 Integration Server 集群里的任何一个 Process Engine，并和它们全部通信。在集群的 My webMethods Server 里，每个有人处理任务、或要处理 Process Engine 排进来的任务的节点，都要加上 Task Engine 服务器角色。",
           "Integration Server 上的 Task Engine 需要另一个 My webMethods Server 或 Business Console 节点来管理任务、提供任务界面；它注册为 My webMethods Server 集群的一个节点，并需要 Universal Messaging 做 JMS 和事件同步。一个集群里不能混用 Integration Server 上和 My webMethods Server 上的 Task Engine。",
-          "本主题查阅的 Process Engine 页面来自 10.4 和 10.5 的指南，写的时候 Broker 还是常用的消息层；还没有对照 12.1 再核（2026 年 11 月 19 日）。"
+          "本主题的 Process Engine 集群页面现在引用 12.1 的指南，其中分布式模式仍然以 webMethods Broker（已弃用）作为消息层；请对照你自己的消息层配置（2026 年 11 月 29 日）。"
         ],
         practice: "建模型之前先选好布局：分布式模式要把模型本身拆到各服务器上，另外两种布局里每个节点都能运行每个步骤。消息层规划用 Universal Messaging，不要用 Broker；每个节点配置一致，用外部集群的话每个节点都要打开 External Cluster，每个处理任务的 My webMethods Server 节点都要加 Task Engine 角色。在测试环境里，带着一个运行中的实例，试一次丢掉一个节点；并向 IBM 确认这些页面在 12.1 里是否仍然适用。" },
       "correlation": { title: "关联（correlation）：消息怎样找到它的流程实例",
@@ -204,9 +204,9 @@
         ],
         practice: "关联字段用唯一而且稳定的业务键，比如订单号；只有需要逻辑时才写关联服务，例如用两个字段拼出键。要专门测一次没有匹配的情况：游离的或迟到的消息可能启动一个新实例，而不是报错。只要某个版本还有运行中的实例，就把订阅过滤器和文档类型当作固定不变。" },
       "audit-retention": { title: "审计数据的归档和删除",
-        summary: "Monitor 读取的审计表只会越来越大。Software AG 建议定期清理；做法有三种：Archive 数据库、分区，或者直接删除。",
+        summary: "Monitor 读取的审计表只会越来越大。IBM 建议定期清理；做法有三种：Archive 数据库、分区，或者直接删除。",
         facts: [
-          "Software AG 建议定期清理 IS Core Audit Log 和 Process Audit Log 数据库里的审计数据，让日志写入保持快速。文档没有给出清理周期或保留期，要自己决定。",
+          "IBM 建议定期清理 IS Core Audit Log 和 Process Audit Log 数据库里的审计数据，让日志写入保持快速。文档没有给出清理周期或保留期，要自己决定。",
           "归档（Archive）把审计数据移到 Archive 数据库，再从源头删掉；删除（Delete）从源头删掉，不留副本。两种做法之后，数据都不会再显示在 My webMethods 里，但归档过的数据仍然可以用 SQL 在 Archive 数据库里查。",
           "Monitor 的页面把审计数据分成两套：IS Core Audit Log 表（文档、流程、服务和服务器），以及 Process Audit Log 表，里面有 PRA_PROCESS、PRA_PROCESS_STEP、PRA_STEP_TRANSITION 这些流程和步骤数据，还有重新提交操作之类的控制数据。",
           "IS Core Audit Log 的数据只能归档到 Archive 数据库。Process Audit Log 的数据可以归档到 Archive 数据库，也可以用数据库分区；分区适合高交易量的系统，只管理 Process Audit Log 的数据，所以其他审计数据仍然需要 Archive 数据库。",
@@ -236,10 +236,10 @@
           "上游步骤没法结束时（比如失败了），它的转移就是未完成的（死路）。Process Engine 把未完成的输入当作 false，所以有两条进来转移的 AND 合流，只要其中一条未完成就永远满足不了；OR 合流只有在全部输入都未完成时才不满足。",
           "Process Engine 7.x 不评估未完成的转移，合流可能永远等下去，所以每个合流步骤都要设合流超时。从 8.0 起合流超时是可选的。流程调试器不支持未满足的 AND 合流。",
           "整个流程的超时到了，Process Engine 运行流程的超时处理步骤；没有的话，调用流程的错误处理任务；两者都没有，实例就失败。",
-          "超时可以是固定时长、流程 pipeline 字段里的值，或者只算工作日和工作时间的业务日历，但不是每个地方都能三种都用。Join Timeout 转移只支持 AND 和 COMPLEX 合流；8.2 以前版本的超时转移会迁移成边界定时事件或合流超时。",
+          "超时可以是固定时长、流程 pipeline 字段里的值，或者只算工作日和工作时间的业务日历，但不是每个地方都能三种都用。Join Timeout 转移只支持 AND 和 COMPLEX 合流；从 8.2 起不再有步骤超时转移：导入 8.1 及更早的流程时，它们会被换成中断或不中断的边界定时事件。",
           "步骤执行次数超过它的 Maximum Iterations 属性时，走 Step Iterations Exceeded 转移。它结束由转移构成的循环，并且压过其他所有转移，不管它们的条件是否成立。合流表达式在运行时失败时走 Unsatisfied Join 转移；从 9.7 起，步骤没有未满足合流处理时，它不会被升级。",
           "活动上的边界事件可以中断步骤，也可以让步骤继续。「允许事件中断步骤」这个选项只在边界定时、消息和信号事件上出现。Designer 的中断行为遵循 BPMN 规范，但不是所有事件类型和中断方式都支持；文档里有一张按活动类型列出的对照表。",
-          "调用活动复用另一个流程模型。可调用流程用无开始事件开始，并在全局流程规格里定义输入输出。按 Designer 10.7 文档的说法，调用活动把整个 pipeline 交给这个开始事件，可调用流程会自动把结果 pipeline 还给父流程。",
+          "调用活动复用另一个流程模型。可调用流程用无开始事件开始，并在全局流程规格里定义输入输出。按 Process Engine 12.1 文档的说法，调用活动把整个 pipeline 交给这个开始事件，可调用流程会自动把结果 pipeline 还给父流程。",
           "子流程在同一个模型里。新加的子流程是 BPMN 子流程；webMethods 子流程已弃用。BPMN 子流程只把最后完成的那条分支的输出往下传，所以要显式汇合各条分支。"
         ],
         practice: "除非每条路径真的都要走完，否则优先用 OR 合流；每个 AND 合流都先想好某条上游失败了怎么办：合流超时，还是未满足合流处理。有截止时间的流程配自己的超时处理步骤，不要让它掉进通用的错误处理；SLA 用业务日历算。每个用转移画出来的重试循环都要有 Maximum Iterations 和一条转给人的 Step Iterations Exceeded 路径。用签名清楚的可调用流程复用逻辑，结果怎样回到父流程要在自己的版本上实测，BPMN 子流程结束前先汇合各条分支。" },
@@ -252,10 +252,10 @@
           "构建、上传并启用新版本之后，你可以把模型的任意或全部运行中实例升级到新版本。",
           "同一个模型的不同版本之间，不能改订阅过滤器和 Integration Server 文档类型；只要一个流程模型运行过实例，就不能在 My webMethods Server 里删除它。",
           "如果一个部署集里有同一个模型的多个版本，并且在目标上启用了不止一个，最后部署的那个版本最终是启用的；要在 Monitor 里确认启用的是正确的版本。",
-          "基于仓库的部署：Asset Build Environment 把开发环境或版本控制系统里的资产构建成 composite，存进仓库，Deployer 再把它们部署到目标服务器或服务器组。基于运行时的部署从 10.5 起已弃用，Software AG 建议用基于仓库的方式。",
+          "基于仓库的部署：Asset Build Environment 把开发环境或版本控制系统里的资产构建成 composite，存进仓库，Deployer 再把它们部署到目标服务器或服务器组。基于运行时的部署从 10.5 起已弃用；文档要求改用 Asset Build Environment 和基于仓库的部署。",
           "composite 是一个压缩文件，装着某一个运行时组件的资产定义和依赖，每次构建还会生成一个 ACDL 描述文件，是 Deployer 读取的 XML 清单。可部署的组件包括 Process Engine（BPM Process Development）、Task Engine、My webMethods Server、Optimize、Integration Server、Business Rules 和 Universal Messaging。",
           "每天或持续构建时，把 Asset Build Environment 装在单独的构建机上；它的 build-number.xml 会给资产逐次编号，也可以用版本控制的修订号。BPM 构建可以按流程 ID、流程版本，或两者一起限定范围。",
-          "对于动态引用的流程，Deployer 算不出依赖，要你自己部署。它一次也不能显示超过 2,500 个资产，所以 Software AG 建议用较小的部署集；只有在 Integration Server 上构建成可执行的模型才能被选中。"
+          "对于动态引用的流程，Deployer 算不出依赖，要你自己部署。它一次也不能显示超过 2,500 个资产，所以文档建议用较小的部署集；只有在 Integration Server 上构建成可执行的模型才能被选中。"
         ],
         practice: "只走一条流水线：流程项目提交到版本控制，在构建机上用 Asset Build Environment 构建 composite，通过 Deployer 先部署到测试再到生产，并在 Monitor 里确认启用的是哪个版本。凡是会影响运行中实例的改动，都要升版本号；订阅过滤器和文档类型保持稳定；把动态引用的流程写进部署清单。" },
       "bpm-1015-to-121": { title: "从 10.15 到 12.1，BPM 改了什么",
@@ -328,7 +328,7 @@
           ["处理工作", "填好任务的数据字段。Submit 只保存修改、不结束任务；Complete 保存并把任务标为 Completed，流程才能继续。"],
           ["处理不了？转交", "在收件箱里把任务转交（Delegate）给同事。每次转交都会记进审计日志，同事要先接受才能处理。"]
         ],
-        check: "任务显示 Completed，流程走到下一步。任务的审计视图里能看到谁接受、谁转交、谁完成了它。",
+        check: "任务显示 Completed，流程走到下一步。任务的审计视图里列出对它的各次操作（比如接受、更新）和时间。",
         tip: "把结果记在任务的数据字段里，而不是写在评论里。这样以后才能做报表和自动化。" },
       dev: { role: "流程开发人员", title: "建模、构建并启用一个流程",
         who: "在 Software AG Designer 里搭流程的开发人员和架构师。",
@@ -349,15 +349,15 @@
           ["打开并锁定", "在 Business Rules 界面里打开决策表，并把它锁定，免得别人同时修改。"],
           ["修改决策表", "修改运算符和数值、调整规则顺序，或者设一个「生效」日期，让新政策从指定的那天开始。"],
           ["保存并校验", "保存。部署前，系统会检查规则项目里有没有空白、重叠、缺失和冗余的规则；把它报出的错误都改掉。"],
-          ["Hot Deploy", "点 Hot Deploy，把整个规则项目推到 Integration Server。有未保存的修改或有错误时，这个按钮是灰的。流程模型本身不变。"]
+          ["Hot Deploy", "点 Hot Deploy，把整个规则项目推到 Integration Server。有未保存的修改或有错误时，这个按钮是灰的。"]
         ],
         check: "Hot Deployment Results 对话框显示成功，下一个流程实例就会用新规则做决定。",
-        tip: "部署前，先配置好到 Integration Server 的管理员连接：Administration → My webMethods → System Settings → webMethods Business Rules Settings → Add Integration Server。" },
+        tip: "部署前，先配置好到 Integration Server 的管理员连接：Administration → My webMethods → System Settings → Business Rules Settings → Add Integration Server（10.15 里叫 webMethods Business Rules Settings）。" },
       ops: { role: "运维", title: "监控、修复、重新提交",
         who: "让流程保持健康的支持和运维团队。",
         steps: [
           ["找实例", "打开 Process Instances，查看实例和它们的步骤，可以按流程、状态或时间搜索。"],
-          ["打开有问题的实例", "在 Process Instance Detail 页面可以 Stop（停止）、Suspend（暂停）或 Resume（恢复）。除了 Completed、Failed、Failed (Escalated) 和 Stopped 状态的实例，其他实例都可以暂停。"],
+          ["打开有问题的实例", "在 Process Instance Detail 页面可以 Stop（停止）、Suspend（暂停）或 Resume（恢复）。除了 Completed、Failed、Failed (Escalated) 和 Suspended 状态的实例，其他实例都可以暂停；Stop（停止）对 Completed、Failed、Failed (Escalated) 和 Stopped 以外的实例都可用。"],
           ["修好后重新提交", "Resubmit 用来修复并重跑失败的实例。如果失败的步骤可以重新提交，实例就从那里继续；否则从它之前最近的、可重新提交且已经跑过的步骤继续。需要的话，先修改 pipeline 数据，再 Resubmit。"],
           ["疏通卡住的任务", "有人不在时，用 Task List Management 把任务转交或重新分派。"],
           ["检查权限", "停止 / 暂停 / 恢复、重新提交、修改后重新提交，是三种不同的功能权限，由 My webMethods 管理员授予。"]
@@ -411,14 +411,14 @@
       ["流程一直不启动", "版本没有启用执行，或者发布的文档不是开始事件的接收文档。"],
       ["审批人的收件箱里没有任务", "任务类型没有部署，或者分给了别的用户或角色。"],
       ["出现两个同名任务", "沿用默认标签的步骤会生成重复的任务类型名；给每个步骤起一个唯一的标签。"],
-      ["Monitor 里看不到实例", "日志级别太低，或者打开了 Volatile Tracking（见知识库 → Process Engine）。"],
+      ["Monitor 里看不到实例", "流程的日志级别太低：设成 1 - None 时，Monitor 里看不到流程状态（见知识库 → Process Engine）。"],
       ["某一步失败了", "修好原因，然后在 Monitor 里重新提交（见使用指南 → 运维）。"]
     ],
     practice: [
       ["模拟器", "simulator", "跑一遍贷款流程：它走的是同样的模式：开始、规则、人工任务、网关、结束，并且会写审计日志。"],
       ["使用指南", "howto", "读一读「业务用户」和「流程开发人员」两份指南，看看每个阶段在日常工作里是什么样子。"]
     ],
-    levelup: "下一步，用一张决策表代替审批人对小额申请的判断：低于上限自动批准，超过的转人工。然后用 Hot Deploy 修改上限（使用指南 → 业务分析师），不需要重新构建流程。",
+    levelup: "下一步，用一张决策表代替审批人对小额申请的判断：低于上限自动批准，超过的转人工。然后用 Hot Deploy 修改上限（使用指南 → 业务分析师）。",
     ui: { min: "分钟", checkpoint: "检查点：", source: "来源：", symptom: "症状", cause: "可能的原因和办法",
       count: (n, m) => `已完成 ${n} / ${m} 步`, complete: "：实验完成！" }
   };
@@ -456,7 +456,7 @@
         fix: "保存，运行校验，把它列出的错误都改掉，再部署。" },
       { s: "Hot Deploy 时没有可以部署的 Integration Server。",
         check: ["管理员必须先在 My webMethods 里配置好 Integration Server 连接。"],
-        fix: "在 webMethods Business Rules Settings 下添加 Integration Server（每个集群加一台就够了）。" },
+        fix: "在 Business Rules Settings 下添加 Integration Server（每个集群加一台就够了）。" },
       { s: "规则任务里的事件规则从来没有触发。",
         check: ["规则任务里的事件规则，需要对应的 Integration Server 上有 JMS 触发器。"],
         fix: "在那台服务器上创建或启用 JMS 触发器。", where: "Integration Server → JMS 触发器" },
@@ -464,13 +464,13 @@
         check: ["用到规则动作的流程，日志级别必须是「5 - Process and all steps」。", "包含人工决定的决策表必须设为 Process Aware。"],
         fix: "调高日志级别；如果决策表会启动任务，就把它重新建成 Process Aware。", where: "流程属性；决策表设置" },
       { s: "我在 Monitor 里看不到某个实例，或者看不到它的步骤详情。",
-        check: ["Volatile Tracking 只把状态放在内存里，所以 Monitor 看不到这个实例。", "日志级别可能太低。"],
+        check: ["流程的日志级别可能太低：设成 1 - None 时，Monitor 里看不到流程状态。", "Volatile Tracking 不会让实例消失，但开着审计日志时，步骤迭代次数会不准。"],
         fix: "对需要监控的流程，关掉 Volatile Tracking、调高日志级别，然后重新构建。", where: "流程属性 → 服务质量和日志" },
       { s: "Suspend、Resubmit 或 Stop 按钮不见了。",
         check: ["停止 / 暂停 / 恢复、重新提交、修改后重新提交，是三种不同的功能权限。"],
         fix: "请 My webMethods 管理员授予这些权限。" },
       { s: "某个实例不能暂停（Suspend）。",
-        check: ["Completed、Failed、Failed (Escalated) 和 Stopped 状态的实例不能暂停。"],
+        check: ["Completed、Failed、Failed (Escalated) 和已经 Suspended 的实例不能暂停。"],
         fix: "对于失败的实例，应该修好原因后重新提交。" },
       { s: "重新提交后，实例从一个出乎我意料的步骤重新开始。",
         check: ["如果失败的步骤不可重新提交，实例会从它之前最近的、可重新提交且已经跑过的步骤继续。", "如果没有任何步骤可重新提交，「Resubmit Earliest」什么也不会做。"],
@@ -505,7 +505,7 @@
         actions: [["找实例", "My webMethods → Monitoring → Business → Process Instances"], ["暂停或停止", "Process Instance Detail → Suspend / Resume / Stop"], ["修好后重跑", "Process Step Detail → Resubmit"], ["疏通任务", "Monitoring → Business → Tasks → Task List Management"], ["申请权限", "Administration → System-Wide → Permissions Management"]],
         rules: ["先修好原因，再重新提交。", "只重新提交跑两遍也安全的步骤。", "每个控制操作都有记录，所以写下你为什么这么做。"],
         check: [
-          { q: "哪种实例不能暂停？", a: ["正在运行的", "已完成的", "在等任务的"], c: 1, e: "Completed、Failed、Failed (Escalated) 和 Stopped 状态的实例不能暂停。" },
+          { q: "哪种实例不能暂停？", a: ["正在运行的", "已完成的", "在等任务的"], c: 1, e: "Completed、Failed、Failed (Escalated) 和 Suspended 状态的实例不能暂停。" },
           { q: "失败的步骤不可重新提交。重新提交会从哪里开始？", a: ["从头开始", "从之前最近的、可重新提交且已经跑过的步骤", "哪里都不会"], c: 1, e: "Monitor 会从之前执行过的、最近的可重新提交步骤继续。" },
           { q: "Resubmit 按钮不见了。为什么？", a: ["浏览器缓存", "你没有 Resubmit 功能权限", "流程太老了"], c: 1, e: "Resubmit 是单独的功能权限，由 My webMethods 管理员授予。" }
         ] }
@@ -542,7 +542,7 @@
   // ---------- 本批示意图 ----------
   Object.assign(Z.dgCap, {
     "rule-task-hot-deploy": ["用 Hot Deploy 修改一条规则", "在 Designer 里做好的规则项目被导出到 My webMethods Server 仓库；分析师在浏览器里编辑、校验，然后 Hot Deploy 到 Integration Server 上的规则引擎。流程模型保持不变。"],
-    "instance-states": ["流程实例的状态和运维操作", "运维在 Monitor 里暂停、恢复、停止和重新提交实例。Completed、Failed、Failed (Escalated) 和 Stopped 的实例不能暂停；失败的实例应该修好后重新提交。"],
+    "instance-states": ["流程实例的状态和运维操作", "运维在 Monitor 里暂停、恢复、停止和重新提交实例。Completed、Failed、Failed (Escalated) 和 Suspended 的实例不能暂停，Stopped 的实例不能再停止；失败的实例应该修好后重新提交。"],
     "lab-process": ["实验里的采购审批流程（BPMN）", "消息开始事件 → 人工任务 → 排他网关 → 两个结束事件。蓝色令牌表示一个申请走了「已批准」这条路。"],
     "trouble-flow": ["排查流程图：流程不启动", "按顺序查三个常见原因：构建、启用执行、启动文档。"],
     qos: ["服务质量：要「有保证」还是要「快」？", "切换 Process Engine 的三个设置。默认值：Optimize Locally 开，Volatile Transition Documents 开，Volatile Tracking 关。"]
@@ -569,8 +569,8 @@
     "Still nothing? Check logging level and volatile tracking.": "还是没有？检查日志级别和 Volatile Tracking。",
     // 服务质量
     "More guaranteed": "更有保证", "Faster": "更快", "you": "你", "Defaults shown. Per process model; see the sources in this topic.": "显示的是默认值。按流程模型分别设置；出处见本主题的来源。",
-    "Not visible in Monitor; status lost if a server fails mid-step.": "在 Monitor 里看不到；步骤进行中服务器出故障，状态会丢失。",
-    "Visible and controllable in Monitor.": "在 Monitor 里可见、可控。",
+    "Status lost if a server fails mid-step; Monitor's step iteration count becomes inaccurate.": "步骤进行中服务器出故障，状态会丢失；Monitor 里的步骤迭代次数会不准。",
+    "Process status persisted; recovers after a server failure.": "流程状态已持久化；服务器出故障后可以恢复。",
     "If messaging fails mid-step, no automatic recovery.": "步骤进行中消息层出故障，不会自动恢复。",
     "Transition documents persisted; recovers after messaging failures.": "转移文档已持久化；消息层故障后能恢复。",
     "Adjacent steps on one server skip the messaging round-trip.": "同一台服务器上的相邻步骤，省去经过消息层的来回。",

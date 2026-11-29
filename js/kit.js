@@ -38,7 +38,7 @@
     ],
     debriefH: "Debrief: your audit log against Monitor (10 minutes)",
     debrief: [
-      ["Put two audit logs side by side. Would Monitor show the same rows? Monitor reads the Process Audit database: process and step status, transitions and errors. In 10.15, who accepted, delegated or completed a task comes from the Task Engine audit instead, because task logging into Process Audit is off by default.", "#knowledge"],
+      ["Put two audit logs side by side. Would Monitor show the same rows? Monitor reads the Process Audit database: process and step status, transitions and errors. In 10.15, the operations on a task (accepted, updated, delegation rules fired) come from the Task Engine audit instead, because task logging into Process Audit is off by default.", "#knowledge"],
       ["Which rows would be missing if Volatile Tracking had been on for this process?", "#knowledge"],
       ["Find the row where the rule version changed. How would an auditor know which version decided each request?", "#controls"],
       ["Which step could a rule take over completely? Which needs a person? Try the same question in Swipe sort.", "#swipe"]

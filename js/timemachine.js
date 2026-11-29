@@ -35,8 +35,8 @@
     <input type="range" id="tm-slider" min="0" max="0" value="0" aria-label="${T("Audit row", "审计记录行")}">
     <p class="tm-now" id="tm-now" aria-live="polite"></p>
     <label class="tm-vt"><input type="checkbox" id="tm-vt"> ${T("What if Volatile Tracking were on?", "如果打开了 Volatile Tracking 会怎样？")}</label>
-    <p class="callout tm-vt-note" id="tm-vt-note" hidden>${T("With Volatile Tracking on, process status is kept in memory only: it is lost if a server fails mid-step, and the instance is not visible in Monitor. None of these rows would be there to replay.",
-      "打开 Volatile Tracking 后，流程状态只放在内存里：步骤进行中服务器出故障，状态就会丢失，Monitor 里也看不到这个实例。上面这些记录一行都不会留下来，也就没法回放。")}
+    <p class="callout tm-vt-note" id="tm-vt-note" hidden>${T("With Volatile Tracking on, the Process Engine keeps process status in memory only: it is lost if a server fails mid-step, so the engine cannot pick the instance up again. These audit rows depend on the logging level, not on Volatile Tracking, but the step iteration count they show becomes inaccurate.",
+      "打开 Volatile Tracking 后，Process Engine 只把流程状态放在内存里：步骤进行中服务器出故障，状态就会丢失，引擎没法接着跑这个实例。这些审计记录取决于日志级别，而不是 Volatile Tracking，但其中的步骤迭代次数会不准。")}
       <a href="#knowledge" id="tm-kb">${T("Process Engine and quality of service →", "Process Engine 和服务质量 →")}</a></p>
     <ol class="tm-rows" id="tm-rows"></ol>`;
   log.insertAdjacentElement("afterend", box);

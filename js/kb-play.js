@@ -325,7 +325,7 @@
       else if (before(d, END[1])) { phase = T("Paid extended support", "付费延长支持"); li.push(["q-warn", T("Standard support ended on 31 Oct 2027. Initial paid extended support runs to 31 Oct 2028.", "标准支持已在 2027 年 10 月 31 日结束。初期付费延长支持到 2028 年 10 月 31 日。")]); }
       else if (before(d, END[2])) { phase = T("Paid extended support, limited", "付费延长支持（有限）"); li.push(["q-warn", T("Ongoing paid extended support to 31 Oct 2030 covers usage questions and known defects only.", "持续的付费延长支持到 2030 年 10 月 31 日，只管使用咨询和已知缺陷。")]); }
       else { phase = T("Past every date in the sources", "已过来源里的所有日期"); li.push(["q-bad", T("The last date in this topic's sources is 31 Oct 2030, the end of ongoing paid extended support.", "本主题来源里最后的日期是 2030 年 10 月 31 日，即持续付费延长支持结束。")]); }
-      if (el.querySelector("[data-r=aix]").checked) li.push(["q-bad", T("10.15 is the last release supported on AIX and z/Linux, so a later release also means moving platform.", "10.15 是最后一个支持 AIX 和 z/Linux 的版本，升到后面的版本还要换平台。")]);
+      if (el.querySelector("[data-r=aix]").checked) li.push(["q-bad", T("Check AIX and z/Linux against the target release's system requirements (IBM Clearing House) before you plan; you may have to move platform as well as version.", "规划之前，先按目标版本的系统要求（IBM Clearing House）核对 AIX 和 z/Linux；可能不仅要换版本，还要换平台。")]);
       big.textContent = "10.15: " + phase;
       out.innerHTML = li.map(([c, t]) => `<li class="${c}">${esc(t)}</li>`).join("") + (light ? `<li class="q-tip"><em>${hit("releases", 1)}</em></li>` : "");
     }
