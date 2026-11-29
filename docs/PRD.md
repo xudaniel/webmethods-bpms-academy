@@ -83,7 +83,7 @@ Every item below is checked by the smoke test on each pull request, at phone wid
 | Start | Role picker with seven 3–5 step paths; one-picture map; Mia's story across 17 sections | Each role shows its path; the map links to guides; story cards render |
 | Learn first | 10-minute course (5 steps, 3 checks); Basics 101 (7 lessons) | Steps advance; checks answer; progress saved |
 | Knowledge | 21 cited topics, 165 facts, 9-component family table, interactive quality-of-service diagram, last-reviewed dates | Counter shows the numbers; every topic cites sources |
-| Controls | 7 controls mapped to SR 11-7, OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA; executive briefs for banking and insurance | Rows and frameworks render; briefs print on one A4 page each |
+| Controls | 7 controls mapped to SR 26-2 (which superseded SR 11-7 on 17 Apr 2026), OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA; executive briefs for banking and insurance | Rows and frameworks render; briefs print on one A4 page each |
 | How to use | 4 role guides, cheat sheets, self-checks, beginner path, demo script | Each guide contains its key step (Accept, Execution Enabled, Hot Deploy, Resubmit) |
 | Practise | Hands-on lab (8 stages), decision lab, Fix the diagram (5 levels), Swipe sort, on-call drills (3), simulator with time machine, Agent Scan Lab, capstone (clothing-store markdown approval), BPMS Quest game course (play.html, 6 levels), hands-on tools in 10 knowledge topics | Each tool runs end to end in the test |
 | Fix | 16 troubleshooting entries, flowchart, site search in both languages | Search opens the right fact, symptom and term |
@@ -100,7 +100,7 @@ v1.0.0 shipped: the Start-here explainer, IBM webMethods branding, a knowledge b
 
 ## 7. Content and compliance principles
 
-- **Public sources only.** Every product fact links to IBM or Software AG documentation, or to another public report. Market views are clearly labelled as *Author's view*.
+- **Public sources only.** Every product fact links to IBM documentation or to another public report. Software AG's documentation site was retired; all 120 links moved to IBM Documentation in v3.0.2. Market views are clearly labelled as *Author's view*.
 - **No confidential material.** No customer names, revenue, usage data or internal plans.
 - **Independence.** Every page states that the site is not affiliated with IBM. Product names are trademarks of their owners. No logos are used.
 - **Fictional examples.** Mia, Sam, Priya, Leo, Omar and every request in the games and the kit are fictional; the Agent Scan Lab uses synthetic data.
@@ -134,13 +134,12 @@ Because the site collects no analytics by design, success is measured from outsi
 
 ## 10. Roadmap
 
-**Done since v1.0:** knowledge topics on Monitor and Optimize, deployment and upgrades; a diagram for each worked case; the whole site in Chinese; moving webMethods Business Rules to IBM ODM; an unplugged classroom kit.
+**Done since v1.0:** knowledge topics on Monitor and Optimize, deployment and upgrades; a diagram for each worked case; the whole site in Chinese; moving webMethods Business Rules to IBM ODM; an unplugged classroom kit; English as the official default (v3.0.1); the cluster and correlation facts rechecked against the 12.1 documentation (v3.0.2).
 
-**Next (v2.5)**
+**Next**
 - Run the three user tests and fix what they find.
 - Simulator: timer escalation and parallel-gateway scenarios.
 - Agent Scan Lab: adjustable thresholds and CSV export of the results.
-- Recheck the cluster and correlation facts against the 12.1 documentation when it is published.
 
 **Later**
 - A downloadable PDF of the reading version for each release.
@@ -151,7 +150,7 @@ Because the site collects no analytics by design, success is measured from outsi
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
 | Facts drift as new versions ship (for example 11.1 → 12.1) | Wrong steps for users | Cite the version for every source; show a last-reviewed date per topic; review on each major release |
-| Documentation links break or need JavaScript to render | Facts become hard to verify | Prefer stable documentation URLs; keep a second source where possible |
+| Documentation links break or need JavaScript to render | Facts become hard to verify | Prefer stable documentation URLs; keep a second source where possible. On 29 Nov 2026 all 120 Software AG links were dead and were replaced with checked IBM pages (`docs/link-audit-2026-11-29.txt`) |
 | Readers mistake the site for official IBM material | Brand or legal concern | Disclaimer on every page; no logos; "independent" in the description |
 | Author's views read as vendor positions in customer demos | Misunderstanding | *Author's view* labels; presenter guidance in the demo script |
 | Confidential information slips in | Serious | Public-sources-only rule; content review before each merge |
