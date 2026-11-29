@@ -3,9 +3,20 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.1.0] — 2026-11-29
+
+Adoption and migration, from official IBM sources only. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- ⏳ **Upgrade planner** (`upgrade.html`, EN + 中文): a countdown to the 10.15 end of support (31 Oct 2027) and its extended-support dates, a timeline with BPM 12.1's Support Cycle-5 (5+1+3), a 12-item **readiness check** that turns each tick into a cited to-do (same machine or new machines, a change of operating system or database, custom My webMethods Server and CAF applications, clusters, Business Rules, Optimize, embedded databases, large audit databases, in-flight instances, 9.x servers), **15 upgrade steps in the order of IBM's 12.1 guide** with ticks kept in the browser, a printable plan, and a list of what IBM's public pages do not say. Every line links to the IBM page it was read from, and every external link on the page goes to www.ibm.com.
+- 📚 **Four knowledge topics, official IBM sources only** (badged ✅ on the page): *Keeping 12.1 patched* (Update Manager 12.0, fix images, fix backups, security bulletins), *Users, roles and sign-on for BPM* (directories, SAML and Kerberos, TOTP, privileges, Monitor data-level security, ACLs, FIPS 140-3), *Containers: what IBM documents for BPM 12.1* (certified images, building a My webMethods Server image, start-up checks, Upload Model, Kubernetes) and *High availability and backup* (My webMethods Server cluster, database failover, Process Engine per-node settings, Storage Cleaner, Universal Messaging quorum and backups). Knowledge base: **25 topics, 199 facts**.
+- 🔎 **`tools/verify_official.py`**: opens each official IBM page behind the new content and confirms the supporting sentence is still there. On 29 Nov 2026: **152 of 152 sentences found on 87 IBM pages**. Run it before a release.
+- Links to the planner from the start page's *Other ways in* and from the knowledge base.
 
 ### Changed
+- ✏️ *Upgrading from 10.15* now states the supported paths exactly: 10.1 to 11.1, 10.15 included, upgrade directly to 12.1; 9.9, 9.10 and 9.12 go directly only to 10.15.
+- ✏️ *Run it for real*: the license-file prerequisite now quotes IBM's 12.1 page, which says license keys do not apply to webMethods 12.1 products and may return in a later fix or release.
+- Version strings are **v3.1.0**; the new service-worker cache also stores the planner for offline use.
 - 📝 **Audit log, Section 3:** `docs/link-audit-2026-11-29.txt` adds 87 more old → IBM page pairs found while fixing the same dead links in the author's notes, the 4 sources with no IBM equivalent, and the upstream helm-charts report (IBM/webmethods-helm-charts#124).
 - ✅ **Run it for real: verification status** (`run.html`, `examples/run-for-real/`, English and 中文). A "Last checked: 29 Nov 2026" card marks each claim as ✅ ran it, 📄 matches the cited page, or ❓ not verified. Ran without an IBM entitlement: PostgreSQL with `db/init.sql` (three databases, UTF8), the denied UM pull, `dcc.sh`, `render-config.sh`, `up.sh`'s failure path, and shell and YAML parsing. All 24 cited links were opened in a browser.
 - **Enabling a process without My webMethods** is now described as IBM documents it: Designer can enable a version during build and upload, and Monitor has the service `pub.monitor.process.modelControl:changeModelEnabled` (Monitor 12.1). The page used to say enabling always needs My webMethods Server. Neither route was run.

@@ -13,6 +13,7 @@
 - 🛠️ **排查问题**：16 个可搜索的症状 → [故障排查](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#trouble)
 - 🎲 **不用电脑上课**：打印棋盘和卡片，围着桌子扮演引擎 → [课堂套件](https://xudaniel.github.io/webmethods-bpms-academy/kit.html?lang=zh)
 - 🎮 **边玩边学**：15 分钟跟一张采购单闯六关，拿星星和证书 → [BPMS 闯关](https://xudaniel.github.io/webmethods-bpms-academy/play.html?lang=zh)
+- ⏳ **规划升级**：10.15 的支持在 2027 年 10 月 31 日结束；倒计时、准备度自查和 IBM 的升级步骤，只用 IBM 官方来源 → [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)
 
 <details>
 <summary><b>全部功能（20 项）</b></summary>
@@ -93,7 +94,7 @@
 - **六个动手小步骤**，面向大众：有无 BPMS 的对比、每项工作该由谁负责、用规则手册管住 AI agent（见下方「从这里开始：面向大众的互动讲解」）。
 
 ### 学：附出处的知识库和示意图
-共 **21 个主题、165 条事实**，每条都链接到 IBM 或 Software AG 的公开文档，每个主题后附一段实践建议：
+共 **25 个主题、199 条事实**，每条都链接到 IBM 的公开文档，每个主题后附一段实践建议：
 
 - **版本与生命周期**：10.15（2022 年 10 月正式发布；2027 年 10 月 31 日结束支持，可付费延长支持到 2028 年 10 月和 2030 年 10 月；AIX 和 z/Linux 请对照目标版本的系统要求）、11.1（2024 年 9 月）、12.1（Java 21、Jakarta EE 10、FIPS 140-3、容器化）
 - **Process Engine 运行与服务质量（QoS）**：转移文档；速度与可靠性的取舍；**Optimize Locally**（默认开）、**Volatile Transition Documents**（默认开）、**Volatile Tracking**（默认关）；Universal Messaging 作为 JMS 提供方；Broker 已弃用
@@ -113,6 +114,10 @@
 - **流程模型的构建、版本和部署**：版本和一次上传会写入的元数据表、生成回执、用 Asset Build Environment 和 Deployer 做基于仓库的部署、composite，以及要预先规划的限制
 - **从 10.15 升级**：新旧版本并行安装：Database Component Configurator、迁移工具或 Command Central、保留进行中的实例、模型升版本号、升级后检查；12.1 升级前分析工具覆盖和不覆盖什么；升级后的许可证密钥与计量
 - **从 10.15 到 12.1，BPM 改了什么**：Java 路线（11、17、21）、Jakarta EE 10、11.1 里 My webMethods Server 和 Task Engine 的变化、Business Rules 的移除项和日期格式、已弃用的 Broker 和 webMethods 子流程、要打的安全补丁，以及 12.1 公开资料还没写的部分
+- **让 12.1 保持最新补丁** ✅ *只用 IBM 官方来源*：Update Manager 12.0、用 IBMid 和授权密钥连接 Passport Advantage Online、从测试过的环境做补丁镜像、靠补丁备份回退，以及过了支持期后安全公告会列出什么
+- **BPM 的用户、角色和登录** ✅ *只用 IBM 官方来源*：My webMethods Server 的目录（系统目录、LDAP、ADSI、ADAM、数据库）、WEBM_CLUSTERUSER、SAML 和 Kerberos 登录、TOTP、访问权限和功能权限、Monitor 的数据级安全和 ACL、WmTaskClient 的 ACL、Integration Server 的 FIPS 140-3 模式
+- **容器：IBM 为 BPM 12.1 写了什么** ✅ *只用 IBM 官方来源*：认证的 Integration Server、Microservices Runtime 和 Universal Messaging 镜像；用 mws-docker.sh 自己构建 My webMethods Server 镜像；SKIP_DCC、启动检查、卷和 /health；容器里的 Task Engine 和 WmTaskClient；用 Upload Model 部署流程元数据；Kubernetes 上的 StatefulSet 和 Ingress
+- **高可用和备份** ✅ *只用 IBM 官方来源*：双活的 My webMethods Server 集群、前端 URL 和粘性会话、为什么数据库要能故障切换、每个节点各自的 Process Engine 设置和 Client ID、Storage Cleaner、Universal Messaging 的 51% 法定数和一致的备份
 - **IBM Integration（原 webMethods Hybrid Integration，IWHI）**：它是什么（2025 年 5 月发布，2026 年改名 IBM Integration）、混合控制平面管理哪些运行时、怎么卖、六组能力（其中没有 BPM）、REST API 变成 MCP 工具，以及为什么 BPMS 继续留在 webMethods 环境里而不是迁走
 - **IBM 各流程产品里的 agent 与人工任务**：watsonx Orchestrate 流程里的人工任务、Business Automation Workflow 26.0 通过 MCP 开放流程/案例/任务、Cloud Pak for Business Automation 的 MCP 服务器、webMethods Integration 的 MCP 工具，以及 BPM 12.1 的 Task Engine API 目前能做什么
 - **实践设计清单**：设计评审和升级时用的十项检查
@@ -190,7 +195,7 @@
 - **4. **概览**（Overview）** · 阅读 + 产品家族表\
   核心理念，以及 IBM webMethods 一览（9 个组件）
 - **5. **知识库**（Knowledge base）** · 附出处的参考 + 互动图\
-  21 个主题、165 条事实，讲清产品实际怎么运作
+  25 个主题、199 条事实，讲清产品实际怎么运作
 - **6. **合规控制**（Controls）** · 控制对照表 + 法规说明\
   面向银行和保险：七项控制、对应的监管框架（SR 26-2、OSFI E-23、欧盟 AI 法案、GDPR 第 22 条、NAIC、DORA）以及 BPMS 能提供的证据
 - **7. **如何使用**（How to use）** · 角色教程、速查卡、自测、演示脚本\

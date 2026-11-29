@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.2"><img alt="Release v3.0.2" src="https://img.shields.io/badge/release-v3.0.2-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.1.0"><img alt="Release v3.1.0" src="https://img.shields.io/badge/release-v3.1.0-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -32,7 +32,8 @@
 3. **跟一张采购单闯关** → [BPMS 闯关](https://xudaniel.github.io/webmethods-bpms-academy/play.html?lang=zh)
 4. **做 30 分钟实验**（仍在浏览器里） → [动手实验](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#lab)
 5. **在真引擎上跑** IBM webMethods BPM 12.1 → [这条路线](https://xudaniel.github.io/webmethods-bpms-academy/run.html?lang=zh) · [文件](examples/run-for-real/README.zh-CN.md)
-6. **不用电脑上课** → [课堂套件](https://xudaniel.github.io/webmethods-bpms-academy/kit.html?lang=zh)
+6. **规划从 10.15 升级到 12.1**，只用 IBM 官方来源 → [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)
+7. **不用电脑上课** → [课堂套件](https://xudaniel.github.io/webmethods-bpms-academy/kit.html?lang=zh)
 
 另外：[高管简报](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) · [优化入门](https://xudaniel.github.io/webmethods-bpms-academy/optimization.html?lang=zh)
 
@@ -50,7 +51,7 @@
 
 ### 如何引用
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.0.2) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.1.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub 的 **Cite this repository**（来自 [`CITATION.cff`](CITATION.cff)）会给出同样的 APA 和 BibTeX。转用或改编时，请署名为 **Daniel Yuanpeng Xu** 并链接到本仓库。
 

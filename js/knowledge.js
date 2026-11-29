@@ -271,7 +271,7 @@ window.KNOWLEDGE = {
       id: "upgrade", reviewed: "2026-11-29", title: "Upgrading from 10.15",
       summary: "10.15 reaches end of support on 31 Oct 2027. An upgrade installs the new release side by side, then migrates databases, configuration and process models.",
       facts: [
-        "IBM publishes an upgrade guide for each release; the 12.1 guide covers upgrades from 9.9 or later to 12.1. Use the guide for your target release.",
+        "IBM publishes an upgrade guide for each release; the 12.1 guide covers upgrades from 9.9 or later to 12.1. Its table of supported paths gives 10.1 to 11.1, 10.15 included, a direct upgrade to 12.1, while 9.9, 9.10 and 9.12 go directly only to 10.15; IBM does not test or support a path the table does not mark. Use the guide for your target release.",
         "You install the new release, migrate database components with Database Component Configurator, then migrate product configuration, data and assets with the migration utilities or Command Central (deprecated in 12.1).",
         "Migrate the ProcessEngine and ProcessAudit database components if you want to finish in-progress instances, or resubmit completed or failed ones, in the new installation.",
         "For a process model with running instances, raise its version number before regenerating it in the new Designer; when you enable the new version in My webMethods and are asked whether to upgrade running processes, answer No.",
@@ -281,7 +281,7 @@ window.KNOWLEDGE = {
         "For metered (transaction-based) contracts, 10.x keeps the transaction time defined in the last Software AG contract (3 seconds if none was defined) until you upgrade; 11.x and later always count 60 seconds as one transaction."
       ],
       practice: "Rehearse on a copy of production first. Inventory in-flight instances and decide which must finish on the old release; plan rule projects, task applications and Monitor privileges together with the process models. The public analyzer only sizes the Integration Server part, so estimate the BPM part (process models, running instances, task applications, My webMethods pages) yourself, and confirm with IBM what your contract type means after the move.",
-      sources: [37, 38, 39, 40, 3, 46, 47, 48]
+      sources: [37, 199, 38, 39, 40, 3, 46, 47, 48]
     },
     {
       id: "bpm-1015-to-121", reviewed: "2026-11-29", title: "What changes for BPM from 10.15 to 12.1",
@@ -299,6 +299,72 @@ window.KNOWLEDGE = {
       ],
       practice: "Plan the jump as a platform change as well as an upgrade: Java 11 to 17 to 21, and javax to jakarta for any custom Java or CAF code under Jakarta EE 10. Before you migrate, find rules with custom date patterns or external event rules, convert old webMethods subprocesses, move off Broker, and bring My webMethods Server to its latest fix. Run the 12.1 Pre-Upgrade Analyzer for the Integration Server part, and test My webMethods pages, task applications and LDAP login separately, since the analyzer does not cover them.",
       sources: [71, 72, 73, 74, 6, 75, 76, 77, 78]
+    },
+    {
+      id: "fixes", reviewed: "2026-11-29", official: true, title: "Keeping 12.1 patched: Update Manager, fix images and security bulletins",
+      summary: "For 12.1, fixes come through IBM webMethods Update Manager. IBM's own pages recommend testing fixes first and installing production from a fix image, so every server gets exactly the fixes you tested.",
+      facts: [
+        "IBM webMethods Update Manager 12.0 is the standalone tool that manages fixes and support patches for release 12.1. You install it on the same machine as the products it updates, and it manages installations of release 10.5 or higher.",
+        "In online mode Update Manager connects to Passport Advantage Online, so it needs an internet connection (direct or through a proxy) and valid credentials. IBM's download page says to enter your IBMid email address as the user name and your entitlement key as the password; the key is created in the IBM Dashboard under Container Software & Entitlement Keys.",
+        "The same IBM page says the Installer and Update Manager can be downloaded from IBM Fix Central, and that your network team must allow sdc.webmethods.io and cdn.sdc.webmethods.io.",
+        "Passport Advantage Online offers only the latest version of each fix, while an image keeps exactly the versions you downloaded into it. IBM recommends images for consistency across installations over time; the machine that installs from an image needs free disk space of at least twice the image size.",
+        "For a machine with no internet access, Update Manager can write an inventory of its products and installed fixes; you copy the inventory to a connected machine and build an image with the fixes you want.",
+        "IBM recommends verifying fixes in a development or test environment before production, and creating the fix image from that verified environment to install into production.",
+        "Update Manager installs the selected fixes and any fixes they depend on. If a product must be shut down for a fix, Update Manager asks for the product's connection details to shut it down.",
+        "Every installed fix creates a backup that lets you uninstall it and return to the previous fix version. If you delete the backup of the latest version, you can no longer uninstall the latest fix.",
+        "After a product version reaches its end of maintenance date, you see the latest fixes only if you have extended maintenance. You cannot install fixes into an existing installation that has both IBM webMethods and Software AG products.",
+        "IBM publishes security bulletins as IBM Support pages, and the fixes they name are installed with Update Manager. A bulletin's Affected Products and Versions are intended to be only supported versions that have not passed their end-of-support or warranty date."
+      ],
+      practice: "Patch in one direction: test, then promote. Install fixes in development or test, check each fix readme, build a fix image from that tested installation and install production from the image. Keep the latest fix backups so you can roll back, and check IBM's security bulletins on a schedule. Plan for 31 Oct 2027: after a release leaves support, its bulletins are not meant to list it, and the latest fixes need extended maintenance.",
+      sources: [142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152]
+    },
+    {
+      id: "security", reviewed: "2026-11-29", official: true, title: "Users, roles and sign-on for BPM",
+      summary: "People reach BPM through My webMethods Server: its directories decide who they are, roles group them, privileges decide what they may see and change, and Integration Server ACLs guard the services underneath.",
+      facts: [
+        "My webMethods Server keeps users, groups and roles from its system directory service in its own database; IBM says to use it for a moderate number of users and groups. It can also connect to external LDAP, ADSI or ADAM directories, or to a database used as a directory once that database is connected as an external data source.",
+        "As installed, the cluster user account is WEBM_CLUSTERUSER with the password manage. Do not delete it; change its password on one node of the cluster and restart all nodes for the change to take effect.",
+        "Role membership can be static, like a group, or dynamic. The My webMethods Users role holds the My webMethods Server Administrator by default; you add every other user to it.",
+        "Single sign-on uses SAML, and a user must be known on both the source server and the target. With a third-party identity provider, My webMethods Server is the SAML consumer and the identity provider is the SAML authority. Kerberos is also supported; if Kerberos sign-on fails, it falls back to the forms login page.",
+        "My webMethods Server can require two-factor authentication with a time-based one-time password (TOTP). Password complexity policies work only for the system directory, not for external directory services.",
+        "Access privileges decide what a user can see; functional privileges decide what they can change, and granting functional privileges requires granting access privileges. Only members of the My webMethods Server Administrator role can grant Monitor actions such as resubmit.",
+        "Monitor can also limit which business processes, services or documents a user may act on. IBM calls this content-based access or data-level security, and you assign it to a role.",
+        "With central user management, you add the My webMethods Users role to the MonitorAdministrators and MonitorUsers ACLs on the Integration Server that hosts Monitor. Task Engine permissions cover three aspects of task interaction, and the services in the WmTaskClient package are guarded by an Integration Server ACL that is Internal by default.",
+        "In 12.1 you turn on FIPS 140-3 mode for Integration Server by setting the WM_ENABLE_FIPS environment variable to true and restarting. The minimum password length is then 10 characters, and IBM notes that Integration Server itself is not considered FIPS 140 certified."
+      ],
+      practice: "Connect My webMethods Server to your corporate directory and use SAML single sign-on so people use their normal login. Change the WEBM_CLUSTERUSER password on day one. Give Monitor actions such as Resubmit and Modify and Resubmit through roles, not to named people, and narrow them with data-level security. If you need FIPS 140-3, plan it per product: IBM documents it for Integration Server and Universal Messaging, and the pages reviewed here describe none for My webMethods Server, Process Engine, Task Engine or Monitor (checked 29 Nov 2026).",
+      sources: [154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 33, 164, 165, 166, 167, 168, 169]
+    },
+    {
+      id: "containers", reviewed: "2026-11-29", official: true, title: "Containers: what IBM documents for BPM 12.1",
+      summary: "IBM publishes certified Integration Server, Microservices Runtime and Universal Messaging images. My webMethods Server, and the Task Engine on it, you build into an image yourself from a configured installation.",
+      facts: [
+        "Certified Integration Server images (for example ibm-webmethods-integration-integrationserver:12.1) use Red Hat Universal Base Image 9 Minimal; Microservices Runtime images come with ubi9-minimal or Alpine with a musl JDK. IBM's 12.1 page says license keys do not apply to webMethods 12.1 products and may be introduced in a later fix or release.",
+        "There is no pulled My webMethods Server image in these pages: the mws-docker.sh script in MWS/tools/docker/bin creates Dockerfiles and images from your own installation. Only single-instance installations can be containerized, and IBM recommends building from a fully configured installation with every application and layered product already installed.",
+        "By default the image includes Database Component Configurator, so My webMethods Server containers run database scripts and attempt to migrate the database at start-up; the SKIP_DCC variable skips that step. Each container also checks database connectivity, database integrity and volume consistency at start-up, and exits if a check fails.",
+        "The data volume holds the search index and events from the Task Engine lightweight event queue, and cannot be reused between containers. Containers expose a /health endpoint, and those with Task Engine check by default that they can reach the Integration Server that hosts the Process Engine.",
+        "Task Engine instances installed on My webMethods Server are containerized with it. In Integration Server or Microservices Runtime containers, the WmTaskClient package is configured at start-up through the application.properties file.",
+        "Copying BPM packages into an image does not put the process metadata into that environment's Process Audit schema. The Process Engine can deploy it when Upload Model is enabled on the WmPRT home page (Advanced > Upload Model).",
+        "Container clusters of My webMethods Server cannot be hybrid (containers plus servers or VMs). Clustering is left to Docker-native approaches and orchestrators such as Kubernetes; on Kubernetes, IBM says to define My webMethods Server with StatefulSet and Ingress objects."
+      ],
+      practice: "Treat containers as a build pipeline, not a download. Use IBM's certified images for Integration Server, Microservices Runtime and Universal Messaging, build your own My webMethods Server image from a fully configured installation, and switch on Upload Model so process metadata reaches the audit database. Give each My webMethods Server container its own data and logs volumes and watch /health. The pages reviewed here have no Helm chart or support statement for BPM components on Kubernetes beyond the StatefulSet and Ingress line (checked 29 Nov 2026); ask IBM before you commit to a design.",
+      sources: [182, 183, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181]
+    },
+    {
+      id: "ha-backup", reviewed: "2026-11-29", official: true, title: "High availability and backup",
+      summary: "A cluster spreads the work; it does not by itself survive the loss of its database. IBM's pages put the database, Universal Messaging and consistent backups at the centre of availability.",
+      facts: [
+        "A My webMethods Server cluster is active/active: all nodes run at once and share one database, and they exchange JMS events through Universal Messaging to keep their caches in sync. Nodes go into maintenance mode if no Universal Messaging URL is set or the server is unavailable.",
+        "A cluster has one Front End URL, behind a load balancer that must use sticky sessions. By itself the cluster does not provide high availability: the database server must have a failover capability.",
+        "If all Notification nodes go down, notification requests keep accumulating in the queue. A component deployed to one node is not deployed automatically to the other nodes.",
+        "Process Engine configuration settings are not propagated across a cluster: you apply them on each node. In a clustered or distributed Integration Server environment, the JMS Connection Client ID must be identical on all nodes.",
+        "Storage Cleaner must be enabled on at least one Process Engine node in the cluster, preferably several; if none has been running, a node that rejoins may transfer so much data that out-of-memory errors result.",
+        "A Universal Messaging active/active cluster needs 51% of its realms to form a functioning cluster. Back up all nodes in the same time frame, and shut a realm down before copying its data directory, because a backup taken while it runs could be inconsistent or corrupt.",
+        "The My webMethods Server database also holds Task Engine task status, distribution and business data. IBM recommends removing audit data from the IS Core Audit Log and Process Audit Log databases regularly; archived data can still be queried in the Archive database with SQL.",
+        "For upgrades, IBM says to shut down every product that connects to the database components before the backup, to back up the My webMethods Server installation directory together with its database, and calls an in-place upgrade on a live database risky, with complicated rollback."
+      ],
+      practice: "Design availability from the bottom up: a database with failover, a Universal Messaging cluster of at least three realms, then the Integration Server and My webMethods Server clusters on top. Keep a node checklist so every Process Engine has the same settings and Client ID, enable Storage Cleaner on more than one node, and deploy components to each My webMethods Server node. Back up databases, installation directories and Universal Messaging data together, and rehearse a restore before you need one.",
+      sources: [184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 197, 194, 86, 195, 198]
     },
     {
       id: "iwhi", reviewed: "2026-11-17", title: "IBM Integration (formerly webMethods Hybrid Integration, IWHI)",
@@ -572,7 +638,64 @@ window.KNOWLEDGE = {
     136: ["About Interrupting Behavior for Boundary Intermediate Events (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-interrupting-behavior-boundary-intermediate-events"],
     137: ["Call Activity Concepts (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-call-activity-concepts"],
     138: ["About Subprocess Types (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-subprocess-types"],
-    139: ["Basic Event Properties (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-basic-event-properties"]
+    139: ["Basic Event Properties (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-basic-event-properties"],
+    // v3.1: official IBM pages only; tools/verify_official.py re-checks a sentence on each
+    142: ["About IBM webMethods Update Manager (Installer 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=help-about-webmethods-update-manager"],
+    143: ["Update Manager requirements (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=manager-requirements"],
+    144: ["Connecting to Passport Advantage Online (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=updates-connecting-passport-advantage-online"],
+    145: ["How to download webMethods software (IBM Support)", "https://www.ibm.com/support/pages/how-download-webmethods-software"],
+    146: ["Installing fixes from an image (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=updates-installing-fixes-from-image"],
+    147: ["Creating an inventory (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=inventory-creating"],
+    148: ["Before installing fixes (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=updates-before-installing-fixes"],
+    149: ["Installing fixes from Passport Advantage Online (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=updates-installing-fixes-from-passport-advantage-online"],
+    150: ["Deleting fix backups (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=updates-deleting-fix-backups"],
+    151: ["Installing fixes for webMethods and Software AG products (Update Manager 12.0)", "https://www.ibm.com/docs/en/sum/12.0.0?topic=manager-installing-fixes-webmethods-software-ag-products"],
+    152: ["Security bulletin for Integration Server, with the note on affected versions (IBM Support)", "https://www.ibm.com/support/pages/node/7296466"],
+    154: ["Managing directory services (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=configuration-managing-directory-services"],
+    155: ["Configuring an external LDAP, ADSI or ADAM directory service (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=services-configuring-external-ldap-adsi-adam-directory-service"],
+    156: ["Configuring an external database directory service (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=services-configuring-external-database-directory-service"],
+    157: ["About roles in My webMethods Server (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=webmethods-about-roles-in-my-server"],
+    158: ["Configuring My webMethods Server single sign-on (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=security-configuring-my-webmethods-server-single-sign"],
+    159: ["Single sign-on with a third-party identity provider (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=cmwsss-configuring-single-sign-using-third-party-identity-provider"],
+    160: ["Configuring Kerberos authentication (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=security-configuring-kerberos-authentication"],
+    161: ["My webMethods Server and multi-factor authentication (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=configuration-my-webmethods-server-multi-factor-authentication"],
+    162: ["Using password complexity policies (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=security-using-password-complexity-policies"],
+    163: ["Managing access privileges and functional privileges (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=permissions-managing-access-privileges-functional-privileges"],
+    164: ["Configuring access to Monitor pages, actions and data (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-configuring-access-pages-actions-data"],
+    165: ["Adding My webMethods Users to the Monitor ACLs (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=management-adding-my-webmethods-users-monitor-acls"],
+    166: ["Configuring task permissions (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-configuring-task-permissions"],
+    167: ["Configuring the WmTaskClient package (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-configuring-wmtaskclient-package"],
+    168: ["Enabling FIPS 140-3 mode (Integration Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=server-enabling-fips-140-3-mode"],
+    169: ["FIPS 140-3 compliance in Integration Server (Integration Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-fips-140-3-compliance-in-integration-server"],
+    170: ["Creating and customizing Docker images for My webMethods Server installations (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=umwsd-creating-customizing-docker-images-my-webmethods-server-installations"],
+    171: ["Considerations when working with My webMethods Server containers (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=docker-considerations-when-working-my-webmethods-server-containers"],
+    172: ["Running My webMethods Server in Docker containers (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=docker-running-my-webmethods-server-in-containers"],
+    173: ["Considerations when building a Docker image for a My webMethods Server instance (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=ccdimwsi-considerations-when-building-docker-image-my-webmethods-server-instance"],
+    174: ["Environment variables that My webMethods Server containers support (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=amwsev-environment-variables-that-my-webmethods-server-containers-support"],
+    175: ["Managing assets and data in My webMethods Server containers (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=rcmwsc-managing-assets-data-in-my-webmethods-server-containers"],
+    176: ["Monitoring My webMethods Server containers (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=docker-monitoring-my-webmethods-server-containers"],
+    177: ["Running Task Engine with Docker (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-running-task-engine-docker"],
+    178: ["Configuring Task Client in Integration Server or Microservices Runtime containers (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=cwp-configuring-task-client-in-integration-server-microservices-runtime-containers"],
+    179: ["Metadata deployment in a Docker environment (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-metadata-deployment-in-docker-environment"],
+    180: ["Metadata deployment and process activation (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-metadata-deployment-process-activation"],
+    181: ["Clustering My webMethods Server containers (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=docker-clustering-my-webmethods-server-containers"],
+    182: ["Using Integration Server with Docker (Integration Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-using-integration-server-docker"],
+    183: ["Microservices Runtime vs Integration Server: no license keys in 12.1 (Integration Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-microservices-runtime-vs-integration-server"],
+    184: ["How a My webMethods Server cluster works (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=clustering-how-my-webmethods-server-cluster-works"],
+    185: ["The Front End URL (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=works-front-end-url"],
+    186: ["High availability in a My webMethods Server cluster (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=works-high-availability-in-my-webmethods-server-cluster"],
+    187: ["Considerations when building a My webMethods Server cluster (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=clustering-considerations-when-building-my-webmethods-server-cluster"],
+    188: ["Cluster roles (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=works-cluster-roles"],
+    189: ["Component deployment in a My webMethods Server cluster (My webMethods Server 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=works-component-deployment-in-my-webmethods-server-cluster"],
+    190: ["Configuring Process Engine settings (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings"],
+    191: ["Special considerations in clustered operation (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-special-considerations-in-clustered-operation"],
+    192: ["About Process Engine and JMS connection aliases (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-about-process-engine-jms-connection-aliases"],
+    193: ["Universal Messaging cluster overview (Universal Messaging 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/12.1.0?topic=concepts-universal-messaging-cluster-overview"],
+    194: ["My webMethods Server database components (Installer 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=requirements-my-webmethods-server-database-components"],
+    195: ["Prepare database components for migration (Installer 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=components-prepare-database-migration"],
+    197: ["Backup and recovery (Universal Messaging 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/12.1.0?topic=guide-backup-recovery"],
+    198: ["Same installation directory, hosts and ports; live database (Installer 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=scenarios-same-installation-directory-hosts-ports-live-database"],
+    199: ["Supported upgrade paths for IBM products on premises (Installer 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=supported-upgrade-paths-products-premises"]
   }
 };
 

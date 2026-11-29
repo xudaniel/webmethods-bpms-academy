@@ -32,7 +32,7 @@
     "entry.crash": "10 分钟速成", "entry.crashs": "什么都还不会",
     "entry.read": "阅读版", "entry.reads": "一页看完，可打印",
     "entry.play": "BPMS 闯关", "entry.plays": "小游戏，六关",
-    "entry.run": "在真引擎上跑", "entry.runs": "实验之后，一台真正的 Process Engine",
+    "entry.run": "在真引擎上跑", "entry.runs": "实验之后，一台真正的 Process Engine", "entry.up": "升级规划", "entry.ups": "10.15 → 12.1，只用 IBM 官方来源",
     "entry.kit": "课堂套件", "entry.kits": "不用电脑上课",
     "entry.brief": "高管简报", "entry.briefs": "给客户的一页纸",
     "entry.opt": "优化入门", "entry.opts": "课外的一课",

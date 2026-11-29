@@ -39,7 +39,7 @@
     <h2 data-i18n="run.pre.h">Prerequisites</h2>
     <ul>
       <li data-i18n="run.pre.1">An IBM entitlement. The 12.1 Docker guide says a pull without one is denied. The key is created at myibm.ibm.com → Container Software &amp; Entitlement Keys.</li>
-      <li data-i18n="run.pre.2">A Microservices Runtime license file. Docker reads it from <code>SAG_IS_LICENSE_FILE</code>. The helm chart wants the same key unless the image already has one.</li>
+      <li data-i18n="run.pre.2">A Microservices Runtime license file, if your setup still uses one. Docker reads it from <code>SAG_IS_LICENSE_FILE</code>, and the helm chart wants the same key unless the image already has one. IBM's 12.1 page <a href="https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-microservices-runtime-vs-integration-server">Microservices Runtime vs Integration Server</a> says license keys do not apply to webMethods 12.1 products and may be introduced in a later fix or release.</li>
       <li data-i18n="run.pre.3">Docker, with at least 4 GB of memory for the host, as the 12.1 guide states.</li>
       <li data-i18n="run.pre.4">Database Component Configurator (<code>dbConfigurator.sh</code>) from an IBM webMethods install. It was not found inside the public MSR image.</li>
     </ul>
@@ -133,7 +133,7 @@ cp .env.example .env
     <p class="sources" data-i18n="run.src.more">Operator detail, the helm sketch and the Chinese guide: <a href="examples/run-for-real/README.md">examples/run-for-real/README.md</a> · <a href="examples/run-for-real/README.zh-CN.md">中文</a></p>
   </article>
 </main>
-<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.2" id="version">v3.0.2</a> · © 2026 · independent learning resource · not affiliated with IBM · <a href="index.html">course</a></footer>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.1.0" id="version">v3.1.0</a> · © 2026 · independent learning resource · not affiliated with IBM · <a href="index.html">course</a></footer>
 <script src="js/i18n.js"></script>
 <script src="js/zh/run.js"></script>
 <script>I18N.page();</script>
