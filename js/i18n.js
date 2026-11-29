@@ -1,16 +1,16 @@
-// Language switch (#68): English (default) or 简体中文. Load first, before every other script.
-// ?lang=zh or ?lang=en sets it; the choice is remembered on this device. With no choice yet,
-// a browser whose first language is Chinese opens in Chinese.
+// Language switch (#68): English is the site's official, default language; 简体中文 is opt-in.
+// Load first, before every other script. ?lang=zh or ?lang=en, or the 中文 / English button in the
+// header, sets it, and that explicit choice is remembered on this device. The browser's own language
+// is never used: a first visit always opens in English.
 // Translations live in js/zh/*.js and register on window.ZH. Modules pick their data with
 // (window.LANG === "zh" && ZH.x) || window.X, and short UI strings with L("English", "中文").
 (function () {
-  const KEY = "wm-academy-lang-v1";
+  const KEY = "wm-academy-lang-v2"; // v2: drops choices v1 saved before English became the fixed default
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const put = (v) => { try { localStorage.setItem(KEY, v); } catch (e) { /* private mode */ } };
   const param = new URLSearchParams(location.search).get("lang");
   const saved = get();
-  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
-  const lang = param === "zh" || param === "en" ? param : saved === "zh" || saved === "en" ? saved : /^zh\b/i.test(nav) ? "zh" : "en";
+  const lang = param === "zh" || param === "en" ? param : saved === "zh" || saved === "en" ? saved : "en";
   if (param === "zh" || param === "en") put(param);
 
   window.LANG = lang;

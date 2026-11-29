@@ -19,7 +19,7 @@ window.KNOWLEDGE = {
       facts: [
         "webMethods 10.15 became generally available on 18 Oct 2022.",
         "10.15 reaches end of support on 31 Oct 2027. Paid extended support runs to 31 Oct 2028 (initial) and 31 Oct 2030 (ongoing, usage and known defects only). 10.15 is the last release supported on AIX and z/Linux.",
-        "IBM webMethods 11.1 release notes were published in September 2024 and include an IBM webMethods BPM section.",
+        "IBM webMethods 11.1 became generally available on 13 Sep 2024.",
         "IBM webMethods Integration 12.1 moves to a newer runtime based on Java 21 and Jakarta EE 10, adds FIPS 140-3 support and is easier to run in containers.",
         "12.1 is aimed mainly at self-managed, on-premises, container and hybrid deployments; SaaS follows IBM's continuous-delivery model instead."
       ],
@@ -440,7 +440,7 @@ window.KNOWLEDGE = {
     19: ["Introducing IBM webMethods Hybrid Integration (IBM)", "https://www.ibm.com/new/announcements/introducing-webmethods-hybrid-integration"],
     3: ["webMethods support lifecycle (IBM)", "https://www.ibm.com/support/pages/node/7180543"],
     4: ["Longer support for webMethods 10.15 (Software AG forum)", "https://tech.forums.softwareag.com/t/longer-support-for-webmethods-10-15/276574"],
-    5: ["IBM webMethods 11.1 release notes (copy)", "https://www.scribd.com/document/818628366/webmethods-release-notes"],
+    5: ["IBM webMethods Integration 11.1 lifecycle (IBM)", "https://www.ibm.com/support/pages/node/7167777"],
     6: ["From legacy integration to AI-ready architecture with IBM webMethods 12.1 (IBM community)", "https://community.ibm.com/community/user/blogs/noboru-tanaka/2026/07/23/ibm-webmethods12-ai-led-integration-arc"],
     7: ["Tuning Process Engine performance and quality of service", "https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/to-concepts_2.html"],
     8: ["Quality of service settings", "https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Run_BPs_and_CAs/runbpca-compendium/to-tuning_3.html"],

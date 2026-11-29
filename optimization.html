@@ -110,12 +110,13 @@ code{background:var(--bg);padding:1px 4px;border-radius:3px}
 <script>
 (function(){
 var ZH=false;
-try{var q=new URLSearchParams(location.search).get("lang");var st=localStorage.getItem("opt-lang");
-  ZH=q?q==="zh":st?st==="zh":/^zh/i.test(navigator.language||"");}catch(e){ZH=/^zh/i.test(navigator.language||"");}
+// English is the default; Chinese only on ?lang=zh or after the 中文 button. The browser language is never used.
+try{var q=new URLSearchParams(location.search).get("lang");var st=localStorage.getItem("opt-lang-v2");
+  ZH=q==="zh"||q==="en"?q==="zh":st==="zh";}catch(e){ZH=false;}
 function t(en,zh){return ZH?zh:en;}
 function setLang(z){ZH=z;document.body.classList.toggle("zh-on",z);document.documentElement.lang=z?"zh-CN":"en";
   document.getElementById("b-en").className=z?"":"on";document.getElementById("b-zh").className=z?"on":"";
-  try{localStorage.setItem("opt-lang",z?"zh":"en");}catch(e){}
+  try{localStorage.setItem("opt-lang-v2",z?"zh":"en");}catch(e){}
   renderAlgos();bb();if(typeof ro==='function')ro();if(typeof replay==='function')replay();}
 document.getElementById("b-en").onclick=function(){setLang(false);};
 document.getElementById("b-zh").onclick=function(){setLang(true);};

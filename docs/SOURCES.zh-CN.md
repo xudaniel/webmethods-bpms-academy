@@ -35,7 +35,7 @@
 - [规则开发概览 — Designer 10.7](https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-intro_business_rules.html)
 - [IBM webMethods Integration 12.1 生命周期 — IBM](https://www.ibm.com/support/pages/ibm-webmethods-integration121)
 - [IBM webMethods 12.1：从传统集成走向 AI 就绪架构 — IBM 社区](https://community.ibm.com/community/user/blogs/noboru-tanaka/2026/07/23/ibm-webmethods12-ai-led-integration-arc)
-- [IBM webMethods 11.1 发布说明（副本）](https://www.scribd.com/document/818628366/webmethods-release-notes)
+- [IBM webMethods Integration 11.1 生命周期（IBM）](https://www.ibm.com/support/pages/node/7167777)
 - [IBM webMethods Hybrid Integration 发布 — IBM](https://www.ibm.com/new/announcements/introducing-webmethods-hybrid-integration)
 
 **生命周期与监管**

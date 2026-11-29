@@ -35,7 +35,7 @@
 | G3. Each user role can find and follow the steps for its most common tasks, with a link to the official documentation | Four role guides with menu paths and sources, cheat sheets, self-checks, troubleshooting, site search |
 | G4. Every product fact can be traced to a public source | Each knowledge fact, guide step and control cites its source; each topic shows when it was last reviewed |
 | G5. The site works well on a phone, offline once loaded, and on paper | Phone-first layout tested at 390 px, installable app with offline cache, reading version, printable briefs and kit |
-| G6. Chinese readers get the same course | The whole site, the reading version, the briefs and the kit in Simplified Chinese; Chinese browsers open in Chinese |
+| G6. Chinese readers get the same course | The whole site, the reading version, the briefs and the kit in Simplified Chinese; English is the official default; Chinese is one tap away in the header |
 | G7. A trainer can teach a class with or without laptops | 3-hour workshop plan, lab sheet, unplugged classroom kit |
 
 **Non-goals**
@@ -161,7 +161,7 @@ Because the site collects no analytics by design, success is measured from outsi
 ## 12. Open questions
 
 1. **Licence:** which open licence to publish under (for example CC BY 4.0 for content and MIT for code)? Until decided, all rights are reserved.
-2. **Customer use:** is any internal review needed before the site is used in customer meetings? Run the three user tests first.
+2. **Use in meetings:** what guidance do presenters need before showing the site in a meeting? Run the three user tests first.
 3. **Domain:** keep `github.io`, or use a custom domain?
 
 ## 13. Author

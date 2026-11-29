@@ -21,7 +21,7 @@
 - 📦 **跟着一个故事学**：Mia 申请一台 1,200 美元的笔记本电脑，这张单子走遍整门课，经理 Sam、业务分析师 Priya、开发 Leo、运维 Omar 依次登场；每个栏目讲下一段故事，并显示单子现在走到哪一步 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **什么都不会？先上 10 分钟速成**：5 步、每步 2 分钟（BPMS 是什么、每一步谁来做、IBM webMethods 的几个组件、从画图到运行、为什么对 AI agent 重要），每步一张图，最后 3 道小题 → [10 分钟速成](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
 - 🧱 **先学基础**：7 节 2 分钟小课（流程与实例、每一步谁来做、五个 BPMN 图形、规则与流程分开、人工任务、引擎与审计记录、从画图到运行），每节配一张图和一道题 → [基础 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
-- 🌐 **用中文学**：点页头的 **中文** 按钮（或打开 `?lang=zh`），浏览器语言是中文时会直接打开中文版，你的选择也会被记住。整个网站都已译好：课程全部栏目、示意图、小游戏和测验、阅读版和两份高管简报 → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
+- 🌐 **用中文学**：点页头的 **中文** 按钮（或打开 `?lang=zh`），英文是本站的正式默认语言，总是先打开英文；中文一点就切换，你的选择会记在你的设备上。整个网站都已译好：课程全部栏目、示意图、小游戏和测验、阅读版和两份高管简报 → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 - 🌱 **每个术语都看得懂**：点任意带下划线的术语（BPMN、IS、MWS、Hot Deploy……），弹出一句大白话解释；打开**新手模式**，只显示最先需要的 17 个栏目 → 全站
 - 🗺️ **用一张图看懂整个产品**：从建模到审计记录，点任意一个框就跳到对应教程 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - 🎛️ **动手调设置**：切换服务质量设置，看各自换来什么、牺牲什么；或者调 AI agent 的审批额度，看决策日志怎么变 → [知识库](https://xudaniel.github.io/webmethods-bpms-academy/#knowledge) · [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)
@@ -168,7 +168,7 @@
 - **不插电课堂套件**（[`kit.html`](https://xudaniel.github.io/webmethods-bpms-academy/kit.html?lang=zh)）：每组 4 到 6 人、不用电脑的 40 分钟桌游。一张 A3 棋盘（Mia 的采购流程，带泳道）、12 张申请卡、规则卡（第 1 版，以及中途 Hot Deploy 用的第 2 版）、一张四眼原则控制卡、8 张事件卡（定时器、休假、订购系统宕机、新版本没开启、服务器重启、Hot Deploy、委派、Sam 自己的申请）、审计日志表、三轮各 10 分钟的主持人说明、对照 Monitor 的复盘和参考答案。卡片上每条产品说法都链接到课程里注明出处的栏目。黑白打印即可，A3 和 A4 / Letter 都行，中英文都有。
 
 ### 给新手的大白话
-- **🌐 中文 / English**（页头开关，会记在你的设备上；也可以用 `?lang=zh` / `?lang=en`）：和英文版一样详细的简体中文版。产品和界面名称保留英文，方便你对照真实产品和 IBM 文档。分批翻译（[#68](https://github.com/Xudaniel/webmethods-bpms-academy/issues/68)）：互动课程全部栏目已完成，包括术语表（46 个）、测验（36 题）、受监管行业的合规控制、决策实验室、修图闯关和所有示意图，还有阅读版（全部 23 章）和两份高管简报。浏览器首选语言是中文时，在你选择语言之前都会打开中文版。
+- **🌐 中文 / English**（页头开关，会记在你的设备上；也可以用 `?lang=zh` / `?lang=en`）：和英文版一样详细的简体中文版。产品和界面名称保留英文，方便你对照真实产品和 IBM 文档。分批翻译（[#68](https://github.com/Xudaniel/webmethods-bpms-academy/issues/68)）：互动课程全部栏目已完成，包括术语表（46 个）、测验（36 题）、受监管行业的合规控制、决策实验室、修图闯关和所有示意图，还有阅读版（全部 23 章）和两份高管简报。英文是正式默认语言：无论浏览器是什么语言，每个页面都先打开英文，点 中文 才切换。
 - **点任意带下划线的术语**（课程和阅读版都有），弹出一句大白话解释、技术定义和术语表链接；手机上从屏幕底部弹出。测验题不加下划线，照样考得到你。
 - **🌱 新手模式**（页头开关，记在你的设备上）：标签栏和 ☰ 菜单只显示 17 个新手栏目；每个栏目开头有一段「In plain words」通俗说明；进阶栏目会提示可以先跳过，「上一节 / 下一节」也会自动跳过它们。
 
