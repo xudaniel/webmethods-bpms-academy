@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>Run it for real — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="From the in-browser simulator to a real IBM webMethods BPM 12.1 Process Engine: Microservices Runtime, Universal Messaging and a database. Every product fact is cited. By Daniel Yuanpeng Xu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="run-page">
+<header>
+  <h1 data-i18n="run.h1">Run it for real</h1>
+  <p data-i18n="run.lead">The simulator, the lab and BPMS Quest stay in the browser. This track starts a real IBM webMethods BPM 12.1 Process Engine.</p>
+  <p><a href="index.html#lab" style="color:#fff" data-i18n="run.back">← Back to the lab</a></p>
+</header>
+<main>
+  <article class="card">
+    <h2 data-i18n="run.what.h">What changes</h2>
+    <p data-i18n="run.what.p">You leave the loan simulator and stand up Microservices Runtime with the Process Engine package <code>WmPRT</code>, Universal Messaging, and PostgreSQL. The files are in <a href="examples/run-for-real/README.md">examples/run-for-real/</a>. My webMethods Server, the Task Engine and Business Rules are not in this minimal stack. The helm example this track follows calls My webMethods Server optional.</p>
+    <p class="callout" data-i18n="run.what.note">Independent learning resource by Daniel Yuanpeng Xu. Not an official IBM site and not endorsed by IBM or Software AG. Only public sources are used. Where a step could not be checked against a public page, it says so. This repository did not pull the images.</p>
+  </article>
+
+  <article class="card" id="prereq">
+    <h2 data-i18n="run.pre.h">Prerequisites</h2>
+    <ul>
+      <li data-i18n="run.pre.1">An IBM entitlement. The 12.1 Docker guide says a pull without one is denied. The key is created at myibm.ibm.com → Container Software &amp; Entitlement Keys.</li>
+      <li data-i18n="run.pre.2">A Microservices Runtime license file. Docker reads it from <code>SAG_IS_LICENSE_FILE</code>. The helm chart wants the same key unless the image already has one.</li>
+      <li data-i18n="run.pre.3">Docker, with at least 4 GB of memory for the host, as the 12.1 guide states.</li>
+      <li data-i18n="run.pre.4">Database Component Configurator (<code>dbConfigurator.sh</code>) from an IBM webMethods install. It was not found inside the public MSR image.</li>
+    </ul>
+  </article>
+
+  <article class="card" id="steps">
+    <h2 data-i18n="run.steps.h">Steps</h2>
+    <ol class="howto-steps">
+      <li>
+        <strong data-i18n="run.s1">Log in to the 12.1 entitled registry</strong>
+        <p data-i18n="run.s1p">Command from the Integration Server 12.1 Docker guide. A different page, the helm chart, uses containers.webmethods.io and <code>sagcr.azurecr.io</code> with a default tag of 10.15. Those are not the same catalog on the pages checked here.</p>
+        <pre>docker login cp.icr.io -u cp -p &lt;entitlement key&gt;</pre>
+      </li>
+      <li>
+        <strong data-i18n="run.s2">Build an image that actually contains the Process Engine</strong>
+        <p data-i18n="run.s2p">The published process-engine example says to build with product codes <code>MSC,wmprt,PIEContainerExternalRDBMS,Monitor</code>. The certified image <code>cp.icr.io/cp/webmethods/integration/ibm-webmethods-integration-microservicesruntime:12.1</code> is the base MSR image. The 12.1 Docker guide says that image does not include external database drivers, and Deployer 12.1 says <code>WmPRT</code> is installed by the installer, not deployed later. Set <code>WM_MSR_IMAGE</code> to the image you built. This repo does not invent a Dockerfile for that build.</p>
+      </li>
+      <li>
+        <strong data-i18n="run.s3">Start the database and Universal Messaging</strong>
+        <p data-i18n="run.s3p">Universal Messaging uses the 12.1 image named in IBM's container docs, on ports 9000 and 9200. PostgreSQL is <code>postgres:16</code>, a Docker Official Image. IBM lists PostgreSQL as a supported database and does not publish this tag.</p>
+        <pre>cd examples/run-for-real
+cp .env.example .env
+./scripts/up.sh</pre>
+      </li>
+      <li>
+        <strong data-i18n="run.s4">Create the database components, then the two topics</strong>
+        <p data-i18n="run.s4p"><code>scripts/dcc.sh</code> creates <code>ProcessEngine</code> (plus the IS components the 10.15 external-RDBMS chapter names) in <code>wmpe</code>, <code>ProcessAudit</code> in <code>wmpa</code>, and <code>Archive</code> in <code>wmarchive</code>. Archive must be a different database. Without <code>DCC_BIN</code> the script prints the commands and exits 2. <code>scripts/create-um-topics.sh</code> runs the helm example's <code>CreateJMSTopic</code> for <code>PEBroadcastTopic</code> and <code>PERestartTopic</code>. You still create a Shared Durable connection factory named <code>local_um</code> in Enterprise Manager. That name is on the 11.1 procedure. The 12.1 overview says to create a connection factory and does not repeat the name.</p>
+      </li>
+      <li>
+        <strong data-i18n="run.s5">Start Microservices Runtime</strong>
+        <p data-i18n="run.s5p"><code>up.sh</code> does this last, only after DCC and the topics. It mounts your license and a configuration variables template (<code>SAG_IS_CONFIG_PROPERTIES</code>). Pool names and <code>peproperty.watt.prt.*</code> come from the helm example. There is no My webMethods connection in the file, because this stack does not start MWS.</p>
+      </li>
+    </ol>
+  </article>
+
+  <article class="card" id="check">
+    <h2 data-i18n="run.check.h">How you know it works</h2>
+    <ul>
+      <li data-i18n="run.check.1"><code>docker compose ps</code> shows the database, Universal Messaging, and, after the engine profile, Microservices Runtime.</li>
+      <li data-i18n="run.check.2">Open <code>http://localhost:5555</code>. The 12.1 guide exposes primary port 5555. It does not state the Administrator password. <code>manage</code> in the helm example is the database password, not the server password.</li>
+      <li data-i18n="run.check.3">In Integration Server Administrator, <strong>Settings → JDBC Pools</strong> (the path on the Monitor archive page): pools <code>pe</code>, <code>pa</code> and <code>archive</code> connect, and the <code>Archiving</code> functional alias points at <code>archive</code>.</li>
+      <li data-i18n="run.check.4">The <code>WmPRT</code> package is present. If the log cannot find the JNDI name <code>PEBroadcastTopic</code>, the topics or the <code>local_um</code> factory are missing.</li>
+    </ul>
+  </article>
+
+  <article class="card" id="down">
+    <h2 data-i18n="run.down.h">Tear down</h2>
+    <p data-i18n="run.down.p"><code>./scripts/down.sh</code> runs <code>docker compose --profile engine down -v</code>. The volume flag deletes the database. The next start needs Database Component Configurator again.</p>
+  </article>
+
+  <article class="card" id="map">
+    <h2 data-i18n="run.map.h">The course process, on this engine</h2>
+    <p data-i18n="run.map.p">There is no sample Designer project in this repo. A project that had not been opened in Designer 12.1 would be a guess. Build the purchase-approval process from the <a href="index.html#lab">30-minute lab</a> against the server you started.</p>
+    <div class="table-wrap"><table>
+      <tr><th data-i18n="run.map.th1">Course idea</th><th data-i18n="run.map.th2">Real component</th><th data-i18n="run.map.th3">In this stack</th></tr>
+      <tr><td data-i18n="run.map.r1a">Loan simulator</td><td data-i18n="run.map.r1b">A process model on <code>WmPRT</code></td><td data-i18n="run.map.r1c">You draw it in Designer. It is not shipped here</td></tr>
+      <tr><td data-i18n="run.map.r2a">Lab user task, My Inbox</td><td data-i18n="run.map.r2b">Task Engine on My webMethods Server</td><td data-i18n="run.map.r2c">Not started. The example marks MWS optional</td></tr>
+      <tr><td data-i18n="run.map.r3a">Decision lab, Hot Deploy</td><td data-i18n="run.map.r3b">webMethods Business Rules</td><td data-i18n="run.map.r3c">Not in the product-code list above</td></tr>
+      <tr><td data-i18n="run.map.r4a">Execution Enabled, Monitor</td><td data-i18n="run.map.r4b">Monitor UI in My webMethods, reading Process Audit</td><td data-i18n="run.map.r4c">The audit database is created. The UI needs MWS</td></tr>
+      <tr><td data-i18n="run.map.r5a">Quality of service</td><td data-i18n="run.map.r5b">Run-time properties on the model in Designer</td><td data-i18n="run.map.r5c">Not a setting in docker-compose.yml</td></tr>
+    </table></div>
+    <p data-i18n="run.map.foot">What you can run on this engine alone is a process whose steps are Integration Server services, after you build, upload and enable it. Enabling, and any user task, needs My webMethods Server.</p>
+  </article>
+
+  <article class="card" id="unverified">
+    <h2 data-i18n="run.gap.h">Not verified</h2>
+    <ul>
+      <li data-i18n="run.gap.1"><code>CreateJMSTopic</code> on the 12.1 server image. The command is from the chart's <code>universalmessaging-tools:10.15</code> image.</li>
+      <li data-i18n="run.gap.2">A command line for the <code>local_um</code> factory on 12.1. No <code>realm.yaml</code> is shipped, because its schema was not found.</li>
+      <li data-i18n="run.gap.3">That 12.1 <code>dbConfigurator.sh</code> accepts <code>-d pgsql</code> together with a <code>jdbc:wm:postgresql://</code> URL. The helm example uses <code>--dbms postgresql</code> and <code>-pr IS,PRE</code>, which this script does not run. If a name is rejected, <code>-pc</code> lists component names.</li>
+      <li data-i18n="run.gap.4">That the product codes are unchanged in the 12.1 installer. They are the codes in the published example, next to a 10.15 DCC tag.</li>
+    </ul>
+  </article>
+
+  <article class="card" id="sources">
+    <h2 data-i18n="run.src.h">Sources</h2>
+    <ol class="sources">
+      <li><a href="https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/examples/process-engine/README.md">Process Engine example (product codes, DCC, databases, UM)</a></li>
+      <li><a href="https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/examples/process-engine/values.yaml">values.yaml (pools, topics, peproperty keys)</a></li>
+      <li><a href="https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/helm/README.md">MSR helm chart (containers.webmethods.io, license, default image 10.15)</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-using-integration-server-docker">Integration Server 12.1 with Docker</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-environment-variables">Environment variables, 12.1</a> · <a href="https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-configuration-variables-template-assets">template assets, 12.1</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/12.1.0?topic=containers-running-in-fips-140-3-mode">Universal Messaging 12.1 image and ports</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=requirements-process-engine-database-components">Process Engine database components, 12.1</a> · <a href="https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/11.1.0?topic=configurator-database-component-command">dbConfigurator command, 11.1</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-overview">Process Engine overview, 12.1</a> · <a href="https://docs.webmethods.io/on-premises/webmethods-process-engine/en/11.1.0/webhelp/wpe-webhelp/ta-configuring_monitoring_configuring_for.html">Configuring Process Engine for Universal Messaging, 11.1</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=runtimes-about-runtime-based-deployment">Deployer 12.1: WmPRT is installed, not deployed</a></li>
+    </ol>
+    <p class="sources" data-i18n="run.src.more">Operator detail, the helm sketch and the Chinese guide: <a href="examples/run-for-real/README.md">examples/run-for-real/README.md</a> · <a href="examples/run-for-real/README.zh-CN.md">中文</a></p>
+  </article>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.0" id="version">v3.0.0</a> · © 2026 · independent learning resource · not affiliated with IBM · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/run.js"></script>
+<script>I18N.page();</script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

@@ -31,7 +31,8 @@ window.PATHS = {
         { go: "knowledge", kb: "engine", t: "Process Engine and quality of service", why: "The settings that decide speed versus guarantees." },
         { go: "howto", role: "dev", t: "Model, build and switch on", why: "Including the step everyone misses: Execution Enabled." },
         { go: "lab", t: "Hands-on lab", why: "Your first running process in 30 minutes." },
-        { go: "trouble", area: "Start and deploy", t: "When it won't start", why: "The flowchart and the usual causes." }
+        { go: "trouble", area: "Start and deploy", t: "When it won't start", why: "The flowchart and the usual causes." },
+        { href: "run.html", t: "Run it for real", why: "After the lab: the same ideas on a Process Engine you start yourself." }
       ] },
     { id: "analyst", icon: "📐", name: "Business analyst", intro: "You own the rules and the policy. About 20 minutes.",
       steps: [
@@ -119,7 +120,8 @@ window.PATHS = {
         const sec = document.getElementById(rid[go] || ""), h = sec && sec.querySelector("h2"), m = h && h.textContent.match(/^(\d+)\./);
         return m ? tl("ch. ", "第 ") + m[1] + tl("", " 章") : tl("interactive version", "互动版");
       };
-      const rows = P.roles.map((r) => `<tr><td><strong>${r.icon} ${esc(r.name)}</strong></td><td>${r.steps.filter((st) => st.go !== "crash").map((st) => esc(st.t) + tl(" (", "（") + esc(chap(st.go)) + tl(")", "）")).join(" → ")}</td></tr>`).join("");
+      const where = (st) => st.go ? chap(st.go) : tl("separate page", "单独一页");
+      const rows = P.roles.map((r) => `<tr><td><strong>${r.icon} ${esc(r.name)}</strong></td><td>${r.steps.filter((st) => st.go !== "crash").map((st) => esc(st.t) + tl(" (", "（") + esc(where(st)) + tl(")", "）")).join(" → ")}</td></tr>`).join("");
       why.querySelector("h2").insertAdjacentHTML("afterend", fig +
         `<h3>${tl("Which chapters should I read?", "我该读哪几章？")}</h3><div class="table-wrap"><table id="r-paths"><tr><th>${tl("You are", "你是")}</th><th>${tl("Read in this order", "按这个顺序读")}</th></tr>${rows}</table></div>`);
     }
@@ -140,6 +142,7 @@ window.PATHS = {
     }, 30);
   }
   function go(o) {
+    if (o.href) { location.href = o.href; return; }
     if (location.hash === "#" + o.go) window.dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = o.go;
     land(o);
   }
@@ -157,7 +160,7 @@ window.PATHS = {
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* this visit only */ } };
   const role = () => P.roles.find((r) => r.id === st.role) || P.roles[0];
   const stepKey = (r, i) => `${r.id}:${i}`;
-  const mins = (s) => { const t = window.READTIMES || {}; return s.go === "lab" ? 30 : (s.kb && t["kb:" + s.kb]) || t[s.go] || ""; };
+  const mins = (s) => { if (!s.go) return ""; const t = window.READTIMES || {}; return s.go === "lab" ? 30 : (s.kb && t["kb:" + s.kb]) || t[s.go] || ""; };
 
   $("role-chips").innerHTML = P.roles.map((r) => `<button type="button" class="role-chip" role="radio" data-r="${r.id}"><span>${r.icon}</span> ${esc(r.name)}</button>`).join("");
   function paint() {
@@ -166,7 +169,7 @@ window.PATHS = {
     const n = r.steps.filter((_, i) => st.done[stepKey(r, i)]).length;
     $("path-intro").innerHTML = `${esc(r.intro)} <strong class="path-count">${n} / ${r.steps.length} ${U.done}</strong>`;
     $("beginner-path").innerHTML = r.steps.map((s, i) => `<li class="${st.done[stepKey(r, i)] ? "done-step" : ""}">
-      <a href="#${s.go}" data-step="${i}"><strong>${esc(s.t)}</strong></a>${mins(s) ? ` <span class="rt">· ${mins(s)} ${U.min}</span>` : ""}<br><small>${esc(s.why)}</small></li>`).join("");
+      <a href="${s.href || "#" + s.go}" data-step="${i}"><strong>${esc(s.t)}</strong></a>${mins(s) ? ` <span class="rt">· ${mins(s)} ${U.min}</span>` : ""}<br><small>${esc(s.why)}</small></li>`).join("");
   }
   $("role-chips").addEventListener("click", (e) => { const b = e.target.closest(".role-chip"); if (!b) return; st.role = b.dataset.r; save(); paint(); });
   $("beginner-path").addEventListener("click", (e) => {
@@ -186,8 +189,9 @@ window.PATHS = {
     const sec = document.getElementById(cur), pn = sec && sec.querySelector(".prevnext");
     if (!sec) return;
     const nxt = r.steps[i + 1];
+    const nxtHref = nxt ? (nxt.href || "#" + nxt.go) : "";
     const html = `<div class="path-next">${r.icon} <strong>${U.yourPath} (${esc(r.name)})</strong>: ${U.step(i + 1, r.steps.length)}. ` +
-      (nxt ? `<a href="#${nxt.go}" data-next="${i + 1}">${U.next}: ${esc(nxt.t)} →</a>` : `<span>${U.complete} <a href="#start">${U.another}</a></span>`) + `</div>`;
+      (nxt ? `<a href="${nxtHref}" data-next="${i + 1}">${U.next}: ${esc(nxt.t)} →</a>` : `<span>${U.complete} <a href="#start">${U.another}</a></span>`) + `</div>`;
     if (pn) pn.insertAdjacentHTML("beforebegin", html); else sec.insertAdjacentHTML("beforeend", html);
   }
   document.addEventListener("click", (e) => {

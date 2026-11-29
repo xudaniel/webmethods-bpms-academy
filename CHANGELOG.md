@@ -3,6 +3,19 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] — 2026-11-29
+
+A real Process Engine, and a front door you can see in one glance. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- **Run it for real** (`run.html`, English and 中文): the step after the simulator, the 30-minute lab and BPMS Quest. It takes a learner from the browser to a minimal IBM webMethods BPM 12.1 runtime: Microservices Runtime with the Process Engine (`WmPRT`), Universal Messaging and PostgreSQL. Files in `examples/run-for-real/` are a Docker Compose file, Database Component Configurator and topic scripts, a configuration-variables template, and a Helm values sketch taken from IBM's published process-engine example. Product codes, image names, ports and property keys are cited. Anything that could not be checked on a public page is listed as not verified. There is no sample Designer project: the page maps the course's purchase-approval lab onto the real components, and says which of those (Task Engine, Business Rules, Monitor's My webMethods screens) this minimal stack does not start. Linked from the role path for process developers, the lab, the simulator, the BPMS Quest certificate, the section menu and both READMEs.
+- **Release notes** for this version: `docs/RELEASE-NOTES-v3.0.0.md`.
+
+### Changed
+- **README.md and README.zh-CN.md** are about one screen: positioning, the role-picker as the primary call to action, screenshots, six entry points, the existing disclaimer, the author and the citation. The feature list, course detail, contributor guide and source list moved to `docs/FEATURES.md`, `docs/CONTRIBUTING.md` and `docs/SOURCES.md` (and the Chinese twins). Old README anchors still land on this file and point at the new page.
+- **The course opens on the role picker.** Reading version, BPMS Quest, Run it for real, the classroom kit, the executive briefs and the optimization primer are branches on Start here and in the sections menu. No page was removed, and existing section URLs are unchanged.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.0.0**.
+
 ## [2.7.0] — 2026-11-23
 
 Learn by playing: a game course in one file, and hands-on tools inside the knowledge base. **Author: Daniel Yuanpeng Xu.**

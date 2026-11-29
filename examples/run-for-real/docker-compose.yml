@@ -1,0 +1,54 @@
+# Laptop stack for the academy track "Run it for real".
+# IBM image names, tags and property keys are cited in README.md.
+# postgres:16 is the Docker Official Image, not an IBM image and not an IBM-stated tag.
+
+name: wm-run-for-real
+
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:16}
+    environment:
+      POSTGRES_USER: ${WM_DB_USER:-wm}
+      POSTGRES_PASSWORD: ${WM_DB_PASSWORD:-manage}
+      POSTGRES_DB: wmpe
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d wmpe"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  um:
+    # IBM webMethods Universal Messaging 12.1, entitled registry.
+    # https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/12.1.0?topic=containers-running-in-fips-140-3-mode
+    image: ${WM_UM_IMAGE:-cp.icr.io/cp/webmethods/universalmessaging/universalmessaging-server:12.1}
+    ports:
+      - "9000:9000"
+      - "9200:9200"
+
+  msr:
+    profiles: ["engine"]
+    # Not a public tag. Build this image with product codes
+    # MSC,wmprt,PIEContainerExternalRDBMS,Monitor and set WM_MSR_IMAGE.
+    # The name wm-msr-pe:local is only a local default.
+    image: ${WM_MSR_IMAGE:-wm-msr-pe:local}
+    ports:
+      - "5555:5555"
+    environment:
+      SAG_IS_LICENSE_FILE: /license/licenseKey.xml
+      SAG_IS_CONFIG_PROPERTIES: /config/application.properties
+    volumes:
+      - ${WM_LICENSE_FILE:-./license/licenseKey.xml}:/license/licenseKey.xml:ro
+      - ./config/application.properties:/config/application.properties:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      um:
+        condition: service_started
+
+volumes:
+  db-data:

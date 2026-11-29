@@ -511,3 +511,12 @@ nav .search-btn { z-index: 1; }
 .kbp-quest > span:first-child { font-size: 1.8rem; } .kbp-quest > span:nth-child(2) { flex: 1; } .kbp-quest strong { display: block; } .kbp-quest small { opacity: .92; }
 .kb-facts li.kb-hit { background: #fcf4d6; outline: 2px solid #f1c21b; border-radius: 6px; transition: background .3s; }
 @media print { .kbp { display: none !important; } }
+
+/* v3: role path is the front door; other entry pages are branches */
+.path-primary { border: 2px solid var(--primary); }
+.path-primary h2 { margin-top: 0; }
+a.tile { display: block; text-decoration: none; color: inherit; }
+.run-page pre { white-space: pre-wrap; overflow-x: auto; background: #f2f4f8; padding: .7rem; border-radius: 8px; }
+.run-page a, .run-page code, .run-page pre, .run-page td { overflow-wrap: anywhere; }
+.run-page .table-wrap { max-width: 100%; }
+.run-page header a { overflow-wrap: normal; }

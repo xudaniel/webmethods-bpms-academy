@@ -34,7 +34,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v2.7.0" not in await page.inner_text("#version"):
+        if "v3.0.0" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -869,6 +869,34 @@ async def main():
         if await tp.locator('#teach a[href="kit.html"]').count() != 1:
             failures.append("Teach a class should link to the classroom kit")
         await tp.close()
+        # v3: role path is the front door; Run it for real is the step after the lab and the quest
+        home = await browser.new_page(viewport={"width": 390, "height": 844})
+        home.on("pageerror", lambda e: errors.append("home: " + str(e)))
+        await home.goto("http://127.0.0.1:8765/index.html")
+        first = await home.evaluate("document.querySelector('#start .card').id")
+        if first != "path-card":
+            failures.append("start page should open on the role picker")
+        for href in ["read.html", "play.html", "run.html", "kit.html", "brief.html", "optimization.html"]:
+            if await home.locator(f"#entry-branches a[href='{href}']").count() != 1:
+                failures.append(f"entry branches missing {href}")
+        if await home.locator("#lab-real a[href='run.html']").count() != 1:
+            failures.append("lab should link to run.html")
+        await home.click(".role-chip[data-r=dev]")
+        if "Run it for real" not in await home.inner_text("#beginner-path"):
+            failures.append("developer path should end at Run it for real")
+        await home.close()
+        for lang, phrase in [("en", "Run it for real"), ("zh", "在真引擎上跑")]:
+            rp = await browser.new_page(viewport={"width": 360, "height": 780})
+            rp.on("pageerror", lambda e: errors.append(f"run.html: {e}"))
+            await rp.goto(f"http://127.0.0.1:8765/run.html?lang={lang}")
+            body = await rp.inner_text("body")
+            if phrase not in body or "WmPRT" not in body or "PEBroadcastTopic" not in body:
+                failures.append(f"run.html ({lang}) missing the real-engine track")
+            if await rp.locator("a[href*='webmethods-helm-charts']").count() < 1:
+                failures.append(f"run.html ({lang}) should cite the helm example")
+            if await rp.evaluate("document.documentElement.scrollWidth") > 360:
+                failures.append(f"run.html ({lang}) scrolls sideways at 360 px")
+            await rp.close()
         await browser.close()
     srv.shutdown()
     # Diagram images referenced by knowledge topics must exist (missing ones are hidden on the page, but reported here)
@@ -878,6 +906,35 @@ async def main():
             print(f"WARN: knowledge diagram not in repo yet: {img} (hidden on the page)")
     if os.path.getsize("js/app.js") < 5000:
         failures.append("js/app.js looks truncated")
+    readme = open("README.md", encoding="utf-8").read()
+    if readme.count("\n") > 180:
+        failures.append("README.md should stay about one screen plus old anchors")
+    if "Independent learning resource by Daniel Yuanpeng Xu." not in readme:
+        failures.append("English disclaimer wording changed")
+    zh_readme = open("README.zh-CN.md", encoding="utf-8").read()
+    if "不是 IBM 官方网站，未获 IBM 或 Software AG 背书。" not in zh_readme:
+        failures.append("Chinese disclaimer wording changed")
+    for rel in ["docs/FEATURES.md", "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.md", "docs/CONTRIBUTING.zh-CN.md",
+                "docs/SOURCES.md", "docs/SOURCES.zh-CN.md", "docs/RELEASE-NOTES-v3.0.0.md",
+                "examples/run-for-real/README.md", "examples/run-for-real/docker-compose.yml",
+                "examples/run-for-real/scripts/dcc.sh", "run.html"]:
+        if not os.path.exists(rel):
+            failures.append("missing " + rel)
+    if "wm-academy-v3.0.0" not in open("sw.js", encoding="utf-8").read() or "run.html" not in open("sw.js", encoding="utf-8").read():
+        failures.append("service worker cache should be v3.0.0 and include run.html")
+    link_re = re.compile(r'\]\(([^)]+)\)')
+    for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
+                "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",
+                "examples/run-for-real/README.md"]:
+        base = os.path.dirname(rel)
+        for href in link_re.findall(open(rel, encoding="utf-8").read()):
+            if href.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path = href.split("#", 1)[0]
+            if not path:
+                continue
+            if not os.path.exists(os.path.normpath(os.path.join(base, path))):
+                failures.append(f"broken link in {rel}: {href}")
     problems = failures + [f"js error: {e}" for e in errors]
     print("\n".join(problems) if problems else "OK: all sections, simulator and scan lab passed, including the knowledge base")
     sys.exit(1 if problems else 0)

@@ -1,0 +1,73 @@
+# Configuration variables template for this laptop Process Engine.
+# Loaded by SAG_IS_CONFIG_PROPERTIES (IBM webMethods Integration Server 12.1,
+# Environment Variables). Key shapes jdbc.<alias>.* , jdbcfunc.<function>.connPoolAlias,
+# jms.<alias>.* , jndi.<alias>.providerURL and messaging.<alias>.* are on the
+# 12.1 configuration-variables template asset page:
+# https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-configuration-variables-template-assets
+#
+# Pool names, function names and the peproperty.* keys are the ones in IBM's
+# published Process Engine example (helm chart, "Values as plain text"):
+# https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/examples/process-engine/README.md
+# peproperty.* and settings.watt.* below were not in the 12.1 asset table checked
+# for this track. They are copied from that example, which points at the 10.15
+# Process Engine configuration page.
+#
+# db and um are the Docker Compose service names in this folder.
+# __WM_DB_USER__ and __WM_DB_PASSWORD__ are filled by scripts/render-config.sh.
+# The published example uses user wm and password manage. Local laptops only.
+
+jdbc.pe.dbURL=jdbc:wm:postgresql://db:5432;databaseName=wmpe
+jdbc.pe.userid=__WM_DB_USER__
+jdbc.pe.password=__WM_DB_PASSWORD__
+jdbc.pe.driverAlias=DataDirect Connect JDBC PostgreSQL Driver
+jdbc.pe.maxConns=10
+
+jdbc.pa.dbURL=jdbc:wm:postgresql://db:5432;databaseName=wmpa
+jdbc.pa.userid=__WM_DB_USER__
+jdbc.pa.password=__WM_DB_PASSWORD__
+jdbc.pa.driverAlias=DataDirect Connect JDBC PostgreSQL Driver
+jdbc.pa.maxConns=10
+
+jdbc.archive.dbURL=jdbc:wm:postgresql://db:5432;databaseName=wmarchive
+jdbc.archive.userid=__WM_DB_USER__
+jdbc.archive.password=__WM_DB_PASSWORD__
+jdbc.archive.driverAlias=DataDirect Connect JDBC PostgreSQL Driver
+
+jdbcfunc.ISCoreAudit.connPoolAlias=pe
+jdbcfunc.ISDashboardStats.connPoolAlias=pe
+jdbcfunc.ISInternal.connPoolAlias=pe
+jdbcfunc.Xref.connPoolAlias=pe
+jdbcfunc.ProcessEngine.connPoolAlias=pe
+jdbcfunc.DocumentHistory.connPoolAlias=pe
+jdbcfunc.ProcessAudit.connPoolAlias=pa
+jdbcfunc.Archiving.connPoolAlias=archive
+
+messaging.IS_UM_CONNECTION.url=nsp://um:9000
+messaging.IS_UM_CONNECTION.CLIENTPREFIX=run-for-real
+messaging.IS_UM_CONNECTION.default=true
+messaging.IS_UM_CONNECTION.type=UM
+messaging.IS_UM_CONNECTION.enableRequestReply=false
+messaging.IS_UM_CONNECTION.useCSQ=false
+messaging.IS_UM_CONNECTION.enabled=true
+
+jndi.DEFAULT_IS_JNDI_PROVIDER.providerURL=nsp://um:9000
+jndi.DEFAULT_IS_JNDI_PROVIDER.enabled=true
+
+jms.DEFAULT_IS_JMS_CONNECTION.clientID=run-for-real
+jms.DEFAULT_IS_JMS_CONNECTION.enabled=true
+jms.DEFAULT_IS_JMS_CONNECTION.csqSize=0
+jms.PE_NONTRANSACTIONAL_ALIAS.clientID=run-for-real
+jms.PE_NONTRANSACTIONAL_ALIAS.enabled=true
+jms.PE_NONTRANSACTIONAL_ALIAS.csqSize=0
+
+peproperty.watt.prt.optimizeBrokerURL=nsp://um:9000
+peproperty.watt.prt.externalcluster=true
+peproperty.watt.prt.uploadMetadata=true
+
+settings.watt.net.localhost=msr
+settings.watt.server.scheduler.logical.hostname=msr
+settings.watt.server.threadPool=750
+settings.watt.server.serverlogFilesToKeep=1
+settings.watt.server.stats.logFilesToKeep=1
+settings.watt.server.audit.logFilesToKeep=1
+statisticsdatacollector.monitorConfig.enabled=false
