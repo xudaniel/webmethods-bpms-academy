@@ -959,10 +959,10 @@ async def main():
     readme = open("README.md", encoding="utf-8").read()
     if readme.count("\n") > 180:
         failures.append("README.md should stay about one screen plus old anchors")
-    if "Independent learning resource by Daniel Yuanpeng Xu." not in readme:
+    if "Personal project — not affiliated with IBM or any IBM competitor." not in readme or "(DISCLAIMER.md)" not in readme:
         failures.append("English disclaimer wording changed")
     zh_readme = open("README.zh-CN.md", encoding="utf-8").read()
-    if "不是 IBM 官方网站，未获 IBM 或 Software AG 背书。" not in zh_readme:
+    if "个人项目，与 IBM 及其竞争对手无关。" not in zh_readme or "(DISCLAIMER.md#中文)" not in zh_readme:
         failures.append("Chinese disclaimer wording changed")
     for rel in ["docs/FEATURES.md", "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.md", "docs/CONTRIBUTING.zh-CN.md",
                 "docs/SOURCES.md", "docs/SOURCES.zh-CN.md", "docs/RELEASE-NOTES-v3.0.0.md",
