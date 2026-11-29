@@ -150,7 +150,7 @@ async def main():
             failures.append("interactive QoS diagram missing")
         await page.evaluate("location.hash='knowledge'")
         await page.click("#kb-engine [data-q=vt]")
-        if "Not visible in Monitor" not in await page.inner_text("#kb-engine .qos-out"):
+        if "step iteration count" not in await page.inner_text("#kb-engine .qos-out"):
             failures.append("QoS diagram did not react to Volatile Tracking")
         if await page.locator("#kb-topics img[src$='.svg']").count() != 2:
             failures.append("knowledge SVG diagrams not rendered")
@@ -435,7 +435,7 @@ async def main():
             failures.append("agility comparison did not run")
         if await page.locator("#rules-pitfalls tr").count() < 6:
             failures.append("rules pitfalls table missing")
-        if await page.locator("#rules-pitfalls td a[href^='https://documentation.softwareag.com']").count() < 6:
+        if await page.locator("#rules-pitfalls td a[href^='https://www.ibm.com/docs/']").count() < 6:
             failures.append("every factual rules pitfall should cite a public source")
         if "IBM Integration" not in await page.inner_text("#kb-iwhi") or "Pre-Upgrade Analyzer" not in await page.inner_text("#kb-upgrade"):
             failures.append("knowledge: IBM Integration rename or upgrade analyzer fact missing")
@@ -657,7 +657,7 @@ async def main():
             await zp.wait_for_timeout(120)
             if needle not in await zp.inner_text(f"#{sec}") or await zp.locator(f"#{sec} .zh-note").count():
                 failures.append(f"zh: {sec} not translated")
-        if "更有保证" not in await zp.inner_text("#kb-engine .qos") or "在 Monitor 里" not in await zp.inner_text("#kb-engine .qos-out"):
+        if "更有保证" not in await zp.inner_text("#kb-engine .qos") or "流程状态" not in await zp.inner_text("#kb-engine .qos-out"):
             failures.append("zh: quality-of-service widget not translated")
         await zp.evaluate("location.hash='trouble'")
         await zp.wait_for_timeout(120)

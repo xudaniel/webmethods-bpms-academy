@@ -25,7 +25,7 @@
         <button class="btn" id="dt-run">${U("Evaluate", "run")}</button>
       </div>
       <div id="dt-result" class="detail" style="display:none"></div>
-      <p class="sources">${U(`This mirrors a simple decision table. In production the same logic lives in a rule project that is hot deployed to Integration Server without touching the process. Source: <a href="https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Digital_Event_Comm/intsagdes-compendium/co-about_hot_deployment.html" target="_blank" rel="noopener">About hot deployment</a>.`, "dtSrc")}</p>
+      <p class="sources">${U(`This mirrors a simple decision table. In production the same logic lives in a rule project that a business user hot deploys from My webMethods to Integration Server. Source: <a href="https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-hot-deploying-rule-projects-integration-server" target="_blank" rel="noopener">Hot deploying rule projects to Integration Server (Business Rules 12.1)</a>.`, "dtSrc")}</p>
     `;
     $("dt-run").addEventListener("click", () => {
       const scoreMin = +$("dt-score-min").value;
@@ -52,20 +52,19 @@
     const container = $("rules-pitfalls");
     if (!container) return;
     // Each pitfall cites a public IBM / Software AG source; the last one is labelled as the author's view.
-    const D = "https://documentation.softwareag.com/webmethods/";
     const pitfalls = [
       ["A manual decision (task action) is ignored or fails", "The decision table must be Process Aware, TaskData must be mapped, and the task's inputs and outputs must match the table's.",
-        "About decision tables (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.decision.tables.html"],
+        "About decision tables (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-decision-tables"],
       ["Odd runtime errors after editing the mapping", "ProcessData holds runtime data: never overwrite or drop it, and map it outbound only.",
-        "About decision tables (Designer 10.15)", D + "designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.decision.tables.html"],
+        "About decision tables (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-decision-tables"],
       ["An event rule never fires", "A rule task that uses an event rule needs a JMS trigger on the corresponding Integration Server.",
-        "Advanced rule task properties (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.advanced.rule.task.properties.html"],
+        "Advanced rule task properties (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-rule-task-properties"],
       ["A rule action does nothing in the process", "Set the process's Minimum Logging Level to 5 (Process and all steps); Designer needs it to work out what the rule action requires.",
-        "About rule actions (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.rule.actions.html"],
+        "About rule actions (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-rule-actions"],
       ["Rules run on the wrong server", "By default rules run on the Integration Server where the Process Engine is installed. For a remote one, create a remote server alias named businessrulesruntime in Integration Server Administrator.",
-        "Configuring a remote Integration Server (Designer 10.15)", D + "designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/to-proc-rules_2.html"],
-      ["Hot Deploy cannot reach a server", "Configure each Integration Server connection first: Administration > My webMethods > System Settings > webMethods Business Rules Settings (host, port, user, password). For SSL, every target must use SSL on its primary port.",
-        "Configuring an Integration Server connection (10.5)", D + "compendiums/v10-5/C_Digital_Event_Comm/intsagdes-compendium/ta-configure_master_is.html"],
+        "Configuring a remote Integration Server (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-configuring-remote-integration-server"],
+      ["Hot Deploy cannot reach a server", "Configure the Integration Server connection first: Administration > My webMethods > System Settings > Business Rules Settings (host, port, user, password); one per cluster is enough. For SSL, every target must use SSL on its primary port.",
+        "Configuring an Integration Server connection (Business Rules 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-configuring-integration-connection"],
       ["The process expects an older rule signature", "Author's view: version rule projects together with the processes that call them, and test them together.", "", ""]
     ];
     if (Z) pitfalls.forEach((p, i) => { p[0] = Z.pitfalls[i][0]; p[1] = Z.pitfalls[i][1]; });

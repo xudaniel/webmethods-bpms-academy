@@ -118,7 +118,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **Agents and human tasks across IBM's process products**: Human tasks in watsonx Orchestrate flows, MCP access to workflows, cases and tasks in Business Automation Workflow 26.0, MCP servers in Cloud Pak for Business Automation, MCP tools in webMethods Integration, and what the BPM 12.1 Task Engine API offers today
 - **Practitioner design checklist**: Ten checks for design reviews and upgrades
 
-**Controls for regulated industries:** seven controls, each with what is expected, how BPMS and rules provide it (cited product docs) and the evidence an auditor sees. The framework panel covers SR 11-7, OSFI E-23 (effective 1 May 2027), EU AI Act Annex III and Articles 12 and 14, GDPR Article 22, the NAIC AI Model Bulletin and DORA (applies from 17 January 2025), each cited to the regulator. Educational mapping, not legal or compliance advice.
+**Controls for regulated industries:** seven controls, each with what is expected, how BPMS and rules provide it (cited product docs) and the evidence an auditor sees. The framework panel covers SR 26-2, OSFI E-23 (effective 1 May 2027), EU AI Act Annex III and Articles 12 and 14, GDPR Article 22, the NAIC AI Model Bulletin and DORA (applies from 17 January 2025), each cited to the regulator. Educational mapping, not legal or compliance advice.
 
 **Professional mode and executive briefs:** a 💼 header switch, or a `?mode=pro` link, gives a calmer presentation for client meetings. It hides badges, progress, confetti, *Did you know?* and Mia's story, and keeps diagrams, sources and facts. [`brief.html`](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) prints one A4 page each for banking and insurance: the problem, where process plus rules help, the controls that matter, the dates on the horizon and numbered sources. Every knowledge topic shows when it was last reviewed against its sources.
 
@@ -193,7 +193,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **5. Knowledge base** · Cited reference + interactive diagram\
   21 topics, 165 facts on how the product behaves
 - **6. Controls** · Control map + framework panel\
-  For banks and insurers: seven controls, the frameworks that ask for them (SR 11-7, OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA) and the BPMS evidence
+  For banks and insurers: seven controls, the frameworks that ask for them (SR 26-2, OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA) and the BPMS evidence
 - **7. How to use** · Role guides, cheat sheets, self-checks, demo script\
   Day-to-day use for four roles, plus presenting to customers
 - **8. Hands-on lab** · 30-minute exercise with a tracker\

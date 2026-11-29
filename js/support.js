@@ -34,7 +34,7 @@ window.SUPPORT = {
       fix: "Save, run verification, and fix the errors it lists, then deploy.", where: "Decision Entity Editor → Hot Deploy", src: ["hotdeploy"] },
     { area: "Rules", s: "Hot Deploy has no Integration Server to deploy to.",
       check: ["An administrator must first configure the Integration Server connection in My webMethods."],
-      fix: "Add the Integration Server under webMethods Business Rules Settings (one server per cluster is enough).", where: "Administration → My webMethods → System Settings → webMethods Business Rules Settings", src: ["configis"] },
+      fix: "Add the Integration Server under Business Rules Settings (one server per cluster is enough).", where: "Administration → My webMethods → System Settings → Business Rules Settings (webMethods Business Rules Settings in 10.15)", src: ["configis"] },
     { area: "Rules", s: "An event rule in a rule task never fires.",
       check: ["Event rules in a rule task need a JMS trigger on the corresponding Integration Server."],
       fix: "Create or enable the JMS trigger on that server.", where: "Integration Server → JMS triggers", src: ["ruletaskcfg"] },
@@ -42,13 +42,13 @@ window.SUPPORT = {
       check: ["Processes with rule actions need the logging level '5 - Process and all steps'.", "Decision tables with a manual decision must be process-aware."],
       fix: "Raise the logging level, and recreate the table as Process Aware if it starts a task.", where: "Process properties; decision table settings", src: ["ruleactions", "dtaware"] },
     { area: "Monitor and operations", s: "I can't see an instance, or its step details, in Monitor.",
-      check: ["Volatile tracking keeps status in memory only, so the instance is not visible in Monitor.", "The logging level may be too low."],
+      check: ["The process logging level may be too low: at 1 - None Monitor shows no process status.", "Volatile tracking does not hide an instance, but with audit logging on it makes the step iteration count inaccurate."],
       fix: "Turn volatile tracking off and raise the logging level for processes you need to watch, then rebuild.", where: "Process properties → quality of service and logging", src: ["qos"] },
     { area: "Monitor and operations", s: "The Suspend, Resubmit or Stop buttons are missing.",
       check: ["Stop/suspend/resume, resubmit, and modify-and-resubmit are separate functional privileges."],
       fix: "Ask a My webMethods administrator to grant them.", where: "Administration → System-Wide → Permissions Management", src: ["privs"] },
     { area: "Monitor and operations", s: "Suspend is not available for an instance.",
-      check: ["Instances that are Completed, Failed, Failed (Escalated) or Stopped cannot be suspended."],
+      check: ["Instances that are Completed, Failed, Failed (Escalated) or already Suspended cannot be suspended."],
       fix: "For a failed instance, fix the cause and resubmit instead.", where: "Process Instance Detail", src: ["suspend", "resubmit"] },
     { area: "Monitor and operations", s: "Resubmit restarted at a different step than I expected.",
       check: ["If the failed step is not resubmit-enabled, the instance resumes at the closest earlier resubmit-enabled step that already ran.", "'Resubmit Earliest' does nothing if no step is resubmit-enabled."],
@@ -84,7 +84,7 @@ window.SUPPORT = {
       actions: [["Find instances", "My webMethods → Monitoring → Business → Process Instances"], ["Pause or stop", "Process Instance Detail → Suspend / Resume / Stop"], ["Re-run after a fix", "Process Step Detail → Resubmit"], ["Unblock a task", "Monitoring → Business → Tasks → Task List Management"], ["Get rights", "Administration → System-Wide → Permissions Management"]],
       rules: ["Fix the cause before you resubmit.", "Only resubmit steps that are safe to run twice.", "Every control action is recorded, so note why you did it."],
       check: [
-        { q: "Which instance cannot be suspended?", a: ["Running", "Completed", "Waiting on a task"], c: 1, e: "Completed, Failed, Failed (Escalated) and Stopped instances cannot be suspended." },
+        { q: "Which instance cannot be suspended?", a: ["Running", "Completed", "Waiting on a task"], c: 1, e: "Completed, Failed, Failed (Escalated) and Suspended instances cannot be suspended." },
         { q: "The failed step is not resubmit-enabled. Where does resubmit restart?", a: ["At the start", "At the closest earlier resubmit-enabled step that already ran", "Nowhere"], c: 1, e: "Monitor resumes at the closest previously executed resubmit-enabled step." },
         { q: "The Resubmit button is missing. Why?", a: ["Browser cache", "You lack the Resubmit functional privilege", "The process is too old"], c: 1, e: "Resubmit is a separate functional privilege granted by a My webMethods administrator." }
       ] }
@@ -114,13 +114,13 @@ window.SUPPORT = {
   },
 
   sources: {
-    release: ["Releasing a task", "https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/ta-releasing_a_task.html"],
-    configis: ["Configuring an Integration Server connection for Business Rules (10.7)", "https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Digital_Event_Comm/intsagdes-compendium/ta-configure_master_is.html"],
-    ruletaskcfg: ["Configuring rule tasks (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.configuring.rule.tasks.html"],
-    dtaware: ["About decision tables: process-aware for manual decisions (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.decision.tables.html"],
+    release: ["Releasing a task (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-releasing-task"],
+    configis: ["Configuring an Integration Server connection for Business Rules (Business Rules 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-configuring-integration-connection"],
+    ruletaskcfg: ["Configuring rule tasks (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-configuring-rule-tasks"],
+    dtaware: ["About decision tables: process-aware for manual decisions (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-decision-tables"],
     tasklog: ["Task audit logging into Process Audit disabled by default (IBM 10.15 docs)", "https://www.ibm.com/docs/en/SSHZPA_10.15.0/te_users_guide/co-disable_enable_task_logging_in_processes.html"],
-    taskaudit: ["Task Engine getTaskAudit", "https://documentation.softwareag.com/webmethods/task_engine/wtn10-7/10-7_Task_Engine_webhelp/task-engine-webhelp/te_web_taskaudit.html"],
-    upgrade: ["Upgrading process model versions", "https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Run_BPs_and_CAs/runbpca-compendium/to-runtime_items_13.html"]
+    taskaudit: ["Task Engine getTaskAudit (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-gettaskaudit"],
+    upgrade: ["Upgrading process model versions (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-upgrading-process-model-versions"]
   }
 };
 

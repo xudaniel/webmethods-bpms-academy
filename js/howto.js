@@ -37,17 +37,17 @@ window.HOWTO = {
         ["Open and lock", "Open the decision table in the Business Rules user interface and lock it so nobody else edits it at the same time.", "My webMethods → Business Rules → decision entity", ["editor"]],
         ["Edit the table", "Change operators and values, reorder rules, or set an 'in effect' date so a new policy starts on a chosen day.", "Decision Entity Editor", ["editdt", "editor"]],
         ["Save and verify", "Save. Before deployment the rule project is verified for gaps, overlaps, missing rules and redundancies; fix any errors it reports.", "Hot Deployment Confirmation → Verify rule project", ["hotdeploy"]],
-        ["Hot deploy", "Click Hot Deploy to push the whole rule project to Integration Server. The button is disabled while there are unsaved changes or errors. The process model itself does not change.", "Decision Entity Editor → Hot Deploy", ["hotdeploy", "hotabout"]]
+        ["Hot deploy", "Click Hot Deploy to push the whole rule project to Integration Server. The button is disabled while there are unsaved changes or errors.", "Decision Entity Editor → Hot Deploy", ["hotdeploy", "hotabout"]]
       ],
       check: "The Hot Deployment Results dialog reports success, and the next process instance makes its decision with the new rule.",
-      tip: "Before deploying, set up an administrator connection to Integration Server: Administration → My webMethods → System Settings → webMethods Business Rules Settings → Add Integration Server."
+      tip: "Before deploying, set up an administrator connection to Integration Server: Administration → My webMethods → System Settings → Business Rules Settings → Add Integration Server (webMethods Business Rules Settings in 10.15)."
     },
     {
       id: "ops", role: "Operations", title: "Watch, fix and resubmit",
       who: "Support and operations teams who keep processes healthy.",
       steps: [
         ["Find instances", "Open Process Instances to see instances and their steps, and search by process, status or time.", "My webMethods → Monitoring → Business → Process Instances", ["monitor"]],
-        ["Open a problem instance", "On the Process Instance Detail page you can Stop, Suspend or Resume. Suspend pauses any instance except those that are Completed, Failed, Failed (Escalated) or Stopped.", "Process Instance Detail", ["suspend"]],
+        ["Open a problem instance", "On the Process Instance Detail page you can Stop, Suspend or Resume. Suspend pauses any instance except those that are Completed, Failed, Failed (Escalated) or Suspended; Stop works on any except Completed, Failed, Failed (Escalated) or Stopped.", "Process Instance Detail", ["suspend"]],
         ["Resubmit after a fix", "Resubmit repairs and re-runs failed instances. If the failed step is resubmit-enabled, the instance resumes there. Otherwise it resumes at the nearest earlier step that is resubmit-enabled and has already run. If needed, edit the pipeline data first, then Resubmit.", "Process Step Detail → Resubmit", ["resubmit", "editpipe"]],
         ["Unblock a stuck task", "Use Task List Management to delegate or reassign a task when someone is away.", "Monitoring → Business → Tasks → Task List Management", ["delegateops"]],
         ["Check permissions", "Stop, suspend and resume, resubmit, and modify-and-resubmit are separate functional privileges. A My webMethods administrator grants them.", "Administration → System-Wide → Permissions Management", ["privs"]]
@@ -94,28 +94,28 @@ window.HOWTO = {
   ],
 
   sources: {
-    inbox: ["About My Inbox (Task Engine)", "https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/co-about_my_inbox.html"],
-    accept: ["Accepting a task", "https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/co-accepting_a_task.html"],
-    actions: ["About task actions (Accept, Submit, Complete)", "https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/co-about_task_actions.html"],
-    delegate: ["Delegating tasks", "https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/co-delegating_tasks.html"],
-    buildmode: ["About building and uploading a process (Designer 10.15)", "https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.building.and.uploading.processes.html"],
-    ruletask: ["Advanced rule task properties (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.advanced.rule.task.properties.html"],
-    ruleactions: ["Rule actions and logging level", "https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-0/Dynamic_Business_Orchestrator/10-0_Dynamic_Business_Orchestrator_webhelp/dbo-onlinehelp/co-about_webm_business_rules_6.html"],
-    qos: ["Quality of service settings", "https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Run_BPs_and_CAs/runbpca-compendium/to-tuning_3.html"],
-    build: ["About building and uploading processes (Designer 10.5)", "https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.about.building.and.uploading.processes.html"],
-    enable: ["Enabling and disabling process model versions (Monitor)", "https://documentation.softwareag.com/webmethods/monitor/wmn10-3/10-3_Monitor_webhelp/monitor-webhelp/to-process_models_24.html"],
-    buildprefs: ["Build and upload preferences (Designer 10.5)", "https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.configuring.build.and.upload.preferences.html"],
-    monitor: ["Monitoring tasks in My webMethods (Monitor 10.7)", "https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-concepts_13.html"],
-    mwsrules: ["Working with Business Rules in My webMethods: about this guide", "https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Design_and_Implement_BPMs/desimplbpm-compendium/to-about_this_guide_2.html"],
-    editor: ["Decision Entity Editor buttons (lock, in effect, hot deploy)", "https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Digital_Event_Comm/intsagdes-compendium/co-metaphor_editor_pane.html"],
-    editdt: ["Modifying a decision table in My webMethods", "https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Digital_Event_Comm/intsagdes-compendium/co-edit_dt.html"],
-    hotdeploy: ["Hot deploying a rule project", "https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Digital_Event_Comm/intsagdes-compendium/ta-hot_deploy_decent.html"],
-    hotabout: ["Hot deploying rule projects to Integration Server", "https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Digital_Event_Comm/intsagdes-compendium/co-about_hot_deployment.html"],
-    suspend: ["Stopping, suspending or resuming a process instance (Monitor 10.7)", "https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_23.html"],
-    resubmit: ["About resubmitting process instances and steps (Monitor 10.7)", "https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_25.html"],
-    editpipe: ["Resubmitting from a step and editing pipeline data (Monitor 10.7)", "https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_29.html"],
-    delegateops: ["Delegating a task from one user to another", "https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/ta-delegating_a_task_from_one_user_to_another.html"],
-    privs: ["Granting users the ability to perform Monitor actions", "https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Monitoring_Services/monservice-compendium/to-setup_13.html"]
+    inbox: ["About My Inbox (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-my-inbox"],
+    accept: ["Accepting a task (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-accepting-task"],
+    actions: ["About task actions (Accept, Submit, Complete) (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=inbox-about-task-actions"],
+    delegate: ["Delegating tasks (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-delegating-tasks"],
+    buildmode: ["About building and uploading a process (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-building-uploading-process"],
+    ruletask: ["Advanced rule task properties (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-rule-task-properties"],
+    ruleactions: ["Rule actions and logging level (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-rule-actions"],
+    qos: ["Quality of service settings (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process"],
+    build: ["About building and uploading processes (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-building-uploading-process"],
+    enable: ["Enabling and disabling process model versions (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions"],
+    buildprefs: ["Build and upload preferences (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=preferences-configuring-build-upload"],
+    monitor: ["Working with the Process Instances page (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-working-process-instances-page"],
+    mwsrules: ["Working with Business Rules in My webMethods: about this guide (Business Rules 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-about-this-guide"],
+    editor: ["Decision Entity Editor buttons (lock, in effect, hot deploy) (Business Rules 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=area-decision-entity-editor-window"],
+    editdt: ["Modifying a decision table in My webMethods (Business Rules 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=tables-modifying-decision-table"],
+    hotdeploy: ["Hot deploying a rule project (Business Rules 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-hot-deploying-rule-project"],
+    hotabout: ["Hot deploying rule projects to Integration Server (Business Rules 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-hot-deploying-rule-projects-integration-server"],
+    suspend: ["Stopping, suspending or resuming a process instance (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-stopping-suspending-resuming-process-instance"],
+    resubmit: ["About resubmitting process instances and steps (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps"],
+    editpipe: ["Resubmitting from a step and editing pipeline data (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=arpips-resubmitting-processes-from-step-optionally-editing-pipeline-information"],
+    delegateops: ["Delegating a task from one user to another (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-delegating-task-from-one-user-another"],
+    privs: ["Granting users the ability to perform Monitor actions (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-granting-users-ability-perform-actions"]
   }
 };
 

@@ -92,20 +92,19 @@ footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 1re
   function save() { try { localStorage.setItem("wm-quest-v1", JSON.stringify({ stars: state.stars, name: state.name, langPick })); } catch (e) { /* private mode: progress lives only in this tab */ } }
   const $ = (id) => document.getElementById(id);
   const app = $("app");
-  const D = "https://documentation.softwareag.com/webmethods/";
   const SRC = {
-    corr: [["About Document Correlation (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.correlation.html"],
-           ["Tracking correlation IDs, Volatile Tracking disabled (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.tracking.correlation.IDs.with.volatile.tracking.disabled.html"]],
-    join: [["About Joins (Designer 10.5)", D + "designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.about.joins.html"],
-           ["How Incomplete Transitions Affect Join Steps and Gateways (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.how.incomplete.transitions.affect.join.steps.and.gateways.html"],
-           ["About Transition Types (Designer 10.15)", D + "designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.transition.types.html"]],
-    vote: [["About Voting Strategies (Designer 10.5)", D + "designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/co-about_voting_strategies.html"],
-           ["About Votable Tasks (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-about_votable_tasks.html"]],
-    task: [["Task Status and Life Cycle (Running Business Processes 10.3)", D + "compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/co-task_status_and_life_cycle.html"]],
-    resub: [["About resubmitting process instances and steps (Monitor 10.5)", D + "monitor/wmn10-5/10-5_Monitor_webhelp/monitor-webhelp/to-processes_25.html"],
-            ["Resubmit Closest and Resubmit Earliest (Monitor 10.7)", D + "monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_25.html"]],
-    dep: [["Adding assets to ProcessModel deployment sets (Deployer 10.15)", D + "deployer/wdy10-15/webhelp/wdy-webhelp/wdy-webhelp/ta-adding_assets_to_broker_processmodel_mws_or_optimize_deployment_sets.html"],
-          ["Working with Process Versions (Designer 10.7)", D + "designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.ww.process.versions..html"]]
+    corr: [["About Document Correlation (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation"],
+           ["Tracking correlation IDs, Volatile Tracking disabled (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pep-tracking-correlation-ids-process-engine-database-component-volatile-tracking-disabled"]],
+    join: [["About Joins (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-joins"],
+           ["How Incomplete Transitions Affect Join Steps and Gateways (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-how-incomplete-transitions-affect-join-steps-gateways"],
+           ["About Transition Types (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-transition-types"]],
+    vote: [["About Voting Strategies (Task Engine 10.15)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=tasks-about-task-voting-strategies"],
+           ["About task voting (Task Engine 10.15)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-about-task-voting"]],
+    task: [["Task Status and Life Cycle (Task Engine 10.15)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle"]],
+    resub: [["About resubmitting process instances and steps (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps"],
+            ["Resubmit Closest and Resubmit Earliest (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps"]],
+    dep: [["Adding assets to ProcessModel deployment sets (Deployer 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=dafswr-adding-assets-broker-processmodel-my-webmethods-server-optimize-deployment-sets"],
+          ["Working with Process Versions (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions"]]
   };
   const srcHtml = (k) => `<p class="src">${T("Rules in this level come from: ", "这一关的规则出自：")}${SRC[k].map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`;
 

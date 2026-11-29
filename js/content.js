@@ -185,13 +185,12 @@ window.ACADEMY = {
   ],
 
   sources: [
-    ["Process Audit Log database component tables (Designer 10.15)", "https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.process.audit.log.database.component.tables.html"],
+    ["Process Audit Log database component tables (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-process-audit-log-database-component-tables"],
     ["Process Engine vs Process Audit databases (IBM community)", "https://community.ibm.com/community/user/discussion/differences-between-process-engine-db-and-process-audit-log-db"],
-    ["Task Engine getTaskAudit", "https://documentation.softwareag.com/webmethods/task_engine/wtn10-7/10-7_Task_Engine_webhelp/task-engine-webhelp/te_web_taskaudit.html"],
+    ["Task Engine getTaskAudit (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-gettaskaudit"],
     ["Task audit logging into Process Audit disabled by default (IBM 10.15 docs)", "https://www.ibm.com/docs/en/SSHZPA_10.15.0/te_users_guide/co-disable_enable_task_logging_in_processes.html"],
-    ["Task archiving", "https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Digital_Event_Comm/intsagdes-compendium/co-about-task-archiving.html"],
+    ["Task archiving (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-task-archiving"],
     ["webMethods support lifecycle (IBM)", "https://www.ibm.com/support/pages/node/7180543"],
-    ["Longer support for webMethods 10.15 (Software AG forum)", "https://tech.forums.softwareag.com/t/longer-support-for-webmethods-10-15/276574"],
     ["Gartner BOAT Magic Quadrant 2026 abstract", "https://www.gartner.com/en/documents/8381781"],
     ["Appian on Gartner BOAT 2026", "https://itwire.com/guest-articles/company-news/2026-gartner-critical-capabilities-for-business-orchestration-and-automation-technologies-report-ranks-appian-1-for-the-deterministic-workflow-automation-use-case-and-platform-cons"],
     ["Camunda ARR nearing $200M (Business Wire)", "https://www.businesswire.com/news/home/20260804044254/en/"],

@@ -1,5 +1,5 @@
 // 简体中文：受监管行业的合规控制、决策实验室、修图闯关（#68 第三批 b）。
-// 法规名称保留官方英文缩写（SR 11-7、OSFI E-23、DORA 等），链接指向监管机构的原文。本页是教学用的对照，不是法律或合规意见。
+// 法规名称保留官方英文缩写（SR 26-2、OSFI E-23、DORA 等），链接指向监管机构的原文。本页是教学用的对照，不是法律或合规意见。
 (function (Z) {
   Z.done = (Z.done || []).concat(["controls", "decisions", "capstone", "puzzles", "swipe", "drills", "review"]);
 
@@ -24,8 +24,8 @@
   // ---------- 合规控制 ----------
   Z.controls = {
     frameworks: {
-      sr117: { full: "模型风险管理监管指引（Supervisory Guidance on Model Risk Management）", who: "美联储和美国货币监理署（OCC）· 银行业",
-        what: "2011 年 4 月 4 日发布。要求模型的开发、实施和使用稳健，验证有效，治理、政策和控制健全。" },
+      sr117: { full: "修订后的模型风险管理指引（Revised Guidance on Model Risk Management）", who: "美联储、美国货币监理署（OCC）和联邦存款保险公司（FDIC）· 银行业",
+        what: "2026 年 4 月 17 日发布，取代 SR 11-7（2011 年 4 月 4 日）。提出模型风险管理的稳健原则，强调按各银行的模型风险状况、规模和复杂度量身定制的风险导向做法。主要适用于总资产超过 300 亿美元的银行机构。" },
       e23: { full: "指引 E-23：模型风险管理（2027）", who: "加拿大金融机构监管局（OSFI）· 银行和保险公司",
         what: "最终版于 2025 年 9 月 11 日发布，2027 年 5 月 1 日生效，适用于所有受联邦监管的金融机构。以原则为本，涵盖所有类型的模型，包括 AI。" },
       aiact: { name: "欧盟 AI 法案", full: "欧盟条例（EU）2024/1689", who: "欧盟 · 放贷机构和人寿/健康保险公司",
@@ -76,7 +76,7 @@
   Z.decisions = {
     dtH: "互动决策表", dtP: "改一改门槛，测一份申请。规则任务评估的就是这个。",
     approveIf: "信用分 ≥ 多少时批准", andDti: "且贷款/收入 ≤", declineIf: "信用分 < 多少时拒绝", testScore: "测试信用分", loan: "贷款", income: "收入", run: "评估",
-    dtSrc: '这模拟的是一张简单的决策表。在生产环境里，同样的逻辑放在一个规则项目里，Hot Deploy 到 Integration Server，完全不碰流程。来源：<a href="https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Digital_Event_Comm/intsagdes-compendium/co-about_hot_deployment.html" target="_blank" rel="noopener">About hot deployment</a>。',
+    dtSrc: '这模拟的是一张简单的决策表。在生产环境里，同样的逻辑放在一个规则项目里，由业务人员在 My webMethods 里 Hot Deploy 到 Integration Server。来源：<a href="https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-hot-deploying-rule-projects-integration-server" target="_blank" rel="noopener">Hot deploying rule projects to Integration Server (Business Rules 12.1)</a>。',
     out: { APPROVE: "批准", DECLINE: "拒绝", REFER: "转人工" },
     rDecline: (s, d) => `信用分 ${s} < ${d}`, rApprove: (s, m, dti, max) => `信用分 ${s} ≥ ${m}，且贷款/收入 ${dti}% ≤ ${max}%`, rRefer: (s, dti) => `信用分 ${s}，贷款/收入 ${dti}%：需要核保员`,
     pitH: "规则配置的坑", sym: "症状", cause: "原因和办法", src: "来源", author: "作者观点",
@@ -86,7 +86,7 @@
       ["事件规则从来不触发", "用到事件规则的规则任务，需要对应的 Integration Server 上有 JMS 触发器。"],
       ["规则动作在流程里什么都不做", "把流程的 Minimum Logging Level 设为 5（流程及所有步骤）；Designer 需要靠它判断规则动作要什么。"],
       ["规则跑到了错误的服务器上", "默认情况下，规则在装了 Process Engine 的那台 Integration Server 上运行。要用远程服务器，就在 Integration Server Administrator 里建一个名为 businessrulesruntime 的远程服务器别名。"],
-      ["Hot Deploy 连不上服务器", "先配置好每台 Integration Server 的连接：Administration > My webMethods > System Settings > webMethods Business Rules Settings（主机、端口、用户、密码）。如果用 SSL，每个目标都必须在主端口上使用 SSL。"],
+      ["Hot Deploy 连不上服务器", "先配置好 Integration Server 的连接：Administration > My webMethods > System Settings > Business Rules Settings（主机、端口、用户、密码）；每个集群配一台就够了。如果用 SSL，每个目标都必须在主端口上使用 SSL。"],
       ["流程还在等旧的规则签名", "作者观点：规则项目和调用它的流程一起管理版本、一起测试。"]
     ],
     agH: "决策敏捷：规则 vs 写死在流程里", agP: "改一个折扣门槛，看看两种做法各要多久。", newT: "新门槛：$", apply: "应用修改",

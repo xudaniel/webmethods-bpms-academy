@@ -43,7 +43,7 @@ window.LAB = {
     { id: "build", t: "Build, upload and enable", min: 5,
       steps: [
         ["Switch to Process Developer mode, then build and upload the process for execution.", "Designer → Build and Upload"],
-        ["Deploy the task type to the Task Engine when Designer prompts you. Prompt is the default preference.", "Window → Preferences → Software AG → Process Development → Build and Upload"],
+        ["Deploy the task type to the Task Engine when Designer prompts you. Prompt is the default preference.", "Window → Preferences → webMethods → Process Development → Build and Upload"],
         ["Enable the new version for execution. New uploads are not enabled by default.", "My webMethods → Administration → Business → Business Processes → Execution Enabled → Save"]
       ],
       check: "The Build Report shows no errors, and the version shows Execution Enabled.",
@@ -72,14 +72,14 @@ window.LAB = {
     ["The process never starts", "The version is not enabled for execution, or the published document is not the start event's receive document.", ["enable", "subtrig"]],
     ["No task in the approver's inbox", "The task type was not deployed, or it is assigned to a different user or role.", ["buildprefs10", "taskoverview"]],
     ["Two tasks with the same name", "Steps left with the default label create duplicate task type names; give each step a unique label.", ["tasknames"]],
-    ["The instance is not visible in Monitor", "The logging level is too low or volatile tracking is on (see Knowledge base → Process Engine).", ["qos"]],
+    ["The instance is not visible in Monitor", "The process logging level is too low: at 1 - None Monitor shows no process status (see Knowledge base → Process Engine).", ["qos"]],
     ["A step failed", "Fix the cause, then resubmit from Monitor (see How to use → Operations).", ["resubmit"]]
   ],
   practice: [
     ["Simulator", "simulator", "Run the loan process: it follows the same pattern of start, rule, human task, gateway and end, and writes an audit log."],
     ["How to use", "howto", "Read the Business user and Process developer guides for the day-to-day version of each stage."]
   ],
-  levelup: "Next, replace the approver's judgement for small amounts with a decision table: auto-approve under a limit and refer anything larger. Then change the limit with Hot Deploy (How to use → Business analyst) without rebuilding the process.",
+  levelup: "Next, replace the approver's judgement for small amounts with a decision table: auto-approve under a limit and refer anything larger. Then change the limit with Hot Deploy (How to use → Business analyst).",
 
   glossary: [
     ["Process project", "Designer container for one or more processes and their assets; a process must belong to one."],
@@ -94,15 +94,15 @@ window.LAB = {
   ],
 
   sources: {
-    newproject: ["Creating process projects (Designer 10.15)", "https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.creating.process.projects.html"],
-    newprocess: ["Creating a process (webMethods 10.2)", "https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-2/C_Dyn_Apps_Platform/dynapplat-compendium/proc.creating.a.process.html"],
-    startmsg: ["Advanced message start event properties (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.advanced.start.message.event.properties.html"],
-    subtrig: ["About subscription triggers (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.subscription.triggers.html"],
-    taskfromstep: ["Creating a new task from a task step in a process (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/te_create_task_process.html"],
-    taskoverview: ["Task overview: task types and assignment", "https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/co-task_overview.html"],
-    tasknames: ["About task names and task type IDs (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/te_about_task_names.html"],
-    tasktypes: ["About tasks and task types", "https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/co-about_tasks_and_task_types.html"],
-    buildprefs10: ["Build and upload preferences, incl. deploy task to Task Engine (Designer 10.7)", "https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.configuring.build.and.upload.preferences.html"]
+    newproject: ["Creating process projects (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=projects-creating-process"],
+    newprocess: ["Creating a process (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-creating-process"],
+    startmsg: ["Advanced message start event properties (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-message-start-event-properties"],
+    subtrig: ["About subscription triggers (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-subscription-triggers"],
+    taskfromstep: ["Creating a new task from a task step in a process (Task Engine 10.15)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=atp-creating-new-task-from-task-step-in-process"],
+    taskoverview: ["Task overview: task types and assignment (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-task-overview"],
+    tasknames: ["About task names and task type IDs (Task Engine 10.15)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-about-task-names-task-type-ids"],
+    tasktypes: ["About tasks and task types (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-about-tasks-task-types"],
+    buildprefs10: ["Build and upload preferences, incl. deploy task to Task Engine (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=preferences-configuring-build-upload"]
   }
 };
 

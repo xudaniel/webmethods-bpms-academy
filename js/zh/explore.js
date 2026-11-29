@@ -215,7 +215,7 @@
     "Task Engine": ["Task Engine（任务引擎）", "My webMethods Server 上管理人工任务和收件箱的运行时。"],
     "Transition document": ["转移文档", "Process Engine 用来在步骤之间传递控制权的消息。"],
     "Universal Messaging": ["Universal Messaging", "webMethods 的消息服务器；可以作为 Process Engine 的 JMS 提供方。"],
-    "Volatile tracking": ["Volatile Tracking（易失跟踪）", "流程状态只放在内存里；更快，但服务器故障时会丢失，而且在 Monitor 里看不到。"]
+    "Volatile tracking": ["Volatile Tracking（易失跟踪）", "流程状态只放在内存里；更快，但步骤进行中服务器出故障时会丢失，Monitor 里的步骤迭代次数也会不准。在集群里会被忽略。"]
   };
 
   // 测验：按英文原题对照
@@ -225,7 +225,7 @@
     "A task was completed on Monday. Under My webMethods' default Delete Task rule, when is it deleted?": { q: "一个任务周一完成了。按 My webMethods 默认的 Delete Task 规则，它什么时候被删除？", a: ["马上", "24 小时后", "七天后", "永不删除"], e: "全局 Delete Task 规则默认把处于 Completed、Canceled、Expired 和 Error 状态满七天的任务删除，每天运行一次。" },
     "An optimisation solve takes about 40 minutes. Which IBM Cloud Code Engine workload can run it?": { q: "一次优化求解大约要 40 分钟。IBM Cloud Code Engine 的哪种形态能跑？", a: ["函数", "应用", "作业", "都不行"], e: "40 分钟是 2,400 秒：超过函数的 120 秒，也超过应用最长的 600 秒。作业默认能跑 2 小时，最长 24 小时。" },
     "A weekly roster has 60 nurses × 7 days × 3 shifts, one yes/no variable each. Can the CPLEX Community Edition solve it?": { q: "一周的排班有 60 个护士 × 7 天 × 3 个班次，每个组合一个是／否变量。CPLEX 社区版能求解吗？", a: ["能", "不能：1,260 个变量超过 1,000 的上限", "只能做成 Code Engine 函数", "约束少一点就能"], e: "60 × 7 × 3 = 1,260 个变量，超过社区版 1,000 个变量和 1,000 个约束的上限。要用带完整商用版的运行时或许可。" },
-    "A flow calls a rule set with pub.businessrules.client:invoke and another system calls it through the Integration Server REST invoke service. Both leave out one input. What happens by default?": { q: "一个流服务用 pub.businessrules.client:invoke 调用规则集，另一个系统通过 Integration Server 的 REST invoke 服务调用同一个规则集，两边都少传了一个输入。默认会怎样？", a: ["两边都报错", "流服务自动补上缺的输入继续跑；REST 调用返回错误", "两边都用空输入继续跑", "REST 调用继续跑；流服务失败"], e: "流服务的 Create Missing Inputs 默认为真，REST 服务的 createMissingInputs 默认为 false。" },
+    "A flow calls a rule set with pub.businessrules.client:invoke and another system calls it through the Integration Server REST invoke service. What is the default for creating missing inputs?": { q: "一个流服务用 pub.businessrules.client:invoke 调用规则集，另一个系统通过 Integration Server 的 REST invoke 服务调用同一个规则集。「自动补上缺的输入」默认是什么？", a: ["两边都是 true", "两边都是 false", "流服务 true，REST false", "流服务 false，REST true"], e: "从 10.7 起两边都默认为 false：流服务的 Create Missing Inputs 和 REST 服务的 createMissingInputs。只有 10.5 的流服务默认为 true。" },
     "A business user imports a CSV file of 20 rules into a decision table that has 4 rules. How many rules does the table have afterwards?": { q: "业务用户把一个含 20 条规则的 CSV 文件导入一张已有 4 条规则的决策表。导入后表里有几条规则？", a: ["20", "24", "4", "取决于表头名字"], e: "CSV 导入把行追加在最后一条规则之后，不会覆盖；列按位置对应，不按表头名字。" },
     "A document arrives for a process, but its correlation ID matches no running instance. What do the Process Engine tracking pages say happens?": { q: "一份文档到达某个流程，但它的关联 ID 和任何运行中的实例都不匹配。Process Engine 的跟踪页面说会发生什么？", a: ["被丢弃", "引擎新建一个流程实例 ID 并启动一个新流程", "在任务收件箱里等待", "被发给每个节点"], e: "引擎会把一个新的流程实例 ID 和关联 ID 一起存下来，并启动新流程。关闭 Volatile Tracking 时这对值存在 WMPRTXREF 表里；打开时存在服务器内存里。" },
     "Between two versions of a model that has running instances, someone changes the subscription filter. What is the risk?": { q: "有运行中实例的模型，在两个版本之间有人改了订阅过滤器。风险是什么？", a: ["没有风险，过滤器只在启动时读取", "和运行中的实例失去关联，文档可能找不到触发器", "模型被删除", "Monitor 切换成易失跟踪"], e: "同一个模型的版本之间不能改订阅过滤器或 Integration Server 文档类型；改了过滤器就会和运行中的实例失去关联。" },
@@ -247,7 +247,7 @@
     "From when do EU AI Act obligations apply to Annex III high-risk systems such as credit scoring?": { q: "欧盟 AI 法案对信用评分这类附件三高风险系统的义务，从什么时候开始适用？", a: ["2025 年 8 月 2 日", "2026 年 12 月 2 日", "2027 年 12 月 2 日", "2030 年 8 月 2 日"], e: "数字综合法案把附件三的义务推迟到 2027 年 12 月 2 日。" },
     "In the Agent Scan Lab, a user task whose outcome is the same for the same inputs 95% of the time is best treated as…": { q: "在 Agent 扫描实验室里，一个人工任务在相同输入下 95% 的时候结果都一样，最好把它当作……", a: ["Agent 候选", "规则候选", "继续由人做", "集成问题"], e: "高度确定的结果，就是一条没人写下来的规则；把它写进 ODM。" },
     "What does BOAT stand for?": { q: "BOAT 是什么的缩写？", a: ["Business Orchestration and Automation Technologies（业务编排与自动化技术）", "Business Object Audit Trail", "BPM Online Analytics Tool", "Batch Orchestration And Transfer"], e: "Gartner 给统一编排和自动化平台起的类别名。" },
-    "Which Process Engine setting keeps process status in memory only?": { q: "Process Engine 的哪个设置只把流程状态放在内存里？", a: ["Optimize Locally", "Volatile Tracking", "Guaranteed Transition", "Process Aware"], e: "Volatile Tracking（默认关）把状态放在内存里；更快，但出故障时状态会丢，Monitor 也看不到。" },
+    "Which Process Engine setting keeps process status in memory only?": { q: "Process Engine 的哪个设置只把流程状态放在内存里？", a: ["Optimize Locally", "Volatile Tracking", "Guaranteed Transition", "Process Aware"], e: "Volatile Tracking（默认关）把状态放在内存里；更快，但出故障时状态会丢，开着审计日志时 Monitor 里的步骤迭代次数也会不准。" },
     "What does 'Optimize Locally' do?": { q: "「Optimize Locally」做什么？", a: ["缓存规则结果", "在同一台 Integration Server 上运行相邻步骤，不发布转移文档", "压缩审计表", "把任务移到本地收件箱"], e: "它默认是开的，省去相邻步骤之间经过消息层的来回。" },
     "In a webMethods decision table, what does each row represent?": { q: "在 webMethods 决策表里，每一行代表什么？", a: ["一个规则集", "一条单独的规则", "一个数据模型", "一个事件"], e: "每一列是条件（IF）或结果（THEN）；每一行是一条规则。" },
     "Which runtime platform change arrives with IBM webMethods 12.1?": { q: "IBM webMethods 12.1 带来了什么运行时平台变化？", a: ["只支持 Java 8", "Java 21 和 Jakarta EE 10", "换成 .NET", "运行时没有变化"], e: "12.1 换成了基于 Java 21 和 Jakarta EE 10 的新运行时。" },
