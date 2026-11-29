@@ -863,3 +863,372 @@ OTHER LINKS
 - New sources added: knowledge #140 Monitor 12.1 About Process Model Logging Levels;
   knowledge #141 Installer 12.1 System Requirements; lab 'gateways' Process Engine 12.1 About Gateway Types.
 - Not in this change: examples/run-for-real/README.md (fixed in PR #119).
+
+==============================================================================
+SECTION 3. MORE PAIRS FROM THE AUTHOR'S PRIVATE NOTES (added 2026-11-29)
+==============================================================================
+The same dead links were also used in the author's private Notion study notes (not part
+of this site). 555 links on 37 note pages were replaced on 29 Nov 2026: most with the
+pairs in Section 2, and the pairs below found by looking each page up in IBM Docs.
+Each new page was opened through the IBM Docs content API and covers the same subject.
+Paths are relative to documentation.softwareag.com/webmethods/; "..." shortens a path.
+
+[N01] Summary of Elements in the WmPRT\pub Folder (Process Engine 12.1)
+      old: designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/PRT%20folder.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-summary-elements-in-wmprtpub-folder
+
+[N02] Process Suspension (Process Engine 12.1)
+      old: designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.process.suspension.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-process-suspension
+
+[N03] Using the Task Engine Built-in Services (Task Engine 12.1)
+      old: compendiums/v10-5/C_Design_and_Implement_BPMs/desimplbpm-compendium/te_built_in_services_summary.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=reference-using-task-engine-built-in-services
+
+[N04] GET Task Instance Information (Task Engine 12.1)
+      old: task_engine/wtn10-5/10-5_Task_Engine_webhelp/task-engine-webhelp/te_rest_pub_opentask_get.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-get-task-instance-information
+
+[N05] GET Tasks with a Simple Search Request (Task Engine 12.1)
+      old: task_engine/wtn10-7/10-7_Task_Engine_webhelp/task-engine-webhelp/te_rest_pub_opentasksearch_get.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-get-tasks-simple-search-request
+
+[N06] POST a Complex Task Search Request (Task Engine 12.1)
+      old: task_engine/wtn10-5/10-5_Task_Engine_webhelp/task-engine-webhelp/te_rest_pub_opentasksearch_post.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-post-complex-task-search-request
+
+[N07] Using the Task Engine RESTful Web Services in IBM My webMethods Server (Task Engine 12.1)
+      old: task_engine/wtn10-5/10-5_Task_Engine_webhelp/task-engine-webhelp/te_mws_restful_services_summary.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=wteasr-using-task-engine-restful-web-services-in-my-webmethods-server
+
+[N08] Using the Task Engine RESTful Web Services in IBM My webMethods Server (Task Engine 12.1)
+      old: wmsuites/wmsuite10-1/C_Design_and_Implement_BPMs/desimplbpm-compendium/te_mws_restful_services.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=wteasr-using-task-engine-restful-web-services-in-my-webmethods-server
+
+[N09] About the Task Engine APIs (Task Engine 10.15; no 11.1 or 12.1 page with this title)
+      old: designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/te_about_task_engine_apis.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=apis-about-task-engine
+
+[N10] About Process Model Logging Levels (Monitor 12.1)
+      old: monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-process_models_19.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-about-process-model-levels
+
+[N11] Advanced Process Properties (Process Engine 12.1)
+      old: wmsuites/wmsuite10-1/C_Dyn_Apps_Platform/dynapplat-compendium/proc.advanced.process.properties.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-advanced-process-properties
+
+[N12] Process Settings Tab (Monitor 12.1)
+      old: monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-process_models_11.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=window-process-settings-tab
+
+[N13] Changing the Process Engine Logging Levels (Process Engine 12.1)
+      old: designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.changing.the.process.engine.logging.levels.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-changing-process-engine-logging-levels
+
+[N14] Configure Logging for Task Engine on Integration Server (Task Engine 12.1)
+      old: compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/ta-configure_wmte_logging.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=logging-configure-task-engine-integration-server
+
+[N15] OpenAPI-Based Consumer REST API Descriptors (Designer 11.1; in 12.1 only a section of Working with REST API Descriptors)
+      old: designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/help_working_with_RAD_openapi_consum.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/wm-designer/11.1.0?topic=descriptors-openapi-based-consumer-rest-api
+
+[N16] Migrate Task Application Projects (Installer 12.1)
+      old: wmsuites/wmsuite10-15/webhelp/mig-webhelp/mig-webhelp/to-migrate_designer_busprocruntime_8.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=designer-migrate-task-application-projects
+
+[N17] Migrate Task Application Projects (Installer 12.1)
+      old: wmsuites/wmsuite10-15/webhelp/install-upgrade-webhelp/install-upgrade-compendium/to-migrate_designer_busprocruntime_8.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=designer-migrate-task-application-projects
+
+[N18] Migrating a IBM My webMethods Server Instance (Command Central 12.1)
+      old: wmsuites/wmsuite10-2/C_Run_BPs_and_CAs/runbpca-compendium/re-migrating_a_my_webmethods_server_instance.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/wm-cc-pm/12.1.0?topic=server-migrating-my-webmethods-instance
+
+[N19] webMethods Business Activity Monitoring (BAM) Components (Optimize 12.1)
+      old: wmsuites/wmsuite10-5/wM_Suite_Concepts/10-5_Understanding_Software_AG_Products_webhelp/understanding-sag-products-webhelp/to-bus_process_mgmt_29.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=concepts-webmethods-business-activity-monitoring-bam-components
+
+[N20] Upgrade Software AG Designer and Business Process Data (Installer 10.15; the guide root page is not on IBM Docs)
+      old: wmsuites/wmsuite10-15/webhelp/mig-webhelp/mig-webhelp.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/10.15.0?topic=premises-upgrade-software-ag-designer-business-process-data
+
+[N21] Configuring Access to Monitor Pages, Actions, and Data (Monitor 12.1)
+      old: monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-setup_11.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-configuring-access-pages-actions-data
+
+[N22] Granting Users Access to Monitor Pages (Monitor 12.1)
+      old: wmsuites/wmsuite10-1/.../monservice-compendium/to-setup_12.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-granting-users-access-pages
+
+[N23] How Data-Level Security Works with Functional Privileges (Monitor 12.1)
+      old: monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-setup_15.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=actions-how-data-level-security-works-functional-privileges
+
+[N24] Enabling Data-Level Security (Monitor 12.1)
+      old: monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-setup_16.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=actions-enabling-data-level-security
+
+[N25] Identifying Processes, Services, and/or Documents on Which a Role Can Act (Monitor 12.1)
+      old: monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-setup_17.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=iadwucpa-identifying-processes-services-andor-documents-which-role-can-act
+
+[N26] Customizing How Monitor Sets Up ACLs When Using Central User Management (Monitor 12.1)
+      old: monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-setup_9.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=ccum-customizing-how-monitor-sets-up-acls-when-using-central-user-management
+
+[N27] Adding My webMethods Users to the Monitor ACLs (Monitor 12.1)
+      old: monitor/wmn10-3/10-3_Monitor_webhelp/monitor-webhelp/to-setup_8.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=management-adding-my-webmethods-users-monitor-acls
+
+[N28] What Is an ACL? (Integration Server 11.1; no 12.1 page)
+      old: compendiums/v10-3/C_DevOps/devOps_compendium/esb.acls.overview.whatIs.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/11.1.0?topic=elements-what-is-acl
+
+[N29] Users, Roles, and Groups (Business Console 10.15; no newer docs)
+      old: business_console/sbp10-15/.../BC_GettingStarted_UserRolesGroups.html
+      new: https://www.ibm.com/docs/en/wm-business-console/10.15.0?topic=started-users-roles-groups
+
+[N30] Permission Reference (Business Console 10.15)
+      old: wmsuites/wmsuite9-10/.../BC_Permissions.html
+      new: https://www.ibm.com/docs/en/wm-business-console/10.15.0?topic=console-permission-reference
+
+[N31] Task Actions (Business Console 10.15)
+      old: business_console/sbp10-7/.../BC_TaskActions.html
+      new: https://www.ibm.com/docs/en/wm-business-console/10.15.0?topic=operations-task-actions
+
+[N32] pub.monitor.process.instanceControl:resubmitAllFailed (Monitor 12.1)
+      old: monitor/wmn10-7/.../to-process_instance_control_folder_5.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=folder-pubmonitorprocessinstancecontrolresubmitallfailed
+
+[N33] Concepts (Optimize 12.1; "Data Processing and Analysis" is a section)
+      old: optimize/opt10-7/.../co-sysadmin_concepts_7.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=administrators-concepts
+
+[N34] Concepts (Optimize 12.1; "KPI instances and KPIs" is a section)
+      old: optimize/opt10-7/.../co-sysadmin_concepts_15.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=administrators-concepts
+
+[N35] Types of Rules (Optimize 12.1)
+      old: optimize/opt10-7/.../co-rules_types_of_rules.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=overview-types-rules
+
+[N36] Configuring Business Data (Optimize 12.1)
+      old: optimize/opt10-3/.../ta-config_kpi_busdata.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=kpis-configuring-business-data
+
+[N37] Handled Exceptions (Optimize 12.1)
+      old: optimize/opt10-11/.../co-procperf_example_handled_exceptions.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=cases-handled-exceptions
+
+[N38] Overview of Tuning (Process Engine 12.1)
+      old: compendiums/v10-3/C_Run_BPs_and_CAs/.../to-tuning_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-overview-tuning
+
+[N39] Summary of REST Services on IBM My webMethods Server (Business Rules 12.1)
+      old: compendiums/v10-5/.../co-summary_rest.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=services-summary-rest-my-webmethods-server
+
+[N40] Business Rules (Deployer 12.1)
+      old: deployer/wdy10-15/.../re-business_rules.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=deployment-business-rules
+
+[N41] Business Rules 12.1 documentation home (the old page was the Web Help contents page)
+      old: business_rules/wok10-15/webhelp/wok-webhelp/wok-webhelp.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0
+
+[N42] About Decision Entities (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.about.decision.entities.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-decision-entities
+
+[N43] About Rule Sets (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.about.rule.sets.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-rule-sets
+
+[N44] Rules (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.rules.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=help-rules
+
+[N45] About Decision Table Processing Modes (Business Rules 11.1; no 12.1 topic)
+      old: designer/sdf10-7/.../co-about_processing_modes_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=tables-about-decision-table-processing-modes
+
+[N46] Hot Deploying and Merging Rule Projects with IBM webMethods Deployer (Business Rules 12.1)
+      old: compendiums/v10-3/C_Digital_Event_Comm/.../co-about_merging.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-hot-deploying-merging-rule-projects-deployer
+
+[N47] Administering Business Rules with Command Central (Deprecated) (Business Rules 12.1)
+      old: compendiums/v10-3/C_Design_and_Implement_BPMs/.../co-about_administering_business_rules.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=reference-administering-business-rules-command-central-deprecated
+
+[N48] Usage Notes (Business Rules 12.1)
+      old: business_rules/wok10-15/readme/readme/usage-notes_3.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=readme-usage-notes
+
+[N49] Handling Process and Step Errors (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.handling.process.and.step.errors.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-handling-process-step-errors
+
+[N50] About the Return Behavior of Child Processes (Process Engine 12.1)
+      old: designer/sdf10-5/.../proc.about.the.return.behavior.of.child.processes.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-return-behavior-child-processes
+
+[N51] Legacy Processes and BPMN (Process Engine 12.1)
+      old: designer/sdf10-11/.../proc.legacy.processes.and.bpmn.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-legacy-bpmn
+
+[N52] About Intermediate Events (Process Engine 12.1)
+      old: designer/sdf10-5/.../proc.about.intermediate.events.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-intermediate-events
+
+[N53] About Message Start Events (Process Engine 12.1)
+      old: designer/sdf10-5/.../proc.about.start.message.events.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-message-start-events
+
+[N54] About Message End Events (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.about.end.message.events.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-message-end-events
+
+[N55] About Call Activities (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.about.call.activities.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-call-activities
+
+[N56] About BPMN Callable Processes (Process Engine 12.1)
+      old: designer/sdf10-5/.../proc.about..bpmn.callable.processes.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-bpmn-callable-processes
+
+[N57] Subprocess Concepts (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.subprocess.concepts.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-subprocess-concepts
+
+[N58] pub.prt.CallActivityModel (Process Engine 12.1)
+      old: designer/sdf10-15/.../pub_prt_CallActivityModel.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-pubprtcallactivitymodel
+
+[N59] Debugging a Looped Step (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.debugging.a.looped.step.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-debugging-looped-step
+
+[N60] pub.prt:ProcessData (Process Engine 12.1)
+      old: designer/sdf10-15/.../pub_prt_ProcessData.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-pubprtprocessdata
+
+[N61] About Process Execution (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.about.process.execution.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-process-execution
+
+[N62] Connecting to BPM Process Model Servers (Deployer 12.1)
+      old: deployer/wdy10-11/.../ta-connecting_to_bpm_process_model_servers.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=runtimes-connecting-bpm-process-model-servers
+
+[N63] Mapping a Project to Target Servers and Target Groups (Deployer 12.1)
+      old: deployer/wdy10-5/.../ta-mapping_a_project_to_target_servers_and_target_groups.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=servers-mapping-project-target-target-groups
+
+[N64] Managing User Permissions for Project Tasks (Deployer 12.1)
+      old: deployer/wdy10-15/.../ta-permissions_for_performing_tasks_in_projects.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=projects-managing-user-permissions-project-tasks
+
+[N65] About Process Engine (Process Engine 12.1)
+      old: process_engine/wpe10-7/.../co-landing.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=about-process-engine
+
+[N66] How Permission-Based Access Affects Tasks (Task Engine 12.1)
+      old: task_engine/wtn10-5/.../co-how_permission-based_access_affects_tasks.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-how-permission-based-access-affects
+
+[N67] About Task Type Functional Permissions (Task Engine 12.1)
+      old: task_engine/wtn10-15/.../co-about_task_type_functional_permissions.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=permissions-about-task-type-functional
+
+[N68] About Privilege Containers (Task Engine 10.15; no newer page)
+      old: designer/sdf10-15/.../te_about_privilege_containers.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=privileges-about-privilege-containers
+
+[N69] Working with Task Assignments (Task Engine 10.15; no newer page)
+      old: designer/sdf10-3/.../te_working_with_task_assnments.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=tasks-working-task-assignments
+
+[N70] About Task Assignment (Task Engine 12.1)
+      old: task_engine/wtn10-7/.../co-about_task_assignment.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=user-about-task-assignment
+
+[N71] Assigning a Task from a Task Inbox (Task Engine 12.1)
+      old: task_engine/wtn10-5/.../ta-assigning_a_task_from_a_task_inbox.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=user-assigning-task-from-task-inbox
+
+[N72] Using Security Realms (My webMethods Server 12.1)
+      old: mywebmethods_server/mws10-5/.../to-security_11.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=permissions-using-security-realms
+
+[N73] About Process Debugging (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.about.process.debugging.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-process-debugging
+
+[N74] Debugging a Process (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.debugging.a.process.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-debugging-process
+
+[N75] Process Debugging (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.process.debug_PE.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-process-debugging
+
+[N76] Working with Breakpoints (Process Engine 12.1)
+      old: designer/sdf10-7/.../to-proc-debugging.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-breakpoints
+
+[N77] Navigating Steps during Debugging (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.navigating.steps.during.debugging.html (and the 10.15 copy)
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-navigating-steps-during-debugging
+
+[N78] Setting a Breakpoint (Process Engine 12.1)
+      old: designer/sdf10-5/.../to-proc-debugging_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-setting-breakpoint
+
+[N79] About the Trace View (Process Engine 12.1)
+      old: designer/sdf10-15/.../proc.trace.view.html (and the 10.5 copy)
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-trace-view
+
+[N80] Debugging an Intermediate Receive Step (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.debugging.an.intermediate.receive.step.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-debugging-intermediate-receive-step
+
+[N81] Debugging a Process-Wide Timeout (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.debugging.a.process-wide.timeout.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-debugging-process-wide-timeout
+
+[N82] Debugging a User Task (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.debugging.a.user.task.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-debugging-user-task
+
+[N83] Configuring Process Debug Preferences (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.configuring.process.debugging.preferences.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-configuring-process-debug-preferences
+
+[N84] Troubleshooting a Process (Process Engine 12.1)
+      old: designer/sdf10-7/.../proc.troubleshooting.a.process.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-troubleshooting-process
+
+[N85] Process Simulation (Process Engine 10.7; IBM has no simulation docs after 10.7)
+      old: designer/sdf10-7/.../proc.process.simulation.html, proc.simulation.scenarios.html, proc_4.simulation.scenarios.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/10.7.0?topic=help-process-simulation
+
+[N86] About Process Development Views (Process Engine 12.1; does not mention simulation)
+      old: designer/sdf10-7/.../proc.about.process.development.views.html (and the 10.15 copy)
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=views-about-process-development
+
+[N87] Toolbar Buttons (Process Engine 12.1; does not mention simulation)
+      old: designer/sdf10-5/.../proc.main.toolbar.buttons.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=editor-toolbar-buttons
+
+Pairs that are not a page under documentation.softwareag.com/webmethods/:
+- tech.forums.softwareag.com/t/longer-support-for-webmethods-10-15/276574 -> https://www.ibm.com/support/pages/node/7180543 (as in Section 2, Other links)
+
+No IBM equivalent found (left unchanged in the notes):
+- empower.softwareag.com/rz_images/2.webMethods_Tuning_Guidelines.pdf (2017 tuning guidelines PDF)
+- tech.forums.softwareag.com/t/gain-real-time-actionable-process-insight-with-business-activity-monitoring-webmethods-optimize-for-process/237613 (community post)
+- wmsuites/wmsuite10-15/webhelp/understanding-sag-integration-and-api/understanding-sag-integration-and-api/to-bus_process_mgmt_9.html (Understanding webMethods Integration and API 10.15 is not on IBM Docs)
+- wmsuites/wmsuite9-10/Comp/desimplca-compendium/to-bus_process_mgmt_21.html (9.10 compendium; the claim is 9.10-specific)
+
+Also on 29 Nov 2026: 26 dead links in IBM/webmethods-helm-charts were reported upstream
+with suggested IBM pages (https://github.com/IBM/webmethods-helm-charts/issues/124).
