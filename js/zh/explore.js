@@ -15,7 +15,7 @@
     "ov.t2": "<strong>跑一个流程</strong><small>让一笔贷款走过规则和人工任务</small>",
     "ov.t3": "<strong>找出 agent 候选</strong><small>在浏览器里给流程历史打分</small>",
     "ov.t4": "<strong>看看市场</strong><small>编排方面的钱都花在哪里</small>",
-    "ov.disc": "独立学习资源。不是 IBM 官方网站，与 IBM 无隶属关系，也未经 IBM 认可。产品名称是其所有者的商标。所有事实都来自公开资料，列在「市场」栏目和 README 里；没有用到任何客户数据或内部数据。",
+    "ov.disc": "Daniel Yuanpeng Xu 以个人身份进行的项目。不是 IBM 的官方网站、培训或文档，与 IBM、Software AG 及 IBM 的任何竞争对手均无隶属关系，未经其赞助、审阅或认可，也不代表 IBM 的产品计划或任何雇主的观点。产品名称是其所有者的商标。所有事实都来自公开资料，列在「市场」栏目和 README 里；没有用到任何客户数据或内部数据。<a href=\"https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/DISCLAIMER.md#中文\">完整声明</a>",
     "lc.h2": "流程生命周期", "lc.p": "点一个阶段。",
     "lc.rel": "需要知道的版本生命周期",
     "lc.src": "升级截止日就是客户重新评估平台的时候。来源：IBM webMethods 支持生命周期页面。",

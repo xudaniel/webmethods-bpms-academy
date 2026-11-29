@@ -21,7 +21,7 @@
   <img src="assets/screenshots/quality-of-service.png" width="31%" alt="服务质量互动示意图">
 </p>
 
-> **Daniel Yuanpeng Xu 的独立学习资源。** 不是 IBM 官方网站，未获 IBM 或 Software AG 背书。只用公开资料（出处见下文）；「作者观点」是个人看法，Agent 扫描实验室只用模拟数据。
+> **个人项目，与 IBM 及其竞争对手无关。** 本学院是 Daniel Yuanpeng Xu 以个人身份进行的研究，不是 IBM 的官方网站、培训或文档，与 IBM、Software AG 及 IBM 的任何竞争对手均无隶属关系，未经其赞助、审阅或认可，也不代表 IBM 的产品计划或任何雇主的观点。只用公开资料（出处见下文）；「作者观点」是个人看法，Agent 扫描实验室只用模拟数据。完整声明见[免责声明](DISCLAIMER.md#中文)。
 
 ## 从这里开始
 

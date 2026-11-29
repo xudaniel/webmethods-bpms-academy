@@ -21,7 +21,7 @@
   <img src="assets/screenshots/quality-of-service.png" width="31%" alt="Interactive quality-of-service diagram">
 </p>
 
-> **Independent learning resource by Daniel Yuanpeng Xu.** Not an official IBM site and not endorsed by IBM or Software AG. Only public sources are used (cited below); *Author's view* sections are personal opinions, and the Agent Scan Lab uses synthetic data only.
+> **Personal project — not affiliated with IBM or any IBM competitor.** The academy is Daniel Yuanpeng Xu's personal research, created in his individual capacity. It is not an official IBM site, training or documentation, and it is not affiliated with, sponsored, reviewed or endorsed by IBM, Software AG or any IBM competitor. It does not represent IBM's product plans or the views of any employer. Only public sources are used (cited below); *Author's view* sections are personal opinions, and the Agent Scan Lab uses synthetic data only. See the full [Disclaimer](DISCLAIMER.md).
 
 ## Start here
 
