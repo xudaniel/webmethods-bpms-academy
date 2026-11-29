@@ -385,7 +385,8 @@ footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 1re
       <input id="c-in" value="${esc(state.name)}" maxlength="40" autocomplete="name"><br>
       <button type="button" class="btn" id="c-print">${T("🖨️ Print or save as PDF", "🖨️ 打印或存成 PDF")}</button>
       <button type="button" class="btn ghost" id="to-map">${T("← Map", "← 地图")}</button>
-      <p><a href="./${zh ? "?lang=zh" : ""}#knowledge">${T("Want the facts behind the game? Open the knowledge base →", "想看游戏背后的事实？打开知识库 →")}</a></p></div>`;
+      <p><a href="./${zh ? "?lang=zh" : ""}#knowledge">${T("Want the facts behind the game? Open the knowledge base →", "想看游戏背后的事实？打开知识库 →")}</a></p>
+      <p><a href="./run.html${zh ? "?lang=zh" : ""}">${T("The game stays in the browser. Run it for real on a Process Engine →", "闯关还是在浏览器里。到真的 Process Engine 上跑一遍 →")}</a></p></div>`;
     $("c-in").addEventListener("input", (e) => { state.name = e.target.value; $("c-name").innerHTML = esc(state.name) || "&nbsp;"; save(); });
     $("c-print").addEventListener("click", () => window.print());
     confetti(); window.scrollTo(0, 0);

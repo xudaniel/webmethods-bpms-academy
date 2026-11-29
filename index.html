@@ -19,7 +19,7 @@
 <header>
   <h1 data-i18n="h1">IBM webMethods BPMS Academy</h1>
   <p data-i18n="tagline">A cited knowledge base and interactive course on IBM webMethods BPMS — Process Engine, Task Engine, Business Rules, BPMN and agent-era patterns. Public sources only.</p>
-  <p style="font-size:.85rem;opacity:.85" data-i18n="byread">by Daniel Yuanpeng Xu · <a href="read.html" style="color:#fff">Prefer to just read? Reading version →</a></p>
+  <p style="font-size:.85rem;opacity:.85" data-i18n="byread">by Daniel Yuanpeng Xu · <a href="#start" style="color:#fff">Pick your role to start</a></p>
 </header>
 <nav aria-label="Sections">
   <button data-section="start">Start here</button>
@@ -51,6 +51,29 @@
 </nav>
 <main>
   <section id="start" class="section">
+    <div class="card beginner path-primary" id="path-card">
+      <h2 data-i18n="p.h3">👋 Who are you? Get your own path</h2>
+      <p data-i18n="p.p">Pick one. You'll get 3–5 steps instead of 26 sections, and each step ticks itself off as you go.</p>
+      <div class="role-chips" id="role-chips" role="radiogroup" aria-label="Choose your role" data-i18n-attr="aria-label:p.aria"></div>
+      <p class="path-intro" id="path-intro"></p>
+      <ol class="path" id="beginner-path"></ol>
+      <p class="sources" data-i18n="p.src">Have a webMethods development environment? Do the <a href="#lab">30-minute hands-on lab</a>, then <a href="run.html">run it on a real Process Engine</a>. Showing this to a customer? Use the <a href="#howto" data-demo="1">10-minute demo script</a>.</p>
+    </div>
+
+    <div class="card" id="entry-branches">
+      <h3 data-i18n="entry.h3">Other ways in</h3>
+      <p data-i18n="entry.p">The role path above is the way through the course. These pages are branches. None of them replaces the path.</p>
+      <div class="grid">
+        <a class="tile" href="#crash"><strong data-i18n="entry.crash">10-minute course</strong><small data-i18n="entry.crashs">Know nothing yet</small></a>
+        <a class="tile" href="read.html"><strong data-i18n="entry.read">Reading version</strong><small data-i18n="entry.reads">One page, printable</small></a>
+        <a class="tile" href="play.html"><strong data-i18n="entry.play">BPMS Quest</strong><small data-i18n="entry.plays">A game, six levels</small></a>
+        <a class="tile" href="run.html"><strong data-i18n="entry.run">Run it for real</strong><small data-i18n="entry.runs">A real Process Engine, after the lab</small></a>
+        <a class="tile" href="kit.html"><strong data-i18n="entry.kit">Classroom kit</strong><small data-i18n="entry.kits">Teach without laptops</small></a>
+        <a class="tile" href="brief.html"><strong data-i18n="entry.brief">Executive briefs</strong><small data-i18n="entry.briefs">One page for a client</small></a>
+        <a class="tile" href="optimization.html"><strong data-i18n="entry.opt">Optimization primer</strong><small data-i18n="entry.opts">A side lesson</small></a>
+      </div>
+    </div>
+
     <div class="card">
       <h2 data-i18n="s.h2">What is this, and why should anyone care?</h2>
       <p class="lead" data-i18n="s.lead">Every organisation runs processes — approvals, claims, onboarding, shipment exceptions. A <strong>BPMS</strong> is the software that makes those processes run on rails: it routes the work, applies the rules, puts tasks in front of the right people, and records what happened. Now AI agents are arriving, and they need exactly those rails. Six short, hands-on steps explain why.</p>
@@ -59,15 +82,6 @@
     </div>
 
     <div class="card rv-home" id="review-home" hidden></div>
-
-    <div class="card beginner" id="path-card">
-      <h3 data-i18n="p.h3">👋 Who are you? Get your own path</h3>
-      <p data-i18n="p.p">Pick one. You'll get 3–5 steps instead of 26 sections, and each step ticks itself off as you go.</p>
-      <div class="role-chips" id="role-chips" role="radiogroup" aria-label="Choose your role" data-i18n-attr="aria-label:p.aria"></div>
-      <p class="path-intro" id="path-intro"></p>
-      <ol class="path" id="beginner-path"></ol>
-      <p class="sources" data-i18n="p.src">Have a webMethods development environment? Do the <a href="#lab">30-minute hands-on lab</a>. Showing this to a customer? Use the <a href="#howto" data-demo="1">10-minute demo script</a>.</p>
-    </div>
 
     <div class="card" id="map-card">
       <h3 data-i18n="m.h3">🗺️ IBM webMethods BPMS in one picture</h3>
@@ -226,6 +240,10 @@
     <div id="lab-stages"></div>
     <div class="card"><h3 data-i18n="lab.stuck">Stuck? Common pitfalls</h3><div class="table-wrap"><table id="lab-pitfalls"></table></div></div>
     <div class="card"><h3 data-i18n="lab.noenv">No environment? Practise here</h3><ul id="lab-practice"></ul><p class="callout"><strong data-i18n="lab.lvl">Level up:</strong> <span id="lab-levelup"></span></p></div>
+    <div class="card" id="lab-real">
+      <h3 data-i18n="lab.realh">Next: run it for real</h3>
+      <p data-i18n="lab.realp">The lab and the simulator never leave the browser. When you have an IBM entitlement, <a href="run.html">Run it for real</a> starts a Process Engine, Universal Messaging and a database, and maps each step of this lab onto that runtime.</p>
+    </div>
   </section>
 
   <section id="decisions" class="section">
@@ -319,6 +337,7 @@
         <button class="btn" data-v="APPROVE" data-i18n="si.ap">Approve</button><button class="btn secondary" data-v="DECLINE" data-i18n="si.de">Decline</button></div>
       <div class="log" id="sim-log"></div>
       <p class="sources" data-i18n="si.src">Rules used: score &lt; 580 → decline; score ≥ 720 and loan/income ≤ 35% → approve; otherwise refer. Illustrative only.</p>
+      <p data-i18n="si.real">This run stays in the browser. <a href="run.html">Run it for real</a> is the same shape of process on a Process Engine you start yourself.</p>
     </div>
   </section>
 
@@ -360,7 +379,7 @@
       <div id="review-body"></div></div>
   </section>
 </main>
-<footer><span data-i18n="f.by">Created by</span> <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v2.7.0" id="version">v2.7.0</a> · © 2026 · <span data-i18n="f.ind">independent learning resource · not affiliated with IBM</span> · <a href="read.html" data-i18n="f.read">reading version</a> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy" data-i18n="f.src">source on GitHub</a></footer>
+<footer><span data-i18n="f.by">Created by</span> <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.0" id="version">v3.0.0</a> · © 2026 · <span data-i18n="f.ind">independent learning resource · not affiliated with IBM</span> · <a href="read.html" data-i18n="f.read">reading version</a> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy" data-i18n="f.src">source on GitHub</a></footer>
 <script src="js/i18n.js"></script>
 <script src="js/zh/core.js"></script>
 <script src="js/zh/beginner.js"></script>

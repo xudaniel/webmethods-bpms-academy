@@ -76,6 +76,11 @@ window.STORY = {
       after.insertAdjacentHTML("afterend", card(key, ch));
     } else {
       const sec = $(key); if (!sec) return;
+      // Start here leads with the role picker. Mia's card follows that door, not the other way around.
+      if (key === "start") {
+        const after = document.getElementById("entry-branches") || document.getElementById("path-card");
+        if (after) { after.insertAdjacentHTML("afterend", card(key, ch)); return; }
+      }
       const rt = sec.querySelector(":scope > .readtime");
       if (rt) rt.insertAdjacentHTML("afterend", card(key, ch)); else sec.insertAdjacentHTML("afterbegin", card(key, ch));
     }

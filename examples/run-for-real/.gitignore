@@ -1,0 +1,3 @@
+.env
+license/*.xml
+config/application.properties

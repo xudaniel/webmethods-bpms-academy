@@ -1,0 +1,211 @@
+# 参与开发指南
+
+从仓库 README 移到这里。简短的 [README](../README.zh-CN.md) 指向本页。
+
+[English](CONTRIBUTING.md) | **中文**
+
+## 参与开发
+
+<details>
+<summary><b>快速开始</b></summary>
+
+**本地查看**
+
+```bash
+git clone https://github.com/Xudaniel/webmethods-bpms-academy.git
+cd webmethods-bpms-academy
+python3 -m http.server 8000
+# 打开 http://localhost:8000
+```
+
+大多数浏览器也可以直接打开 `index.html`；用本地服务器可以避免加载 CSV 时的文件路径限制。
+
+**通过 GitHub Pages 发布**
+
+1. 进入仓库 **Settings → Pages**。
+2. **Source** 选 Deploy from a branch → `main` / `(root)`。
+3. 网站地址为 <https://xudaniel.github.io/webmethods-bpms-academy/>。
+
+**浏览器支持：** 最新版 Chrome、Edge、Firefox、Safari，桌面和手机均可。不加载任何外部库或字体。
+
+</details>
+
+<details>
+<summary><b>项目结构</b></summary>
+
+根目录：`webmethods-bpms-academy/`
+
+- `index.html` — 互动版
+- `read.html` — 阅读版：一页读完，附图和带答案的测验
+- `brief.html` — 银行与保险的一页式高管简报（可打印成 PDF）
+- `kit.html` — 不插电课堂套件：棋盘、卡片、审计日志表和主持人说明（打印用）
+- `play.html` — BPMS 闯关：独立的六关小游戏课程（单个文件，可离线，中英文）
+- `run.html` — 在真引擎上跑：真正的 Process Engine 这条课程页（中英文）
+- `README.md` — 英文说明
+- `README.zh-CN.md` — 中文说明（本文件）
+- `CHANGELOG.md` — 版本更新日志
+- `manifest.webmanifest` — 存成 App（名称、图标、主题色）
+- `sw.js` — 离线支持（优先联网，断网时用缓存）
+- `assets/` — App 图标、二维码、示意图（SVG）、README 截图
+- `docs/`
+  - `PRD.md`、`PRD.zh-CN.md` — 产品需求文档（英文、中文）
+  - `USER-TESTING.md` — 15 分钟用户测试脚本
+- `css/`
+  - `styles.css` — 布局、组件、手机适配
+  - `read.css` — 阅读版：图示和打印样式
+- `js/`
+  - `content.js` — 课程内容和资料来源
+  - `knowledge.js` — IBM webMethods 知识库：产品家族、附出处的主题、补充术语和测验
+  - `howto.js` — 如何使用：角色教程、入门路线、客户演示脚本
+  - `lab.js` — 动手实验：30 分钟做出第一个流程
+  - `support.js` — 故障排查、角色速查卡与自测、讲课方案
+  - `diagrams.js` — 原创 SVG 示意图（服务质量互动图、角色图、实验 BPMN、排查流程图、时间轴）
+  - `path.js` — 角色选择与个人路线、可点击的全流程总图
+  - `i18n.js` — 中文 / English 切换（?lang=zh），最先加载
+  - `zh/` — 中文文本，按区域分文件： core.js、beginner.js、guides.js、 explore.js、labs.js、read.js、kit.js
+  - `swipe.js` — 刷卡分类：规则、agent 还是人？（#53）
+  - `timemachine.js` — 模拟器下的实例时光机（#51）
+  - `drills.js` — 带时钟和出处复盘的值班演练（#50）
+  - `review.js` — 复习本：答错的题按时回来（#76）
+  - `search.js` — 全站搜索，在浏览器里完成，中英文（#77）
+  - `words.js` — 点术语看大白话解释、新手模式
+  - `basics.js` — 基础 101：七节基础课和自测
+  - `crash.js` — 10 分钟速成：五步和三道自测
+  - `decision-lab.js` — 决策实验室：决策表、改规则与改流程对比、规则配置陷阱
+  - `capstone.js` — 综合练习：女装店换季打折审批（agent、规则、经理、流程）
+  - `controls.js` — 面向受监管行业的控制：控制项、监管框架、证据
+  - `pro.js` — 专业模式（页头开关或 ?mode=pro）
+  - `brief.js` — 根据控制对照表生成高管简报
+  - `kit.js` — 生成课堂套件：棋盘、卡片、日志表和参考答案
+  - `fun.js` — 阅读时间、学习进度、徽章、「你知道吗」
+  - `mobile.js` — 手机指南、栏目菜单、上一页/下一页、回到顶部、离线支持
+  - `explainer.js` — 「从这里开始」的内容（作者观点已标注）
+  - `explainer-app.js` — 「从这里开始」的互动逻辑
+  - `app.js` — 导航、模拟器、扫描实验室、术语搜索、测验
+  - `read.js` — 用同一份内容生成阅读版
+- `tools/`
+  - `build_diagrams.js` — 由 js/diagrams.js 生成 assets/diagrams/*.svg
+  - `agent_scan.py` — 扫描方法的 Python 版本
+  - `make_synthetic.py`
+- `tests/`
+  - `smoke_test.py` — 用无头浏览器检查每个栏目
+
+</details>
+
+<details>
+<summary><b>如何修改内容</b></summary>
+
+课程文字集中在 `js/content.js` 的 `window.ACADEMY` 对象里，「从这里开始」的文字在 `js/explainer.js` 的 `window.EXPLAINER` 里。改内容通常不需要动布局或逻辑。
+
+- `architecture`\
+  结构：`{ id, name, role, text, tip }[]`\
+  显示位置：架构组件
+- `auditTables`\
+  结构：`[表名, 说明][]`\
+  显示位置：架构 → Process Audit 表
+- `lifecycle`\
+  结构：`[阶段, 说明][]`\
+  显示位置：生命周期
+- `lifecycleDates`\
+  结构：`[事件, 日期][]`\
+  显示位置：生命周期 → 版本日期表
+- `bpmn`\
+  结构：`{ group, items: [名称, 说明][] }[]`\
+  显示位置：BPMN
+- `patterns`\
+  结构：`{ name, tag, problem, solution, when }[]`\
+  显示位置：设计模式
+- `cases`\
+  结构：`{ name, flow: string[], lesson }[]`\
+  显示位置：实例
+- `glossary`\
+  结构：`[术语, 定义][]`\
+  显示位置：术语表
+- `market`\
+  结构：`{ sizing, signals, takeaways }`\
+  显示位置：市场
+- `quiz`\
+  结构：`{ q, a: string[], c: 正确选项序号, e: 解析 }[]`\
+  显示位置：测验
+- `sources`\
+  结构：`[标题, 链接][]`\
+  显示位置：市场 → 资料来源
+
+知识库在 `js/knowledge.js` 的 `window.KNOWLEDGE` 里：`family`（`[组件, 作用][]`）、`topics`（`{ id, title, summary, facts[], practice, sources: 编号[] }[]`）、`glossary`、`quiz` 和带编号的 `sources`。其中的术语、测验题和来源会自动并入主课程。
+
+内容规则：每个事实都要附公开出处；日期一律写绝对日期（如「2027 年 10 月」，不写「明年」）；不得加入客户名称、收入数字或任何非公开资料。
+
+</details>
+
+<details>
+<summary><b>测试</b></summary>
+
+```bash
+pip install playwright
+playwright install chromium
+python3 tests/smoke_test.py
+```
+
+GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.github/workflows/smoke-test.yml`），每次推送到 `main` 也会运行。为 `main` 开启分支保护（要求 `smoke` 检查通过）后，测试失败的改动就无法合并。测试会在本地启动网站，以手机宽度（390 × 844）打开每个栏目，检查标题以 IBM webMethods 开头、知识计数器、产品家族表和附出处的知识主题、入门路线、每个角色教程、演示脚本，以及动手实验和进度记录、故障排查搜索与筛选、角色自测和讲课议程，操作「从这里开始」的各项互动，把模拟器跑完，并用模拟数据运行扫描实验室；同时检查 `read.html` 有五张图、测验与答案数量一致、各章节都有内容。还会检查手机指南、栏目菜单、每个栏目的上一页/下一页、回到顶部按钮、360 像素宽度下各栏目都没有横向溢出，以及 App 图标和离线脚本是否存在。出现任何 JavaScript 错误即判为失败。
+
+</details>
+
+<details>
+<summary><b>设计原则</b></summary>
+
+- **新手优先。** 先选角色、看一张图、动手做一件事，细节放在后面。
+- **手机优先。** 单栏布局，有「☰ Sections」菜单和「上一页 / 下一页」；360 像素宽也不用左右滑动，还能存成 App。
+- **零依赖。** 纯 HTML、CSS 和 JavaScript，无需安装，也不会因为第三方库升级而失效。
+- **隐私优先。** 没有统计分析、账号和 cookie。学习进度、徽章和上传的 CSV 都只留在你的浏览器里。离线脚本只缓存本站自己的文件。
+- **事实有出处。** 内容来自公开资料，日期写绝对日期，个人观点标注「作者观点」。
+- **数字诚实。** 占位假设和模拟数据在出现的地方都有标注。
+
+</details>
+
+<details>
+<summary><b>后续计划</b></summary>
+
+**下一步**
+- [ ] **练习沙盒：** 做几个简化的练习界面，并清楚标注「示意，非官方界面」，不需要安装环境就能练习接受任务、勾选 Execution Enabled 和热部署规则
+- [x] **知识库：** 逐个版本说明从 10.15 到 12.1 有哪些变化
+- [ ] **模拟器：** 增加计时升级和并行网关场景
+
+**以后**
+- [x] 网站界面中文版（#68）
+- [x] 从 webMethods Business Rules 迁移到 IBM ODM 决策服务的模块（知识库主题）
+- [ ] 扫描实验室：可调整门槛，可导出 CSV
+
+**v3.0.0 已完成：** 「在真引擎上跑」（`run.html`、`examples/run-for-real/`）：从模拟器走到一台有出处的 BPM 12.1 Process Engine；README 收成一屏，长指南、参与开发和资料来源挪到 `docs/`。
+
+**v2.7.0 已完成：** 新增游戏课程「BPMS Quest」（`play.html`），一个文件离线可玩，六关、星级和证书；十个知识库主题加了动手小工具（汇合实验、任务生命周期、投票计算器、Code Engine 选择器、CSV 导入实验、重提交实验、支持期时间线、发票匹配器、归档运行说明、哪个版本生效、任务规则小游戏）和「先猜再看」题；测验正确答案均匀分布到四个位置；调用活动和边界事件两条事实改按文档原话。
+
+**v2.6.0 已完成：** 新增综合练习「女装店换季打折审批」（agent 提建议、三条规则判断、经理批或计时升级、每一步留审计记录；共 26 个栏目），以及三个新增或扩充的知识库主题：「在 IBM Cloud 上部署决策服务」「流程设计构件」和扩充后的「Task Engine 和人的工作」（21 个主题、165 条事实、50 个术语、41 道题）。
+
+**v2.5.0 已完成：** 新增有出处的知识库主题「Business Rules 实战」（19 个主题、142 条事实）：数据模型和 Sync Data Model、事件规则要放进规则集、用 Run As 本地测试、数据提供服务和校验服务、CSV 导入、Integration Server 的 REST invoke 服务及其缺输入的默认处理、把审计写进数据库；术语表 46 个，测验 36 题（#104）。
+
+**v2.4.0 已完成：** 不插电课堂套件（#54）；知识库扩展到 18 个有出处的主题、133 条事实，包括迁移到 IBM ODM、从 10.15 到 12.1 的变化；手机友好的 README；15 分钟用户测试套件；重写 PRD 并发布中文版。
+
+**v2.3.0 已完成：** 全站中文版（#68）；全站搜索；复习本（间隔复习）；值班演练、实例时光机和刷卡分类；知识库扩展到 11 个有出处的主题、72 条事实；优化入门页（三个演示）。
+
+**v2.2.0 已完成：** 给完全零基础的人的「10 分钟速成」：5 步、5 张图、3 道自测题；「新手」路线的第一步。
+
+**v2.1.0 已完成：** 面向受监管行业的合规控制；专业模式；银行与保险的一页高管简报；知识主题标注复核日期。
+
+**v2.0.0 已完成：** 修图闯关（五关拼图）；Mia 的申请单，一个贯穿整门课的故事；新增 11 张示意图；知识库新增 Monitor/Optimize 与「从 10.15 升级」两个主题；规则配置陷阱附上出处；每个 PR 自动跑冒烟测试。
+
+**v1.3.0 已完成：** 基础 101、决策实验室。
+
+**v1.2.0 已完成：** 点术语看大白话解释、新手模式。
+
+**v1.1.0 已完成：** 角色路线、全流程总图、动手实验、故障排查、速查卡与自测、讲课方案、手机 App 与离线使用、阅读时间、14 张示意图、徽章，以及作者署名。详见[更新日志](../CHANGELOG.md)。
+
+</details>
+
+<details>
+<summary><b>参与贡献</b></summary>
+
+欢迎提交 issue 和 pull request。请保持改动小而聚焦，新增事实需附公开出处，提交前运行 `tests/smoke_test.py`，并且不要包含机密或客户数据。
+
+**找真实用户试一试：**按[15 分钟用户测试](USER-TESTING.md#中文15-分钟用户测试)做一次，用[反馈表](https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=feedback.yml)提交结果。
+
+</details>

@@ -18,7 +18,7 @@
   Z.page = {
     h1: "IBM webMethods BPMS 学院",
     tagline: "一个带出处的知识库加互动课程，讲解 IBM webMethods BPMS：Process Engine（流程引擎）、Task Engine（任务引擎）、Business Rules（业务规则）、BPMN，以及 AI agent 时代的设计模式。只用公开资料。",
-    byread: '作者：Daniel Yuanpeng Xu· <a href="read.html" style="color:#fff">只想安静阅读？打开阅读版 →</a>',
+    byread: '作者：Daniel Yuanpeng Xu · <a href="#start" style="color:#fff">先选你的身份</a>',
     "s.h2": "这是什么？为什么值得关心？",
     "s.lead": "每个组织都在跑流程：审批、理赔、入职、货运异常处理。<strong>BPMS</strong>（业务流程管理套件）就是让这些流程「在轨道上运行」的软件：它分派工作、执行规则、把任务送到对的人面前，并记录发生过的每一件事。现在 AI agent 来了，而它们需要的正是这样的轨道。下面六个动手小步骤会告诉你为什么。",
     "s.cta": "⚡ 什么都不会？先上 10 分钟速成",
@@ -26,7 +26,19 @@
     "p.h3": "👋 你是谁？领一条属于你的路线",
     "p.p": "选一个身份。你只需要走 3 到 5 步，不用把 26 个栏目全看完；每走完一步会自动打勾。",
     "p.aria": "选择你的身份",
-    "p.src": "有 webMethods 开发环境？做一遍 <a href=\"#lab\">30 分钟动手实验</a>。要给客户演示？用 <a href=\"#howto\" data-demo=\"1\">10 分钟演示脚本</a>。",
+    "p.src": "有 webMethods 开发环境？做一遍 <a href=\"#lab\">30 分钟动手实验</a>，再去 <a href=\"run.html\">真引擎上跑一遍</a>。要给客户演示？用 <a href=\"#howto\" data-demo=\"1\">10 分钟演示脚本</a>。",
+    "entry.h3": "其他入口",
+    "entry.p": "上面的身份路线是这门课的正门。下面这些页面是支线，不能代替这条路线。",
+    "entry.crash": "10 分钟速成", "entry.crashs": "什么都还不会",
+    "entry.read": "阅读版", "entry.reads": "一页看完，可打印",
+    "entry.play": "BPMS 闯关", "entry.plays": "小游戏，六关",
+    "entry.run": "在真引擎上跑", "entry.runs": "实验之后，一台真正的 Process Engine",
+    "entry.kit": "课堂套件", "entry.kits": "不用电脑上课",
+    "entry.brief": "高管简报", "entry.briefs": "给客户的一页纸",
+    "entry.opt": "优化入门", "entry.opts": "课外的一课",
+    "lab.realh": "下一步：在真引擎上跑",
+    "lab.realp": "动手实验和模拟器都不离开浏览器。当你有 IBM 授权时，<a href=\"run.html\">在真引擎上跑</a>会启动 Process Engine、Universal Messaging 和数据库，并把实验的每一步对到那套运行环境上。",
+    "si.real": "这一次仍然在浏览器里。<a href=\"run.html\">在真引擎上跑</a>是同一形状的流程，跑在你自己启动的 Process Engine 上。",
     "m.h3": "🗺️ 一张图看懂 IBM webMethods BPMS",
     "m.p": "跟着一个流程，从画图一路走到审计记录。<strong>点任何一个方框</strong>，就会跳到讲那一步的指南。",
     "ph.sum": "<strong>📱 在用手机？把它存成 App</strong> <small>放到主屏幕、离线阅读、怎么找内容</small>",
@@ -75,6 +87,13 @@
       ["动手", [["howto", "使用指南", "按身份分的分步教程"], ["lab", "动手实验", "30 分钟做出第一个流程"], ["decisions", "决策实验室", "改一条规则、测一测、看为什么"], ["capstone", "综合练习", "agent、规则、经理、流程：一条申请走到底"], ["puzzles", "修图闯关", "修好五个坏掉的流程"], ["swipe", "刷卡分类", "规则、agent 还是人？60 秒"], ["trouble", "故障排查", "症状 → 原因 → 解决"], ["drills", "值班演练", "三个限时处理的故障"], ["simulator", "模拟器", "跑一个贷款流程"], ["scan", "Agent 扫描实验室", "找出规则和 agent 候选"], ["quiz", "测验", "考考自己"], ["review", "复习本", "答错的题会按时回来"]]],
       ["学习", [["knowledge", "知识库", "带出处的运行机制"], ["controls", "合规控制", "给银行和保险：控制项与证据"], ["architecture", "架构", "引擎、数据库、审计表"], ["lifecycle", "生命周期", "流程阶段和版本日期"], ["bpmn", "BPMN", "图示法要点"], ["patterns", "设计模式", "经典模式和 agent 时代模式"], ["cases", "案例", "完整示例"], ["market", "市场", "市场往哪里走"], ["glossary", "术语表", "可搜索的术语"]]],
       ["教学", [["teach", "开课教学", "半天工作坊方案"]]]
+    ],
+    branches: [
+      ["run.html", "在真引擎上跑", "实验之后，一台真正的 Process Engine"],
+      ["play.html", "BPMS 闯关", "小游戏，不是正门"],
+      ["kit.html", "课堂套件", "不用电脑上课"],
+      ["brief.html", "高管简报", "给客户的一页纸"],
+      ["optimization.html", "优化入门", "课外的一课"]
     ],
     guide: {
       iphone: [
@@ -133,7 +152,8 @@
           { go: "knowledge", kb: "engine", t: "Process Engine 和服务质量", why: "决定速度和可靠性取舍的设置。" },
           { go: "howto", role: "dev", t: "建模、构建、启用", why: "包括人人都会漏掉的一步：Execution Enabled。" },
           { go: "lab", t: "动手实验", why: "30 分钟跑起你的第一个流程。" },
-          { go: "trouble", area: "Start and deploy", t: "流程不启动时", why: "排查流程图和常见原因。" }
+          { go: "trouble", area: "Start and deploy", t: "流程不启动时", why: "排查流程图和常见原因。" },
+          { href: "run.html", t: "在真引擎上跑", why: "实验之后：同一套概念，落到一台你自己启动的 Process Engine 上。" }
         ] },
       { id: "analyst", icon: "📐", name: "业务分析师", intro: "规则和政策归你管。大约 20 分钟。",
         steps: [

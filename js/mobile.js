@@ -6,6 +6,13 @@ window.PHONE = {
     ["Learn", [["knowledge", "Knowledge base", "Cited facts on how it behaves"], ["controls", "Controls", "For banks and insurers: controls and evidence"], ["architecture", "Architecture", "Engines, databases, audit tables"], ["lifecycle", "Lifecycle", "Process stages and release dates"], ["bpmn", "BPMN", "Notation essentials"], ["patterns", "Patterns", "Classic and agent-era patterns"], ["cases", "Cases", "Worked examples"], ["market", "Market", "Where the market is going"], ["glossary", "Glossary", "Searchable terms"]]],
     ["Teach", [["teach", "Teach a class", "Half-day workshop plan"]]]
   ],
+  branches: [
+    ["run.html", "Run it for real", "A real Process Engine, after the lab"],
+    ["play.html", "BPMS Quest", "A game, not the main path"],
+    ["kit.html", "Classroom kit", "Teach without laptops"],
+    ["brief.html", "Executive briefs", "One page for a client meeting"],
+    ["optimization.html", "Optimization primer", "A side lesson"]
+  ],
   guide: {
     iphone: [
       "Open the link in Safari.",
@@ -34,7 +41,7 @@ window.PHONE = {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const P = window.PHONE;
   const ZP = window.LANG === "zh" && window.ZH && window.ZH.phone;
-  if (ZP) { P.groups = ZP.groups; P.guide = ZP.guide; }
+  if (ZP) { P.groups = ZP.groups; P.guide = ZP.guide; if (ZP.branches) P.branches = ZP.branches; }
   const U = ZP ? ZP.ui : { sections: "Sections", all: "All sections", close: "Close", other: "Other", read: "Reading version", readSub: "Everything on one page, printable",
     phone: "On your phone", phoneSub: "Save to Home Screen, read offline", prev: "Previous", next: "Next", top: "Back to top", toc: "Back to contents",
     using: "Using it", iphone: "iPhone (Safari)", android: "Android (Chrome)" };
@@ -65,7 +72,9 @@ window.PHONE = {
     sheet.innerHTML = `<div class="menu-panel"><div class="menu-head"><strong>${U.all}</strong><button type="button" id="menu-close" aria-label="${U.close}">✕</button></div>` +
       P.groups.map(([g, items]) => `<p class="menu-group">${esc(g)}</p><div class="menu-grid">` +
         items.map(([id, t, d]) => `<button type="button" class="menu-item" data-goto="${id}"><strong>${esc(t)}</strong><small>${esc(d)}</small></button>`).join("") + `</div>`).join("") +
-      `<p class="menu-group">${U.other}</p><div class="menu-grid"><a class="menu-item" href="read.html"><strong>${U.read}</strong><small>${U.readSub}</small></a>` +
+      `<p class="menu-group">${U.other}</p><div class="menu-grid">` +
+      (P.branches || []).map(([href, t, d]) => `<a class="menu-item" href="${href}"><strong>${esc(t)}</strong><small>${esc(d)}</small></a>`).join("") +
+      `<a class="menu-item" href="read.html"><strong>${U.read}</strong><small>${U.readSub}</small></a>` +
       `<button type="button" class="menu-item" data-goto="start" data-phone="1"><strong>${U.phone}</strong><small>${U.phoneSub}</small></button></div></div>`;
     document.body.appendChild(sheet);
     const open = (v) => { sheet.hidden = !v; btn.setAttribute("aria-expanded", String(v)); document.body.classList.toggle("menu-open", v); if (v) $("menu-close").focus(); };
