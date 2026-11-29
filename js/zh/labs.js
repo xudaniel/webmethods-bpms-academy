@@ -41,7 +41,7 @@
       "four-eyes": { control: "四眼审批（制单 / 复核）",
         need: "超过授权额度的事项要由第二个人批准，而且同一个人不能既申请又批准。",
         how: "规则任务判断申请是否需要审批；人工任务把它分派给审批人角色。接受任务就是认领它，所以只有一位审批人处理，转交也会被记录。",
-        evidence: "任务的审计历史（谁、在什么时候接受、转交和完成），来自 Task Engine 的 getTaskAudit 服务或任务归档。" },
+        evidence: "任务的审计历史（每一次操作及其时间，比如创建、接受、更新、委派规则触发），来自 Task Engine 的 getTaskAudit 服务或任务归档。" },
       sod: { control: "职责分离",
         need: "构建决定的人、修改决定的人、批准决定的人和修复故障的人，不是同一批人。",
         how: "开发人员在 Designer 里搭流程；分析师在 My webMethods 里管理规则项目；运维只有在管理员授予了相应功能权限（比如 Resubmit 或 Modify and Resubmit）后，才能在 Monitor 里操作。",

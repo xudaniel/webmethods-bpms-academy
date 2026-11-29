@@ -39,7 +39,7 @@ window.LAB = {
         ["Put a condition on each outgoing transition that tests the task's decision field.", "Transition → Properties → Condition"]
       ],
       check: "Every path from the start event reaches an end event.",
-      src: ["build"] },
+      src: ["gateways", "build"] },
     { id: "build", t: "Build, upload and enable", min: 5,
       steps: [
         ["Switch to Process Developer mode, then build and upload the process for execution.", "Designer → Build and Upload"],
@@ -101,6 +101,7 @@ window.LAB = {
     taskfromstep: ["Creating a new task from a task step in a process (Task Engine 10.15)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=atp-creating-new-task-from-task-step-in-process"],
     taskoverview: ["Task overview: task types and assignment (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-task-overview"],
     tasknames: ["About task names and task type IDs (Task Engine 10.15)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-about-task-names-task-type-ids"],
+    gateways: ["About gateway types: exclusive gateways and transition conditions (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-gateway-types"],
     tasktypes: ["About tasks and task types (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-about-tasks-task-types"],
     buildprefs10: ["Build and upload preferences, incl. deploy task to Task Engine (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=preferences-configuring-build-upload"]
   }

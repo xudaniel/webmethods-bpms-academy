@@ -28,7 +28,7 @@ window.CONTROLS = {
     { id: "four-eyes", control: "Four-eyes approval (maker-checker)", ask: ["practice"],
       need: "A second person approves anything above an authority limit, and the same person cannot both request and approve.",
       how: "A rule task decides whether the request needs approval; a user task routes it to the approver role. Accepting a task claims it, so only one approver acts on it, and delegation is recorded.",
-      evidence: "The task's audit history (who accepted, delegated and completed, and when), from the Task Engine's getTaskAudit service or the task archive.",
+      evidence: "The task's audit history (each operation, such as created, accepted, updated or a delegation rule firing, with its time), from the Task Engine's getTaskAudit service or the task archive.",
       src: [["Task Engine getTaskAudit (Task Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-gettaskaudit"]] },
     { id: "sod", control: "Segregation of duties", ask: ["practice", "sr117", "e23"],
       need: "The people who build a decision, change it, approve it and repair failures are not the same people.",

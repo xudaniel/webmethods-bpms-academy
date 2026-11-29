@@ -12,7 +12,7 @@ window.HOWTO = {
         ["Do the work", "Fill in the task's data fields. Submit saves your changes without finishing; Complete saves and marks the task Completed, which lets the process continue.", "Task → Submit / Complete", ["actions"]],
         ["Can't do it? Delegate", "Delegate the task to a colleague from your inbox. Every delegation is recorded in the audit log, and the colleague must accept it before working on it.", "My Inbox → Delegate", ["delegate"]]
       ],
-      check: "The task shows Completed, and the process moves to its next step. The task's audit view shows who accepted, delegated and completed it.",
+      check: "The task shows Completed, and the process moves to its next step. The task's audit view lists the operations on it, such as accepted and updated, with their times.",
       tip: "Record the outcome in the task's data fields, not in a comment. That is what makes later reporting and automation possible."
     },
     {

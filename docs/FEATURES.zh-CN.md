@@ -95,7 +95,7 @@
 ### 学：附出处的知识库和示意图
 共 **21 个主题、165 条事实**，每条都链接到 IBM 或 Software AG 的公开文档，每个主题后附一段实践建议：
 
-- **版本与生命周期**：10.15（2022 年 10 月正式发布；2027 年 10 月 31 日结束支持，可付费延长支持到 2028 年 10 月和 2030 年 10 月；最后一个支持 AIX 和 z/Linux 的版本）、11.1（2024 年 9 月）、12.1（Java 21、Jakarta EE 10、FIPS 140-3、容器化）
+- **版本与生命周期**：10.15（2022 年 10 月正式发布；2027 年 10 月 31 日结束支持，可付费延长支持到 2028 年 10 月和 2030 年 10 月；AIX 和 z/Linux 请对照目标版本的系统要求）、11.1（2024 年 9 月）、12.1（Java 21、Jakarta EE 10、FIPS 140-3、容器化）
 - **Process Engine 运行与服务质量（QoS）**：转移文档；速度与可靠性的取舍；**Optimize Locally**（默认开）、**Volatile Transition Documents**（默认开）、**Volatile Tracking**（默认关）；Universal Messaging 作为 JMS 提供方；Broker 已弃用
 - **让 Process Engine 跑在多台服务器上**：共用一个 Process Engine 数据库；Integration Server 集群、外部集群（External Cluster 设置）和分布式模式；集群里 My webMethods Server 上和 Integration Server 上的 Task Engine 怎么放；10.4、10.5 指南里留待核对的 Universal Messaging 和 12.1 部分
 - **关联：消息怎样找到它的流程实例**：关联字段与关联服务、哪些步骤用关联、关联 ID 存在哪里（`WMPRTXREF` 或内存）、匹配和不匹配时会怎样，以及订阅过滤器为什么不能在版本之间改
@@ -462,7 +462,7 @@ python3 agent_scan.py synthetic_audit.csv
 - **期限推动决策。**
 
 - **2022 年 10 月 18 日**：webMethods 10.15 正式发布
-- **2027 年 10 月 31 日**：webMethods 10.15 结束支持（也是最后一个支持 AIX 和 z/Linux 的版本）
+- **2027 年 10 月 31 日**：webMethods 10.15 结束支持
 - **2027 年 12 月 2 日**：欧盟 AI 法案对附件 III 高风险系统（如信用评分）的义务开始适用
 - **2028 年 10 月 31 日**：webMethods 10.15 第一阶段延长支持结束（后续延长支持只含使用咨询和已知缺陷，到 2030 年 10 月 31 日）
 

@@ -18,13 +18,13 @@ window.KNOWLEDGE = {
       summary: "Three releases matter for most estates today: 10.15 (the long-term on-premises release), 11.1 and 12.1.",
       facts: [
         "webMethods 10.15 became generally available on 18 Oct 2022.",
-        "10.15 reaches end of support on 31 Oct 2027. Paid extended support runs to 31 Oct 2028 (initial) and 31 Oct 2030 (ongoing, usage and known defects only). 10.15 is the last release supported on AIX and z/Linux.",
+        "10.15 reaches end of support on 31 Oct 2027. Paid extended support runs to 31 Oct 2028 (initial) and 31 Oct 2030 (ongoing, usage and known defects only). Which operating systems each release supports is listed in IBM's system requirements reports on the IBM Clearing House website.",
         "IBM webMethods 11.1 became generally available on 13 Sep 2024.",
         "IBM webMethods Integration 12.1 moves to a newer runtime based on Java 21 and Jakarta EE 10, adds FIPS 140-3 support and is easier to run in containers.",
         "12.1 is aimed mainly at self-managed, on-premises, container and hybrid deployments; SaaS follows IBM's continuous-delivery model instead."
       ],
-      practice: "Plan upgrades well before Oct 2027: inventory custom Java services, packages and OS platforms (AIX/z-Linux estates must move platform as well as version).",
-      sources: [3, 20, 5, 6]
+      practice: "Plan upgrades well before Oct 2027: inventory custom Java services, packages and OS platforms, and check each platform (for example AIX or z/Linux) against the target release's system requirements.",
+      sources: [3, 20, 5, 6, 141]
     },
     {
       id: "engine", reviewed: "2026-11-29", title: "Process Engine runtime and quality of service",
@@ -80,7 +80,7 @@ window.KNOWLEDGE = {
       summary: "Three stores hold execution data; only two are meant for analysis.",
       facts: [
         "The Process Engine database holds private, real-time instance state for the engine.",
-        "The Process Audit database holds process and step status, transitions, logged fields and errors in PRA_ tables (WM* before 9.6); Monitor reads it.",
+        "The Process Audit database holds process and step status, transitions, logged fields and errors in tables that mostly start with PRA_ (a few, such as WMPROCESSDEFINITION and WMSERVICE, keep the WM prefix); Monitor reads it.",
         "What is written depends on the logging level set per process (process status, step status, transitions, logged fields).",
         "In 10.15, task status logging into Process Audit is disabled by default; task history comes from the Task Engine audit (getTaskAudit) or the task archive."
       ],
@@ -144,7 +144,7 @@ window.KNOWLEDGE = {
         "When an upstream step cannot finish, for example because it failed, its transition is incomplete (a dead path). The Process Engine treats an incomplete input as false, so an AND join with two incoming transitions can never be satisfied if one of them is incomplete; an OR join stays unsatisfied only when every input is incomplete.",
         "Process Engine 7.x did not evaluate incomplete transitions, so a join could wait forever and every join step needed a join timeout. From 8.0 join timeouts are optional. The process debugger does not support unsatisfied AND joins.",
         "When a process-wide timeout is reached, the Process Engine runs the process's timeout handler step; if there is none, it invokes the process error handler task; if there is none of those either, the instance fails.",
-        "A timeout can be a fixed period, a value from a process pipeline field or a business calendar that counts only business days and hours, though not every option is available everywhere. A Join Timeout transition is supported only on AND and COMPLEX joins; timeout transitions from releases before 8.2 are migrated to boundary timer events or join timeouts.",
+        "A timeout can be a fixed period, a value from a process pipeline field or a business calendar that counts only business days and hours, though not every option is available everywhere. A Join Timeout transition is supported only on AND and COMPLEX joins; from 8.2, step timeout transitions are gone: when a process from 8.1 or earlier is imported, they are replaced with interrupting or non-interrupting boundary timer events.",
         "A Step Iterations Exceeded transition is taken when a step runs more times than its Maximum Iterations property. It ends a loop built from transitions and overrides every other transition, whatever their conditions. An Unsatisfied Join transition is taken when a join expression fails at run time; from 9.7 it is not escalated unless the step has an unsatisfied join handler.",
         "A boundary event on an activity can interrupt the step or let it continue. The option to let an event interrupt the step appears only for boundary timer, message and signal events. Designer follows the BPMN specification for interrupting behaviour, but not all event types or interrupting behaviours are supported; the documentation has a table by activity type.",
         "A call activity reuses another process model. A callable process starts with a none start event and defines its inputs and outputs in a global process specification. According to the Process Engine 12.1 documentation, the call activity passes the entire pipeline to that start event and the callable process automatically returns its resulting pipeline to the parent.",
@@ -441,6 +441,7 @@ window.KNOWLEDGE = {
     3: ["webMethods support lifecycle (IBM)", "https://www.ibm.com/support/pages/node/7180543"],
     5: ["IBM webMethods Integration 11.1 lifecycle (IBM)", "https://www.ibm.com/support/pages/node/7167777"],
     6: ["From legacy integration to AI-ready architecture with IBM webMethods 12.1 (IBM community)", "https://community.ibm.com/community/user/blogs/noboru-tanaka/2026/07/23/ibm-webmethods12-ai-led-integration-arc"],
+    141: ["System requirements for IBM webMethods products (Installer 12.1)", "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=system-requirements-webmethods-products"],
     140: ["About process model logging levels (Monitor 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-about-process-model-levels"],
     7: ["Tuning Process Engine performance and quality of service (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service"],
     8: ["Quality of service settings (Process Engine 12.1)", "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process"],

@@ -96,7 +96,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 ### Learn: a cited knowledge base and diagrams
 **21 topics and 165 facts**, each linked to public IBM or Software AG documentation, plus a practitioner note per topic:
 
-- **Releases and lifecycle**: 10.15 (GA Oct 2022; end of support 31 Oct 2027, paid extended support to Oct 2028 and Oct 2030; last release on AIX and z/Linux), 11.1 (Sep 2024), 12.1 (Java 21, Jakarta EE 10, FIPS 140-3, containers)
+- **Releases and lifecycle**: 10.15 (GA Oct 2022; end of support 31 Oct 2027, paid extended support to Oct 2028 and Oct 2030; check AIX and z/Linux against the target release's system requirements), 11.1 (Sep 2024), 12.1 (Java 21, Jakarta EE 10, FIPS 140-3, containers)
 - **Process Engine runtime and quality of service**: Transition documents; the speed-versus-guarantee trade-off; **Optimize Locally** (on by default), **Volatile Transition Documents** (on), **Volatile Tracking** (off); Universal Messaging as JMS provider; Broker deprecated
 - **Running the Process Engine on several servers**: One shared Process Engine database; Integration Server cluster, external cluster (the External Cluster setting) and distributed mode; where Task Engine on My webMethods Server and on Integration Server fit in a cluster; what the 10.4 and 10.5 guides leave to be confirmed for Universal Messaging and 12.1
 - **Correlation: how a message finds its running process**: Correlation field versus correlation service, which steps use it, where correlation IDs are kept (`WMPRTXREF` or memory), what happens on a match and on no match, and why a subscription filter cannot change between versions
@@ -465,7 +465,7 @@ Summarised from public sources (2026). See the Market page for details.
 - **Deadlines drive decisions.**
 
 - **18 Oct 2022**: webMethods 10.15 general availability
-- **31 Oct 2027**: webMethods 10.15 end of support (last release supporting AIX and z/Linux)
+- **31 Oct 2027**: webMethods 10.15 end of support
 - **2 Dec 2027**: EU AI Act obligations for Annex III high-risk systems (e.g. credit scoring)
 - **31 Oct 2028**: webMethods 10.15 initial extended support ends (ongoing extended support, usage and known defects only, to 31 Oct 2030)
 

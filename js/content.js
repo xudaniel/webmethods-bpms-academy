@@ -14,7 +14,7 @@ window.ACADEMY = {
       text: "Private, real-time store of process instance state used by the engine itself. Not intended for reporting.",
       tip: "Audit data can lag this 'true' state slightly when audit logging is asynchronous." },
     { id: "audit", name: "Process Audit database", role: "History",
-      text: "Public history store: process and step statuses, transitions, logged business fields, errors. Monitor reads it. Tables use the PRA_ prefix from 9.6 (WM* before).",
+      text: "Public history store: process and step statuses, transitions, logged business fields, errors. Monitor reads it. Most tables start with PRA_; a few, such as WMPROCESSDEFINITION and WMSERVICE, keep the WM prefix.",
       tip: "Key tables: PRA_PROCESS, PRA_PROCESS_STEP, PRA_STEP_TRANSITION, PRA_STEP_LOGGED_FIELD, PRA_ERROR." },
     { id: "rules", name: "Business Rules / ODM", role: "Decisions",
       text: "Decision tables and rules evaluated from a process (rule task or service call). Many estates move decision logic to IBM Operational Decision Manager (ODM) for versioning, testing and governance.",
@@ -136,8 +136,7 @@ window.ACADEMY = {
     ["webMethods 10.15 GA", "18 Oct 2022"],
     ["10.15 End of Support", "31 Oct 2027"],
     ["10.15 initial extended support ends", "31 Oct 2028"],
-    ["10.15 ongoing extended support ends (usage and known defects only)", "31 Oct 2030"],
-    ["Last release with AIX and z/Linux support", "10.15"]
+    ["10.15 ongoing extended support ends (usage and known defects only)", "31 Oct 2030"]
   ],
 
   market: {

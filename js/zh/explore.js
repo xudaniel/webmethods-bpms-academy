@@ -53,7 +53,7 @@
         tip: "在 10.15 里，任务状态默认不写进 Process Audit 表，所以任务历史通常来自 Task Engine。" },
       "pe-db": { name: "Process Engine 数据库", role: "状态", text: "引擎自己用的、不对外的实时流程实例状态存储。不是给报表用的。",
         tip: "如果审计日志是异步写的，审计数据可能比这个「真实」状态稍微滞后一点。" },
-      audit: { name: "Process Audit 数据库", role: "历史", text: "对外的历史存储：流程和步骤状态、转移、记录的业务字段、错误。Monitor 读的就是它。从 9.6 起表名以 PRA_ 开头（之前是 WM*）。",
+      audit: { name: "Process Audit 数据库", role: "历史", text: "对外的历史存储：流程和步骤状态、转移、记录的业务字段、错误。Monitor 读的就是它。大多数表以 PRA_ 开头，少数表如 WMPROCESSDEFINITION 和 WMSERVICE 仍以 WM 开头。",
         tip: "关键的表：PRA_PROCESS、PRA_PROCESS_STEP、PRA_STEP_TRANSITION、PRA_STEP_LOGGED_FIELD、PRA_ERROR。" },
       rules: { name: "Business Rules / ODM", role: "决策", text: "从流程里调用的决策表和规则（通过规则任务或服务调用）。很多企业把决策逻辑搬到 IBM Operational Decision Manager（ODM），以便做版本管理、测试和治理。",
         tip: "模式：流程负责编排，规则引擎负责判断。" },
@@ -138,8 +138,7 @@
       ["webMethods 10.15 正式发布", "2022 年 10 月 18 日"],
       ["10.15 支持结束", "2027 年 10 月 31 日"],
       ["10.15 第一阶段延长支持结束", "2028 年 10 月 31 日"],
-      ["10.15 后续延长支持结束（只含使用咨询和已知缺陷）", "2030 年 10 月 31 日"],
-      ["最后一个支持 AIX 和 z/Linux 的版本", "10.15"]
+      ["10.15 后续延长支持结束（只含使用咨询和已知缺陷）", "2030 年 10 月 31 日"]
     ],
     market: {
       sizing: [

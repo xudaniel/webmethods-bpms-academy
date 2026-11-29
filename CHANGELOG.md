@@ -16,6 +16,8 @@ Versions follow [Semantic Versioning](https://semver.org/).
   - `pub.businessrules.client:invoke` defaults Create Missing Inputs to false since 10.7, like the REST service; the fact, practice and quiz are updated.
   - Business Rules Settings menu name (12.1), one connection per cluster, event rules (CHANGED only from 10.11), KPIs, upgrade guide scope, Command Central deprecated in 12.1, IBM named as publisher.
   - Claims that hot deploy needs no process rebuild are no longer presented as sourced facts.
+  - The last unsourced claims are settled: AIX/z-Linux support now points to IBM's system requirements reports instead of a retired forum post; task audit lists the operations the API actually records; Process Audit tables are mostly PRA_ (a few keep WM); step timeouts follow the 12.1 wording; the lab's routing step cites *About Gateway Types*.
+- 📝 **Audit log:** `docs/link-audit-2026-11-29.txt` lists every old → new link with its verdict and note, and every fact correction with its IBM source and the files changed.
 
 ## [3.0.1] — 2026-11-29
 
