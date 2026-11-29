@@ -34,7 +34,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v3.0.0" not in await page.inner_text("#version"):
+        if "v3.0.1" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -742,14 +742,20 @@ async def main():
         if await zp.evaluate("document.documentElement.lang") != "en" or (await zp.inner_text("nav button[data-section='start']")) != "Start here":
             failures.append("zh: switching back to English failed")
         await zctx.close()
-        # 中文版 batch 4: a Chinese browser opens in Chinese; reading version and executive briefs are translated
+        # English is the official default: even a Chinese-language browser opens every page in English
         cctx = await browser.new_context(viewport={"width": 390, "height": 844}, locale="zh-CN")
         cp = await cctx.new_page()
         cp.on("pageerror", lambda e: errors.append("zh read: " + str(e)))
-        await cp.goto("http://127.0.0.1:8765/read.html")
+        for pg in ["index.html", "read.html", "brief.html", "kit.html", "play.html", "optimization.html", "run.html"]:
+            await cp.goto(f"http://127.0.0.1:8765/{pg}")
+            await cp.wait_for_timeout(300)
+            if await cp.evaluate("document.documentElement.lang") != "en":
+                failures.append(f"{pg}: a Chinese-language browser should still open in English (the default)")
+        # 中文版 batch 4: ?lang=zh opens Chinese and is remembered; reading version and executive briefs are translated
+        await cp.goto("http://127.0.0.1:8765/read.html?lang=zh")
         await cp.wait_for_timeout(600)
         if await cp.evaluate("document.documentElement.lang") != "zh-CN":
-            failures.append("zh: a Chinese-language browser should open in Chinese")
+            failures.append("zh: ?lang=zh should open in Chinese")
         if not (await cp.inner_text("#r-why h2")).startswith("1. 为什么值得关心") or "目录" not in await cp.inner_text("nav.toc"):
             failures.append("zh: reading version headings not translated")
         if not (await cp.inner_text("#r-roles h3 >> nth=0")).startswith("6.1") or not (await cp.inner_text("#r-lab-stages h3 >> nth=0")).startswith("7.1") or not (await cp.inner_text("#r-ch h3 >> nth=0")).startswith("9.1"):
@@ -920,8 +926,8 @@ async def main():
                 "examples/run-for-real/scripts/dcc.sh", "run.html"]:
         if not os.path.exists(rel):
             failures.append("missing " + rel)
-    if "wm-academy-v3.0.0" not in open("sw.js", encoding="utf-8").read() or "run.html" not in open("sw.js", encoding="utf-8").read():
-        failures.append("service worker cache should be v3.0.0 and include run.html")
+    if "wm-academy-v3.0.1" not in open("sw.js", encoding="utf-8").read() or "run.html" not in open("sw.js", encoding="utf-8").read():
+        failures.append("service worker cache should be v3.0.1 and include run.html")
     link_re = re.compile(r'\]\(([^)]+)\)')
     for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
                 "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",

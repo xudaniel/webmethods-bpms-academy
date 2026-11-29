@@ -81,11 +81,15 @@ footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 1re
   // ---------- language ----------
   const qs = new URLSearchParams(location.search);
   let saved = {}; try { saved = JSON.parse(localStorage.getItem("wm-quest-v1") || "{}"); } catch (e) { saved = {}; }
-  let zh = qs.get("lang") ? qs.get("lang") === "zh" : saved.lang ? saved.lang === "zh" : /^zh/i.test(navigator.language || "");
+  // English is the default; Chinese only on ?lang=zh or after the player taps 中文 (saved as "langPick").
+  // The browser's language is never used, and the old auto-detected "lang" field is ignored.
+  const qlang = qs.get("lang");
+  let langPick = qlang === "zh" || qlang === "en" ? qlang : saved.langPick === "zh" || saved.langPick === "en" ? saved.langPick : "en";
+  let zh = langPick === "zh";
   const T = (en, z) => (zh ? z : en);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const state = { stars: saved.stars || {}, name: saved.name || "" };
-  function save() { try { localStorage.setItem("wm-quest-v1", JSON.stringify({ stars: state.stars, name: state.name, lang: zh ? "zh" : "en" })); } catch (e) { /* private mode: progress lives only in this tab */ } }
+  function save() { try { localStorage.setItem("wm-quest-v1", JSON.stringify({ stars: state.stars, name: state.name, langPick })); } catch (e) { /* private mode: progress lives only in this tab */ } }
   const $ = (id) => document.getElementById(id);
   const app = $("app");
   const D = "https://documentation.softwareag.com/webmethods/";
@@ -398,7 +402,7 @@ footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 1re
     else if (e.target.closest("#to-cert")) cert();
     else if (e.target.closest("#reset")) { state.stars = {}; save(); home(); }
   });
-  $("lang-btn").addEventListener("click", () => { zh = !zh; save(); home(); });
+  $("lang-btn").addEventListener("click", () => { zh = !zh; langPick = zh ? "zh" : "en"; save(); home(); });
   window.QUEST = { LEVELS, state, level, home, cert };
   home();
 })();
