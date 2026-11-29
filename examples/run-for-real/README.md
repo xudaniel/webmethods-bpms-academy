@@ -8,6 +8,27 @@ The course page is [run.html](../../run.html) (on the site: `run.html`).
 
 > **Independent learning resource by Daniel Yuanpeng Xu.** Not an official IBM site and not endorsed by IBM or Software AG. Only public sources are used. Where a fact could not be checked, this page says so. Nothing here was started against a live entitled registry: this repository has no IBM entitlement.
 
+## Verification status
+
+**Last checked: 29 Nov 2026**, without an IBM entitlement. Every claim in this folder is in one of three states:
+
+| Mark | Meaning |
+| --- | --- |
+| ✅ Ran it | Run on a Mac (Docker 29 on colima) and the result recorded below |
+| 📄 Matches the source | The cited public page was read on that date and says what this folder says |
+| ❓ Not verified | Needs an entitled registry, a license or a running server. Listed under [What was not verified](#what-was-not-verified) |
+
+✅ **Ran it**
+
+- PostgreSQL `postgres:16` with `db/init.sql`: ready in about 3 seconds, databases `wmpe`, `wmpa` and `wmarchive` exist, encoding UTF8 (the [12.1 character-set page](https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=rdbmss-character-set-sort-order) says UTF-8 is PostgreSQL's default). That Mac had no Compose plugin, so the `db` service was run as the equivalent `docker run` with the same image, variables, mount and port.
+- Pulling the Universal Messaging 12.1 image with no `docker login`: denied, `Authorization required`, as the 12.1 Docker guide says.
+- `scripts/up.sh` when that pull is denied: starts PostgreSQL first, then stops and says what to do next (run with a stand-in `docker` command).
+- `scripts/dcc.sh` with no `DCC_BIN`: prints the three commands and exits 2.
+- `scripts/render-config.sh`: writes `config/application.properties` with no placeholder left.
+- Every script passes `sh -n`. `docker-compose.yml` and `helm/values-sketch.yaml` parse as YAML. In the sketch, the folded topic script expands to two separate `runUMTool.sh` commands.
+
+📄 **Matches the source** (read on 29 Nov 2026): image names, ports, the entitlement login and 4 GB of memory (IS 12.1 Docker guide, UM 12.1 container page); `SAG_IS_LICENSE_FILE`, `SAG_IS_CONFIG_PROPERTIES` and `SAG_IS_ADMIN_PASSWORD` (12.1 environment variables); component names and the Archive rule (Installer 12.1); `-d pgsql`, `-v latest` and `-pc` (DCC command, 11.1); `WmPRT` is installed, not deployed (Deployer 12.1); the Shared Durable factory `local_um` and the topic ACLs ([Process Engine 12.1](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-universal-messaging)); `peproperty.watt.prt.externalcluster`, `optimizeBrokerURL` and `uploadMetadata` ([Process Engine 12.1 template table](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=cmpe-configuring-process-engine-properties-using-msr-configuration-variables-template)); product codes, the DCC command, the topics and the CSQ rule (helm example).
+
 ## What you are standing up
 
 | Piece | Role here | Where the fact comes from |
@@ -147,26 +168,28 @@ What those steps are doing:
 
    One database user for all three databases is a shortcut for this laptop. The installer guide says products are designed to use the database users you create for each component.
 
-3. **Topics.** The [process-engine values](https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/examples/process-engine/values.yaml) create two JMS topics:
+3. **Topics.** The [process-engine values](https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/examples/process-engine/values.yaml) are meant to create two JMS topics:
 
    ```text
    runUMTool.sh CreateJMSTopic -rname=$UM_URL -channelname=PEBroadcastTopic -synceachwrite=true
    runUMTool.sh CreateJMSTopic -rname=$UM_URL -channelname=PERestartTopic   -synceachwrite=true
    ```
 
+   In the published file both commands sit in one YAML folded block (`>-`), which joins lines with spaces. They reach `bash -c` as one line, so only one `runUMTool.sh` call runs and `PERestartTopic` is not created ([IBM/webmethods-helm-charts#115](https://github.com/IBM/webmethods-helm-charts/issues/115), open on 29 Nov 2026). `scripts/create-um-topics.sh` runs the two commands separately, and `helm/values-sketch.yaml` ends the first command with `;`.
+
    `scripts/create-um-topics.sh` runs those inside the UM container. The image in the chart is `sagcr.azurecr.io/universalmessaging-tools:10.15`. The 12.1 server image's documented tool invocation is `runUMTool.sh ImportRealmYAML` ([import a YAML file](https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/12.1.0?topic=startup-importing-yaml-file-into-container-testing-development)), not `CreateJMSTopic`. If the command is not found, create the two topics in Enterprise Manager.
 
-   **Connection factory, manual.** The [11.1 procedure](https://docs.webmethods.io/on-premises/webmethods-process-engine/en/11.1.0/webhelp/wpe-webhelp/ta-configuring_monitoring_configuring_for.html) says: Enterprise Manager → Realms → umserver → JNDI → new connection factory, **Shared Durable**, name `local_um`, then review the ACLs on `PEBroadcastTopic` and `PERestartTopic`. The [12.1 overview](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-overview) says to install Universal Messaging first, configure the Process Engine for it, and create a connection factory. The HTML fetched for that 12.1 page did not repeat the factory name `local_um`. No command-line equivalent for the factory was found for the 12.1 image. A YAML schema for those topics was not found either, so this track does not ship a `realm.yaml`.
+   **Connection factory, manual.** The [Process Engine 12.1 procedure](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-universal-messaging) says: Enterprise Manager → Realms → umserver → JNDI tab → right-click Connection Factories → **New Connection Factory (Shared Durable)**, name `local_um`, then review the ACLs on `PEBroadcastTopic` and `PERestartTopic`. It uses Shared Durable for a single Integration Server as well as a cluster. The [12.1 overview](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-overview) adds: install and start Universal Messaging first. No command-line equivalent for the factory was found for the 12.1 image. A YAML schema for those topics was not found either, so this track does not ship a `realm.yaml`.
 
 4. **MSR.** `render-config.sh` writes `config/application.properties`. Compose mounts it and sets `SAG_IS_CONFIG_PROPERTIES` and `SAG_IS_LICENSE_FILE`. Those two variables are in the 12.1 environment-variables page. The [11.1 Docker template page](https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/11.1.0?topic=ucvtmr-providing-configuration-variables-template-when-starting-docker-container) shows the same idea: mount a properties file, point `SAG_IS_CONFIG_PROPERTIES` at it. The mount paths `/config` and `/license` are paths this compose file chooses. They are not IBM install paths. The chart's default install directory is `/opt/softwareag/IntegrationServer`. The 12.1 license example uses `/opt/webmethods/IntegrationServer/config/licenseKey.xml`. This stack does not depend on either, because the environment variables carry the paths.
 
-   `peproperty.watt.prt.externalcluster=true`, `uploadMetadata=true` and `optimizeBrokerURL` are the example's Process Engine settings ("running as external Cluster", "push BPM models to database", the UM URL). Client-side queuing is off (`useCSQ=false`, `csqSize=0`) because the chart says to enable CSQ only with a stateful set, and this compose file is not one. `statisticsdatacollector.monitorConfig.enabled=false` is the example's choice (they use Grafana instead). Remove that line if you want the server's own statistics page. `monproperty.wm.monitor.*` and the Central Users pool are left out because there is no My webMethods Server.
+   `peproperty.watt.prt.externalcluster=true`, `uploadMetadata=true` and `optimizeBrokerURL` are the example's Process Engine settings ("running as external Cluster", "push BPM models to database", the UM URL). All three keys are also in the [Process Engine 12.1 template table](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=cmpe-configuring-process-engine-properties-using-msr-configuration-variables-template) (External Cluster, Upload Model, JMS Server URL). Client-side queuing is off (`useCSQ=false`, `csqSize=0`) because the chart says to enable CSQ only with a stateful set, and this compose file is not one. `statisticsdatacollector.monitorConfig.enabled=false` is the example's choice (they use Grafana instead). Remove that line if you want the server's own statistics page. `monproperty.wm.monitor.*` and the Central Users pool are left out because there is no My webMethods Server.
 
 ### 5. Check that it works
 
 - `docker compose ps` shows `db` and `um` healthy or running, and `msr` running after the engine profile starts.
 - Open `http://localhost:5555`. The 12.1 Docker guide says the primary port is 5555. It does not state the Administrator password. `SAG_IS_ADMIN_PASSWORD` can set one ([environment variables](https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-environment-variables)). This example does not set it, so the password is whatever was built into your image. Do not assume it is `manage`; that password in the helm example is the **database** password.
-- In Integration Server Administrator, open **Settings → JDBC Pools** (the path in the [Monitor archive page](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/10.15.0?topic=settings-configuring-archive-database)) and confirm the `pe`, `pa` and `archive` pools connect, and that the functional alias `Archiving` points at `archive`.
+- In Integration Server Administrator, open **Settings → JDBC Pools** and confirm the `pe`, `pa` and `archive` pools connect, and that the functional alias `Archiving` points at `archive` (the `jdbcfunc.Archiving` line in the template). The menu path is the one an [IBM Integration Server 10.11 page](https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/10.11.0?topic=support-configuring-webmethods-mobile) uses; it was not re-checked on 12.1. The [Monitor 12.1 archive page](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=settings-configuring-archive-database) only says to connect the Archive database to Integration Server and points to the Integration Server Administrator's Guide.
 - Confirm the `WmPRT` package is installed. The installer guide uses that package name for the Process Engine. The exact click-path for the package list was not re-checked for 12.1.
 - If the server log says the JNDI name `PEBroadcastTopic` was not found, the topics or the `local_um` factory are missing. That failure is described in [this IBM community thread](https://community.ibm.com/community/user/discussion/jms-exception), which points back at the "Configuring Process Engine for Universal Messaging" chapter.
 
@@ -192,23 +215,26 @@ Build the same purchase-approval process as the [30-minute lab](../../index.html
 | Message start, publish a document | Process Engine subscription trigger, generated at build | Yes, once `WmPRT` is running and the model is uploaded |
 | User task, My Inbox, Accept, Complete | Task Engine on My webMethods Server | **No.** The helm example treats MWS as optional. The lab's inbox does not exist until you add it |
 | Exclusive gateway on the decision | Process Engine, after the task returns | Needs the task, so not on this stack alone |
-| Build and upload | Designer → the server. `peproperty.watt.prt.uploadMetadata=true` is the example's "push BPM models to database" | Upload can target this MSR. Enabling the version for execution is a Monitor action |
-| Execution Enabled | Monitor, in My webMethods | **No MWS in this stack.** The [12.1 Monitor UI path](https://documentation.softwareag.com/webmethods/monitor/wmn10-3/10-3_Monitor_webhelp/monitor-webhelp/to-process_models_24.html) the course cites is a My webMethods page |
+| Build and upload | Designer → the server. `peproperty.watt.prt.uploadMetadata=true` is the example's "push BPM models to database" | Upload can target this MSR. A new version is disabled by default, but Designer can enable it during build and upload ([Monitor 12.1](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions)) |
+| Execution Enabled | Monitor: the Business Processes page in My webMethods, or the service [`pub.monitor.process.modelControl:changeModelEnabled`](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=folder-pubmonitorprocessmodelcontrolchangemodelenabled) | The page needs MWS, which is not here. Two documented routes skip that page: enable during build and upload in Designer, or call `changeModelEnabled` (package `WmMonitor`, which product code `Monitor` adds). ❓ Neither was run, and whether Monitor's services work with no My webMethods Server configured was not checked |
 | Follow the instance | Monitor reads the Process Audit database | The `ProcessAudit` component is created here. The screens that read it live in My webMethods. [Installer 12.1](https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=requirements-process-engine-database-components) says Monitor reads ProcessAudit |
 
 The loan simulator on the course site is the same shape (start, a decision, a person, an end) drawn in the browser. On a real server the decision is a rule task or a service step, and the person is a user task. webMethods Business Rules (`WmBusinessRules`) is **not** in the product-code list `MSC,wmprt,PIEContainerExternalRDBMS,Monitor`. Hot Deploy from the decision lab is a Business Rules feature. It is not part of this image unless you add that product yourself. That addition is not documented in the process-engine example, so this track does not invent the product code.
 
-What you can honestly run on this minimal engine: a process whose steps are Integration Server services, once the model is built, uploaded and enabled. Enabling, and any user task, needs My webMethods Server, which the example leaves optional. Quality of service (Optimize Locally, Volatile Transition Documents, Volatile Tracking) is set on the model in Designer, not in `docker-compose.yml`. The course's [quality-of-service topic](../../index.html#knowledge) cites the product docs for those settings.
+What you can honestly run on this minimal engine: a process whose steps are Integration Server services, once the model is built, uploaded and enabled. Enabling has two documented routes that do not use the My webMethods page (above), so it may not need My webMethods Server; that is not verified. Any user task does need it, because the Task Engine runs there. Quality of service (Optimize Locally, Volatile Transition Documents, Volatile Tracking) is set on the model in Designer, not in `docker-compose.yml`. The course's [quality-of-service topic](../../index.html#knowledge) cites the product docs for those settings.
 
 ## Helm, if you are on Kubernetes
 
-`helm/values-sketch.yaml` repeats the published process-engine values with these database names filled in. Install the chart the way its README shows (`helm install wm-msr webmethods/microservicesruntime`), pass this file with `-f`, and still provide a license and an image you built. The sketch does not override `image.repository`. If you do not, the chart default `sagcr.azurecr.io/webmethods-microservicesruntime:10.15` is what that README says you get, and that default is not the Process Engine image.
+`helm/values-sketch.yaml` repeats the published process-engine values with these database names filled in, and one fix: the first topic command ends with `;`, so both topics are created (see #115 under Topics). Install the chart the way its README shows (`helm install wm-msr webmethods/microservicesruntime`), pass this file with `-f`, and still provide a license and an image you built. The sketch does not override `image.repository`. If you do not, the chart default `sagcr.azurecr.io/webmethods-microservicesruntime:10.15` is what that README says you get, and that default is not the Process Engine image.
 
 The sketch keeps the example's post-install job on `sagcr.azurecr.io/universalmessaging-tools:10.15`. The tag `10.15` is the one in the chart. It was not replaced with `12.1`, because that tag was not seen on that image name.
 
 ## What was not verified
 
-- This repository did not log in to `cp.icr.io` or `containers.webmethods.io`, did not pull an image, and did not run the stack.
+- This repository did not log in to `cp.icr.io` or `containers.webmethods.io`, did not pull an IBM image, and did not run Universal Messaging or Microservices Runtime. PostgreSQL and the scripts were run; see [Verification status](#verification-status).
+- Enabling a model version on this stack without My webMethods: Designer's enable-on-upload, or `changeModelEnabled`.
+- Whether the two JMS aliases may share the client ID `run-for-real`. This copies the helm example, which uses the release name for both.
+- The **Settings → JDBC Pools** menu path on 12.1 (seen on a 10.11 page).
 - `CreateJMSTopic` on the 12.1 `universalmessaging-server` image (the command is from the 10.15 tools image).
 - A CLI or YAML form for the `local_um` connection factory on 12.1.
 - That 12.1 `dbConfigurator.sh` accepts `-d pgsql` with a `jdbc:wm:postgresql://` URL, and that every component name from the 10.15 preparing page is spelled the same in 12.1. `-pc` is the documented way to list them.
@@ -233,6 +259,9 @@ The sketch keeps the example's post-install job on `sagcr.azurecr.io/universalme
 - [Preparing for database component creation, Installer 10.15](https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/10.15.0?topic=premises-preparing-database-component-creation)
 - [Character set and sort order, Installer 12.1](https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=rdbmss-character-set-sort-order)
 - [Process Engine overview, 12.1](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-overview)
-- [Configuring Process Engine for Universal Messaging, 11.1](https://docs.webmethods.io/on-premises/webmethods-process-engine/en/11.1.0/webhelp/wpe-webhelp/ta-configuring_monitoring_configuring_for.html)
-- [Configuring the Archive database, Monitor 10.15](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/10.15.0?topic=settings-configuring-archive-database)
+- [Configuring Process Engine for Universal Messaging, 12.1](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-universal-messaging) (`local_um`, Shared Durable, topic ACLs)
+- [Process Engine properties in an MSR configuration variables template, 12.1](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=cmpe-configuring-process-engine-properties-using-msr-configuration-variables-template)
+- [Enabling and disabling process model versions, Monitor 12.1](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions) · [`changeModelEnabled`, Monitor 12.1](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=folder-pubmonitorprocessmodelcontrolchangemodelenabled)
+- [Configuring the Archive database, Monitor 12.1](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=settings-configuring-archive-database)
+- [Settings > JDBC pools, Integration Server 10.11](https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/10.11.0?topic=support-configuring-webmethods-mobile) (menu path)
 - [About runtime-based deployment, Deployer 12.1](https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=runtimes-about-runtime-based-deployment) (`WmPRT` is installed, not deployed)

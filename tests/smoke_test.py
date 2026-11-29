@@ -909,6 +909,9 @@ async def main():
                 failures.append(f"run.html ({lang}) missing the real-engine track")
             if await rp.locator("a[href*='webmethods-helm-charts']").count() < 1:
                 failures.append(f"run.html ({lang}) should cite the helm example")
+            stamp = {"en": "Last checked", "zh": "最后核对"}[lang]
+            if stamp not in await rp.inner_text("#verified") or await rp.locator("#verified li").count() < 5:
+                failures.append(f"run.html ({lang}) should show the verification status with a last-checked date")
             if await rp.evaluate("document.documentElement.scrollWidth") > 360:
                 failures.append(f"run.html ({lang}) scrolls sideways at 360 px")
             await rp.close()
@@ -940,6 +943,12 @@ async def main():
             await up.close()
         await browser.close()
     srv.shutdown()
+    # Run it for real: no links to documentation hosts that no longer serve webMethods pages
+    # (docs.webmethods.io does not resolve; documentation.softwareag.com/webmethods/... returns 404 since 2026)
+    import glob, os, re
+    for f in ["run.html", "js/zh/run.js"] + glob.glob("examples/run-for-real/**/*", recursive=True):
+        if os.path.isfile(f) and re.search(r"docs\.webmethods\.io|documentation\.softwareag\.com/webmethods", open(f, encoding="utf-8", errors="ignore").read()):
+            failures.append(f"{f} links to a retired webMethods documentation host")
     # Diagram images referenced by knowledge topics must exist (missing ones are hidden on the page, but reported here)
     import os, re
     for img in re.findall(r'image:\s*"([^"]+)"', open("js/knowledge.js").read()):

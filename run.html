@@ -20,7 +20,19 @@
   <article class="card">
     <h2 data-i18n="run.what.h">What changes</h2>
     <p data-i18n="run.what.p">You leave the loan simulator and stand up Microservices Runtime with the Process Engine package <code>WmPRT</code>, Universal Messaging, and PostgreSQL. The files are in <a href="examples/run-for-real/README.md">examples/run-for-real/</a>. My webMethods Server, the Task Engine and Business Rules are not in this minimal stack. The helm example this track follows calls My webMethods Server optional.</p>
-    <p class="callout" data-i18n="run.what.note">Independent learning resource by Daniel Yuanpeng Xu. Not an official IBM site and not endorsed by IBM or Software AG. Only public sources are used. Where a step could not be checked against a public page, it says so. This repository did not pull the images.</p>
+    <p class="callout" data-i18n="run.what.note">Independent learning resource by Daniel Yuanpeng Xu. Not an official IBM site and not endorsed by IBM or Software AG. Only public sources are used. Where a step could not be checked against a public page, it says so.</p>
+  </article>
+
+  <article class="card" id="verified">
+    <h2 data-i18n="run.ver.h">Verification status</h2>
+    <p data-i18n="run.ver.p"><strong>Last checked: 29 Nov 2026</strong>, without an IBM entitlement. ✅ = ran it, 📄 = matches the cited page, ❓ = not verified (see the end of this page).</p>
+    <ul>
+      <li data-i18n="run.ver.1">✅ PostgreSQL with <code>db/init.sql</code>: ready in about 3 seconds, with <code>wmpe</code>, <code>wmpa</code> and <code>wmarchive</code> in UTF8.</li>
+      <li data-i18n="run.ver.2">✅ The Universal Messaging 12.1 pull is denied with no <code>docker login</code>. <code>up.sh</code> then still starts PostgreSQL and says what to do next.</li>
+      <li data-i18n="run.ver.3">✅ <code>dcc.sh</code> with no configurator prints the commands and exits 2. <code>render-config.sh</code> fills every placeholder. Every script and YAML file parses.</li>
+      <li data-i18n="run.ver.4">📄 Image names, ports, environment variables, component names, the <code>local_um</code> factory and the three <code>peproperty</code> keys match IBM's 12.1 pages.</li>
+      <li data-i18n="run.ver.5">❓ The IBM images, the configurator, the license and a running server. Details in <a href="examples/run-for-real/README.md#verification-status">the folder README</a>.</li>
+    </ul>
   </article>
 
   <article class="card" id="prereq">
@@ -54,7 +66,7 @@ cp .env.example .env
       </li>
       <li>
         <strong data-i18n="run.s4">Create the database components, then the two topics</strong>
-        <p data-i18n="run.s4p"><code>scripts/dcc.sh</code> creates <code>ProcessEngine</code> (plus the IS components the 10.15 external-RDBMS chapter names) in <code>wmpe</code>, <code>ProcessAudit</code> in <code>wmpa</code>, and <code>Archive</code> in <code>wmarchive</code>. Archive must be a different database. Without <code>DCC_BIN</code> the script prints the commands and exits 2. <code>scripts/create-um-topics.sh</code> runs the helm example's <code>CreateJMSTopic</code> for <code>PEBroadcastTopic</code> and <code>PERestartTopic</code>. You still create a Shared Durable connection factory named <code>local_um</code> in Enterprise Manager. That name is on the 11.1 procedure. The 12.1 overview says to create a connection factory and does not repeat the name.</p>
+        <p data-i18n="run.s4p"><code>scripts/dcc.sh</code> creates <code>ProcessEngine</code> (plus the IS components the 10.15 external-RDBMS chapter names) in <code>wmpe</code>, <code>ProcessAudit</code> in <code>wmpa</code>, and <code>Archive</code> in <code>wmarchive</code>. Archive must be a different database. Without <code>DCC_BIN</code> the script prints the commands and exits 2. <code>scripts/create-um-topics.sh</code> runs the helm example's <code>CreateJMSTopic</code> for <code>PEBroadcastTopic</code> and <code>PERestartTopic</code>. You still create a Shared Durable connection factory named <code>local_um</code> in Enterprise Manager, as the Process Engine 12.1 procedure says. The helm example puts both topic commands in one folded YAML line, so only the first runs (<a href="https://github.com/IBM/webmethods-helm-charts/issues/115">helm-charts #115</a>). This script runs them separately.</p>
       </li>
       <li>
         <strong data-i18n="run.s5">Start Microservices Runtime</strong>
@@ -68,7 +80,7 @@ cp .env.example .env
     <ul>
       <li data-i18n="run.check.1"><code>docker compose ps</code> shows the database, Universal Messaging, and, after the engine profile, Microservices Runtime.</li>
       <li data-i18n="run.check.2">Open <code>http://localhost:5555</code>. The 12.1 guide exposes primary port 5555. It does not state the Administrator password. <code>manage</code> in the helm example is the database password, not the server password.</li>
-      <li data-i18n="run.check.3">In Integration Server Administrator, <strong>Settings → JDBC Pools</strong> (the path on the Monitor archive page): pools <code>pe</code>, <code>pa</code> and <code>archive</code> connect, and the <code>Archiving</code> functional alias points at <code>archive</code>.</li>
+      <li data-i18n="run.check.3">In Integration Server Administrator, <strong>Settings → JDBC Pools</strong> (the menu path on an IBM 10.11 page, not re-checked on 12.1): pools <code>pe</code>, <code>pa</code> and <code>archive</code> connect, and the <code>Archiving</code> functional alias points at <code>archive</code>.</li>
       <li data-i18n="run.check.4">The <code>WmPRT</code> package is present. If the log cannot find the JNDI name <code>PEBroadcastTopic</code>, the topics or the <code>local_um</code> factory are missing.</li>
     </ul>
   </article>
@@ -86,17 +98,19 @@ cp .env.example .env
       <tr><td data-i18n="run.map.r1a">Loan simulator</td><td data-i18n="run.map.r1b">A process model on <code>WmPRT</code></td><td data-i18n="run.map.r1c">You draw it in Designer. It is not shipped here</td></tr>
       <tr><td data-i18n="run.map.r2a">Lab user task, My Inbox</td><td data-i18n="run.map.r2b">Task Engine on My webMethods Server</td><td data-i18n="run.map.r2c">Not started. The example marks MWS optional</td></tr>
       <tr><td data-i18n="run.map.r3a">Decision lab, Hot Deploy</td><td data-i18n="run.map.r3b">webMethods Business Rules</td><td data-i18n="run.map.r3c">Not in the product-code list above</td></tr>
-      <tr><td data-i18n="run.map.r4a">Execution Enabled, Monitor</td><td data-i18n="run.map.r4b">Monitor UI in My webMethods, reading Process Audit</td><td data-i18n="run.map.r4c">The audit database is created. The UI needs MWS</td></tr>
+      <tr><td data-i18n="run.map.r4a">Execution Enabled, Monitor</td><td data-i18n="run.map.r4b">Monitor UI in My webMethods, reading Process Audit; or the service <code>changeModelEnabled</code></td><td data-i18n="run.map.r4c">The audit database is created. The UI needs MWS. Designer can enable on upload, or call the service ❓</td></tr>
       <tr><td data-i18n="run.map.r5a">Quality of service</td><td data-i18n="run.map.r5b">Run-time properties on the model in Designer</td><td data-i18n="run.map.r5c">Not a setting in docker-compose.yml</td></tr>
     </table></div>
-    <p data-i18n="run.map.foot">What you can run on this engine alone is a process whose steps are Integration Server services, after you build, upload and enable it. Enabling, and any user task, needs My webMethods Server.</p>
+    <p data-i18n="run.map.foot">What you can run on this engine alone is a process whose steps are Integration Server services, after you build, upload and enable it. Enabling has two documented routes that skip the My webMethods page: enable during build and upload in Designer, or call <code>pub.monitor.process.modelControl:changeModelEnabled</code> (<a href="https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions">Monitor 12.1</a>). Neither was run here. Any user task needs My webMethods Server, because the Task Engine runs there.</p>
   </article>
 
   <article class="card" id="unverified">
     <h2 data-i18n="run.gap.h">Not verified</h2>
     <ul>
       <li data-i18n="run.gap.1"><code>CreateJMSTopic</code> on the 12.1 server image. The command is from the chart's <code>universalmessaging-tools:10.15</code> image.</li>
-      <li data-i18n="run.gap.2">A command line for the <code>local_um</code> factory on 12.1. No <code>realm.yaml</code> is shipped, because its schema was not found.</li>
+      <li data-i18n="run.gap.2">A command line for the <code>local_um</code> factory on 12.1 (the name and type are confirmed on the 12.1 page; only the console steps are documented). No <code>realm.yaml</code> is shipped, because its schema was not found.</li>
+      <li data-i18n="run.gap.5">Enabling a model version on this stack without My webMethods Server, by either documented route.</li>
+      <li data-i18n="run.gap.6">Whether the two JMS aliases may share the client ID <code>run-for-real</code>. The helm example does the same.</li>
       <li data-i18n="run.gap.3">That 12.1 <code>dbConfigurator.sh</code> accepts <code>-d pgsql</code> together with a <code>jdbc:wm:postgresql://</code> URL. The helm example uses <code>--dbms postgresql</code> and <code>-pr IS,PRE</code>, which this script does not run. If a name is rejected, <code>-pc</code> lists component names.</li>
       <li data-i18n="run.gap.4">That the product codes are unchanged in the 12.1 installer. They are the codes in the published example, next to a 10.15 DCC tag.</li>
     </ul>
@@ -112,7 +126,8 @@ cp .env.example .env
       <li><a href="https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-environment-variables">Environment variables, 12.1</a> · <a href="https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-configuration-variables-template-assets">template assets, 12.1</a></li>
       <li><a href="https://www.ibm.com/docs/en/webmethods-integration/wm-universal-messaging/12.1.0?topic=containers-running-in-fips-140-3-mode">Universal Messaging 12.1 image and ports</a></li>
       <li><a href="https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=requirements-process-engine-database-components">Process Engine database components, 12.1</a> · <a href="https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/11.1.0?topic=configurator-database-component-command">dbConfigurator command, 11.1</a></li>
-      <li><a href="https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-overview">Process Engine overview, 12.1</a> · <a href="https://docs.webmethods.io/on-premises/webmethods-process-engine/en/11.1.0/webhelp/wpe-webhelp/ta-configuring_monitoring_configuring_for.html">Configuring Process Engine for Universal Messaging, 11.1</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-overview">Process Engine overview, 12.1</a> · <a href="https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-universal-messaging">Configuring Process Engine for Universal Messaging, 12.1</a></li>
+      <li><a href="https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions">Enabling process model versions, Monitor 12.1</a> · <a href="https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=folder-pubmonitorprocessmodelcontrolchangemodelenabled">changeModelEnabled, Monitor 12.1</a> · <a href="https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/10.11.0?topic=support-configuring-webmethods-mobile">Settings &gt; JDBC pools (IS 10.11)</a></li>
       <li><a href="https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=runtimes-about-runtime-based-deployment">Deployer 12.1: WmPRT is installed, not deployed</a></li>
     </ol>
     <p class="sources" data-i18n="run.src.more">Operator detail, the helm sketch and the Chinese guide: <a href="examples/run-for-real/README.md">examples/run-for-real/README.md</a> · <a href="examples/run-for-real/README.zh-CN.md">中文</a></p>
