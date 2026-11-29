@@ -3,7 +3,9 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [3.0.2] — 2026-11-29
+
+Working documentation links, and facts re-checked against IBM. **Author: Daniel Yuanpeng Xu.**
 
 ### Fixed
 - 🔗 **Every product documentation link works again.** All 120 links to documentation.softwareag.com returned 404 after the webMethods docs moved to IBM Documentation. Each now points to the matching IBM page (mostly 12.1; 11.1 or 10.15 where IBM has no newer copy), and the page text was checked against what the site says. Link labels name the IBM product and version.
@@ -17,6 +19,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
   - Business Rules Settings menu name (12.1), one connection per cluster, event rules (CHANGED only from 10.11), KPIs, upgrade guide scope, Command Central deprecated in 12.1, IBM named as publisher.
   - Claims that hot deploy needs no process rebuild are no longer presented as sourced facts.
   - The last unsourced claims are settled: AIX/z-Linux support now points to IBM's system requirements reports instead of a retired forum post; task audit lists the operations the API actually records; Process Audit tables are mostly PRA_ (a few keep WM); step timeouts follow the 12.1 wording; the lab's routing step cites *About Gateway Types*.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.0.2**. The new cache name makes returning visitors pick up the corrected pages.
 - 📝 **Audit log:** `docs/link-audit-2026-11-29.txt` lists every old → new link with its verdict and note, and every fact correction with its IBM source and the files changed.
 
 ## [3.0.1] — 2026-11-29

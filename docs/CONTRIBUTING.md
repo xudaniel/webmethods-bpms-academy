@@ -180,6 +180,8 @@ GitHub Actions runs the same test (`.github/workflows/smoke-test.yml`) on every 
 - [x] Module on moving webMethods Business Rules to IBM ODM decision services (knowledge topic)
 - [ ] Agent Scan Lab: adjustable thresholds and CSV export
 
+**Done in v3.0.2:** every documentation link points to a verified IBM page, and the facts were re-checked against those pages (#120; log in `docs/link-audit-2026-11-29.txt`).
+
 **Done in v3.0.1:** English is the official default language on every page, with 中文 one tap away (#117); the 11.1 fact cites IBM's own lifecycle page.
 
 **Done in v3.0.0:** *Run it for real* (`run.html`, `examples/run-for-real/`): a cited path from the simulator to a BPM 12.1 Process Engine; the README shortened to one screen, with the long guide, contributor notes and sources moved to `docs/`.
