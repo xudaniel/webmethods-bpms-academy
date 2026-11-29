@@ -3,6 +3,12 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- 📚 **Knowledge base is bilingual in one file.** Family rows and every topic's title, summary, facts and practice hold `{ en, zh }` in `js/knowledge.js`. The page still sees plain strings after a short resolve step. Topic overlays were removed from `js/zh/guides.js`. `node tests/check_bilingual_kb.mjs` guards matching counts and both languages (25 topics, 199 facts).
+- ✅ **Run-for-real verify gate** (`tests/run_for_real_verify.py`): without an IBM entitlement, CI cross-checks compose, `.env.example`, config template, scripts, helm sketch and both READMEs (product codes, UM image, topics, databases, not-verified sections), runs `bash -n` on the scripts, and runs `docker compose --profile engine config` when Docker is present.
+
 ## [3.1.0] — 2026-11-29
 
 Adoption and migration, from official IBM sources only. **Author: Daniel Yuanpeng Xu.**

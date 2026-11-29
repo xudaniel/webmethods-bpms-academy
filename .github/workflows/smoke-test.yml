@@ -29,6 +29,11 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
       - name: Check JavaScript syntax
-        run: for f in js/*.js sw.js; do node --check "$f"; done
+        run: |
+          for f in js/*.js js/zh/*.js sw.js; do node --check "$f"; done
+      - name: Check bilingual knowledge base
+        run: node tests/check_bilingual_kb.mjs
+      - name: Verify run-for-real track (no entitlement)
+        run: python tests/run_for_real_verify.py
       - name: Run the smoke test
         run: python tests/smoke_test.py

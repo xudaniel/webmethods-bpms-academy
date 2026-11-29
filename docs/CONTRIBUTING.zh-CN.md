@@ -90,6 +90,8 @@ python3 -m http.server 8000
   - `verify_official.py` — 逐个打开 v3.1 内容所依据的 IBM 官方页面，确认支撑它的原文还在（`python3 tools/verify_official.py`）
   - `make_synthetic.py`
 - `tests/`
+  - `check_bilingual_kb.mjs` — 知识库中英字段成对、条数一致
+  - `run_for_real_verify.py` — 「在真引擎上跑」文件交叉核对（无需 IBM 授权）
   - `smoke_test.py` — 用无头浏览器检查每个栏目
 
 </details>
@@ -133,9 +135,9 @@ python3 -m http.server 8000
   结构：`[标题, 链接][]`\
   显示位置：市场 → 资料来源
 
-知识库在 `js/knowledge.js` 的 `window.KNOWLEDGE` 里：`family`（`[组件, 作用][]`）、`topics`（`{ id, title, summary, facts[], practice, sources: 编号[] }[]`）、`glossary`、`quiz` 和带编号的 `sources`。其中的术语、测验题和来源会自动并入主课程。
+知识库在 `js/knowledge.js` 的 `window.KNOWLEDGE` 里。**产品家族和主题正文是中英双语、放在同一处：** `family` 为 `{ name: { en, zh }, role: { en, zh } }[]`，每个主题为 `{ id, title: { en, zh }, summary: { en, zh }, facts: { en, zh }[], practice: { en, zh }, sources: 编号[], reviewed?, image?, official? }`。文件末尾按 `window.LANG` 解析成当前语言（语言切换会整页重载）。**不要再**把主题译文写进 `js/zh/guides.js`。本文件里的 `glossary`、`quiz` 和带编号的 `sources` 仍是英文（中文仍由 zh 覆盖层提供）。术语、测验题和来源会自动并入主课程。
 
-内容规则：每个事实都要附公开出处；日期一律写绝对日期（如「2027 年 10 月」，不写「明年」）；不得加入客户名称、收入数字或任何非公开资料。
+内容规则：每个事实都要附公开出处；日期一律写绝对日期（如「2027 年 10 月」，不写「明年」）；不得加入客户名称、收入数字或任何非公开资料；每条新事实都要同时写好 `en` 和 `zh`。改知识库正文前请运行 `node tests/check_bilingual_kb.mjs`。
 
 </details>
 
@@ -145,6 +147,8 @@ python3 -m http.server 8000
 ```bash
 pip install playwright
 playwright install chromium
+node tests/check_bilingual_kb.mjs
+python3 tests/run_for_real_verify.py
 python3 tests/smoke_test.py
 ```
 
