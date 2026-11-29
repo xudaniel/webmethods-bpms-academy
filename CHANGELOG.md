@@ -3,6 +3,15 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] — 2026-11-29
+
+English first, and official sources only. **Author: Daniel Yuanpeng Xu.**
+
+### Changed
+- 🌐 **English is the official, default language** (#117): every page (course, reading version, briefs, classroom kit, BPMS Quest, Run it for real, optimization primer) opens in English, whatever the browser language. 中文 is one tap away in the header (or `?lang=zh`), and an explicit choice is still remembered. Choices saved under the old browser-language rule are reset once.
+- 📚 **Official public sources only** (#117): the *Releases* topic and `docs/SOURCES.md` now cite IBM's own 11.1 lifecycle page (GA 13 Sep 2024) instead of a third-party copy of the release notes. The PRD no longer refers to any employer-internal review.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.0.1**.
+
 ## [3.0.0] — 2026-11-29
 
 A real Process Engine, and a front door you can see in one glance. **Author: Daniel Yuanpeng Xu.**
