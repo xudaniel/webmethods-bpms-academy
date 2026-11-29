@@ -187,6 +187,8 @@ GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on ever
 - [x] Module on moving webMethods Business Rules to IBM ODM decision services (knowledge topic)
 - [ ] Agent Scan Lab: adjustable thresholds and CSV export
 
+**Done in v3.1.1:** the knowledge base keeps English and Chinese together in `js/knowledge.js`, with a CI check; a no-entitlement verify gate for Run it for real (#125).
+
 **Done in v3.1.0:** an upgrade planner (`upgrade.html`) and four knowledge topics on patching, users and sign-on, containers, and high availability and backup, all from official IBM pages; `tools/verify_official.py` re-checks them.
 
 **Done in v3.0.2:** every documentation link points to a verified IBM page, and the facts were re-checked against those pages (#120; log in `docs/link-audit-2026-11-29.txt`).
