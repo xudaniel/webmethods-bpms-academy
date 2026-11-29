@@ -175,6 +175,8 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 - [x] 从 webMethods Business Rules 迁移到 IBM ODM 决策服务的模块（知识库主题）
 - [ ] 扫描实验室：可调整门槛，可导出 CSV
 
+**v3.0.2 已完成：** 所有文档链接都换成核对过的 IBM 页面，事实也按这些页面重新核对（#120；日志见 `docs/link-audit-2026-11-29.txt`）。
+
 **v3.0.1 已完成：** 每个页面都以英文为正式默认语言，中文一键切换（#117）；11.1 的事实改为引用 IBM 官方生命周期页面。
 
 **v3.0.0 已完成：** 「在真引擎上跑」（`run.html`、`examples/run-for-real/`）：从模拟器走到一台有出处的 BPM 12.1 Process Engine；README 收成一屏，长指南、参与开发和资料来源挪到 `docs/`。

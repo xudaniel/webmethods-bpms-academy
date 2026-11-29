@@ -10,29 +10,29 @@ Every public source that the previous README listed. The short [README](../READM
 <summary><b>All sources (product docs, lifecycle, regulation, market)</b></summary>
 
 **Product documentation**
-- [Process Audit Log database component tables — Designer 10.15](https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.process.audit.log.database.component.tables.html)
+- [Process Audit Log database component tables (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-process-audit-log-database-component-tables)
 - [Process Engine vs Process Audit databases — IBM community](https://community.ibm.com/community/user/discussion/differences-between-process-engine-db-and-process-audit-log-db)
-- [Task Engine `getTaskAudit`](https://documentation.softwareag.com/webmethods/task_engine/wtn10-7/10-7_Task_Engine_webhelp/task-engine-webhelp/te_web_taskaudit.html)
+- [Task Engine `getTaskAudit` (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-gettaskaudit)
 - [Task audit logging into Process Audit disabled by default — IBM 10.15 docs](https://www.ibm.com/docs/en/SSHZPA_10.15.0/te_users_guide/co-disable_enable_task_logging_in_processes.html)
-- [Task archiving](https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Digital_Event_Comm/intsagdes-compendium/co-about-task-archiving.html)
+- [Task archiving (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-task-archiving)
 
 **How to use (day-to-day operation)**
 Every step in the site links to its source; the main ones:
-- [About My Inbox (Task Engine)](https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/co-about_my_inbox.html)
-- [Accepting a task](https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/co-accepting_a_task.html)
-- [Enabling and disabling process model versions (Monitor)](https://documentation.softwareag.com/webmethods/monitor/wmn10-3/10-3_Monitor_webhelp/monitor-webhelp/to-process_models_24.html)
-- [Build and upload preferences (Designer 10.5)](https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.configuring.build.and.upload.preferences.html)
-- [Hot deploying a rule project](https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Digital_Event_Comm/intsagdes-compendium/ta-hot_deploy_decent.html)
-- [About resubmitting process instances and steps (Monitor 10.7)](https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_25.html)
-- [Stopping, suspending or resuming a process instance (Monitor 10.7)](https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_23.html)
+- [About My Inbox (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-my-inbox)
+- [Accepting a task (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-accepting-task)
+- [Enabling and disabling process model versions (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions)
+- [Build and upload preferences (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=preferences-configuring-build-upload)
+- [Hot deploying a rule project (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-hot-deploying-rule-project)
+- [About resubmitting process instances and steps (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps)
+- [Stopping, suspending or resuming a process instance (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-stopping-suspending-resuming-process-instance)
 
 **Process Engine, Business Rules and releases**
-- [Tuning Process Engine performance and quality of service](https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/to-concepts_2.html)
-- [Quality of service settings](https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Run_BPs_and_CAs/runbpca-compendium/to-tuning_3.html)
+- [Tuning Process Engine performance and quality of service (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service)
+- [Quality of service settings (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process)
 - [Configuring Process Engine settings — IBM 11.1 docs](https://www.ibm.com/docs/en/SSLMF12_11.1/ta-configuring_monitoring_configuring_settings.html)
-- [About webMethods Business Rules — Designer 10.15](https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.webmethods.business.rules.html)
-- [Rules Development terminology — Designer 10.7](https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-rules_terminology.html)
-- [Rules Development overview — Designer 10.7](https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-intro_business_rules.html)
+- [About webMethods Business Rules (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-webmethods-bpm-business)
+- [Rules Development terminology (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology)
+- [Rules Development overview (Business Rules 11.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-rules-development-overview)
 - [IBM webMethods Integration 12.1 lifecycle — IBM](https://www.ibm.com/support/pages/ibm-webmethods-integration121)
 - [From legacy integration to AI-ready architecture with IBM webMethods 12.1 — IBM community](https://community.ibm.com/community/user/blogs/noboru-tanaka/2026/07/23/ibm-webmethods12-ai-led-integration-arc)
 - [IBM webMethods Integration 11.1 lifecycle (IBM)](https://www.ibm.com/support/pages/node/7167777)
@@ -43,7 +43,6 @@ Every step in the site links to its source; the main ones:
 
 **Lifecycle and regulation**
 - [webMethods support lifecycle — IBM](https://www.ibm.com/support/pages/node/7180543)
-- [Longer support for webMethods 10.15 — Software AG forum](https://tech.forums.softwareag.com/t/longer-support-for-webmethods-10-15/276574)
 - [EU AI Act Digital Omnibus — Orrick](https://www.orrick.com/fr-FR/Insights/2026/07/EU-AI-Act-Update-Digital-Omnibus-Finalizes-8-Compliance-Changes)
 
 **Market**

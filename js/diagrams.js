@@ -98,7 +98,7 @@
 
   D["instance-states"] = {
     title: "Process instance states and operator actions",
-    caption: "Operators suspend, resume, stop and resubmit instances in Monitor. Completed, Failed, Failed (Escalated) and Stopped instances cannot be suspended; a failed instance is fixed and resubmitted instead.",
+    caption: "Operators suspend, resume, stop and resubmit instances in Monitor. Completed, Failed, Failed (Escalated) and Suspended instances cannot be suspended, and Stopped ones cannot be stopped again; a failed instance is fixed and resubmitted instead.",
     draw: (sa) => svg("is", 340, 330, "Process instance states", [
       box(110, 16, 120, 44, "hl", ["Running"], 15),
       arrow("is", "M140,60 L70,118", { label: "Suspend", lx: 78, ly: 86, anchor: "end" }),
@@ -421,7 +421,7 @@
     const opts = [
       ["ol", "Optimize Locally", true, "Adjacent steps run on the same Integration Server without publishing transition documents."],
       ["vtd", "Volatile Transition Documents", true, "Transition documents stay in memory; faster, but a messaging failure mid-step means no automatic recovery."],
-      ["vt", "Volatile Tracking", false, "Process status stays in memory only; status is lost on failure and the instance is not visible in Monitor."]
+      ["vt", "Volatile Tracking", false, "Process status stays in memory only; status is lost if a server fails mid-step, and Monitor's step iteration count becomes inaccurate. Ignored in a cluster."]
     ];
     const ctl = still ? "" : `<div class="qos-ctl">${opts.map(([k, n, on]) => `<label class="qos-opt"><input type="checkbox" data-q="${k}"${on ? " checked" : ""}> ${esc(n)}</label>`).join("")}</div>`;
     return `<div class="qos" data-still="${still ? 1 : 0}">${ctl}
@@ -442,7 +442,7 @@
       const s = state(), score = (s.ol ? 1 : 0) + (s.vtd ? 1 : 0) + (s.vt ? 1 : 0);
       mark.setAttribute("transform", `translate(${26 + score * 96},0)`);
       const lines = [
-        s.vt ? ["bad", "Not visible in Monitor; status lost if a server fails mid-step."] : ["ok", "Visible and controllable in Monitor."],
+        s.vt ? ["bad", "Status lost if a server fails mid-step; Monitor's step iteration count becomes inaccurate."] : ["ok", "Process status persisted; recovers after a server failure."],
         s.vtd ? ["warn", "If messaging fails mid-step, no automatic recovery."] : ["ok", "Transition documents persisted; recovers after messaging failures."],
         s.ol ? ["ok", "Adjacent steps on one server skip the messaging round-trip."] : ["warn", "Every transition goes through messaging: slower, more traffic."]
       ];

@@ -95,7 +95,7 @@
 ### 学：附出处的知识库和示意图
 共 **21 个主题、165 条事实**，每条都链接到 IBM 或 Software AG 的公开文档，每个主题后附一段实践建议：
 
-- **版本与生命周期**：10.15（2022 年 10 月正式发布；2027 年 10 月 31 日结束支持，可付费延长支持到 2028 年 10 月和 2030 年 10 月；最后一个支持 AIX 和 z/Linux 的版本）、11.1（2024 年 9 月）、12.1（Java 21、Jakarta EE 10、FIPS 140-3、容器化）
+- **版本与生命周期**：10.15（2022 年 10 月正式发布；2027 年 10 月 31 日结束支持，可付费延长支持到 2028 年 10 月和 2030 年 10 月；AIX 和 z/Linux 请对照目标版本的系统要求）、11.1（2024 年 9 月）、12.1（Java 21、Jakarta EE 10、FIPS 140-3、容器化）
 - **Process Engine 运行与服务质量（QoS）**：转移文档；速度与可靠性的取舍；**Optimize Locally**（默认开）、**Volatile Transition Documents**（默认开）、**Volatile Tracking**（默认关）；Universal Messaging 作为 JMS 提供方；Broker 已弃用
 - **让 Process Engine 跑在多台服务器上**：共用一个 Process Engine 数据库；Integration Server 集群、外部集群（External Cluster 设置）和分布式模式；集群里 My webMethods Server 上和 Integration Server 上的 Task Engine 怎么放；10.4、10.5 指南里留待核对的 Universal Messaging 和 12.1 部分
 - **关联：消息怎样找到它的流程实例**：关联字段与关联服务、哪些步骤用关联、关联 ID 存在哪里（`WMPRTXREF` 或内存）、匹配和不匹配时会怎样，以及订阅过滤器为什么不能在版本之间改
@@ -117,7 +117,7 @@
 - **IBM 各流程产品里的 agent 与人工任务**：watsonx Orchestrate 流程里的人工任务、Business Automation Workflow 26.0 通过 MCP 开放流程/案例/任务、Cloud Pak for Business Automation 的 MCP 服务器、webMethods Integration 的 MCP 工具，以及 BPM 12.1 的 Task Engine API 目前能做什么
 - **实践设计清单**：设计评审和升级时用的十项检查
 
-**面向受监管行业的控制**：七项控制，每项写明监管期望、BPMS 与规则如何实现（附产品文档出处），以及审计时能看到的证据。法规说明涵盖 SR 11-7、OSFI E-23（2027 年 5 月 1 日生效）、欧盟 AI 法案附件三及第 12、14 条、GDPR 第 22 条、NAIC 的 AI 示范公告和 DORA（2025 年 1 月 17 日起适用），全部引用监管机构原文。仅为教育性对照，不构成法律或合规建议。
+**面向受监管行业的控制**：七项控制，每项写明监管期望、BPMS 与规则如何实现（附产品文档出处），以及审计时能看到的证据。法规说明涵盖 SR 26-2、OSFI E-23（2027 年 5 月 1 日生效）、欧盟 AI 法案附件三及第 12、14 条、GDPR 第 22 条、NAIC 的 AI 示范公告和 DORA（2025 年 1 月 17 日起适用），全部引用监管机构原文。仅为教育性对照，不构成法律或合规建议。
 
 **专业模式与高管简报**：页头的 💼 开关（或 `?mode=pro` 链接）切换到适合客户会议的简洁呈现：隐藏徽章、进度、彩纸动画、「你知道吗」和 Mia 的故事，保留图、出处和事实。[`brief.html`](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) 为银行和保险各生成一页 A4 简报：问题、流程加规则能帮什么、关键控制、时间节点和编号出处。每个知识主题都标注了最近一次对照出处复核的日期。
 
@@ -192,7 +192,7 @@
 - **5. **知识库**（Knowledge base）** · 附出处的参考 + 互动图\
   21 个主题、165 条事实，讲清产品实际怎么运作
 - **6. **合规控制**（Controls）** · 控制对照表 + 法规说明\
-  面向银行和保险：七项控制、对应的监管框架（SR 11-7、OSFI E-23、欧盟 AI 法案、GDPR 第 22 条、NAIC、DORA）以及 BPMS 能提供的证据
+  面向银行和保险：七项控制、对应的监管框架（SR 26-2、OSFI E-23、欧盟 AI 法案、GDPR 第 22 条、NAIC、DORA）以及 BPMS 能提供的证据
 - **7. **如何使用**（How to use）** · 角色教程、速查卡、自测、演示脚本\
   四类角色的日常操作，以及如何给客户演示
 - **8. **动手实验**（Hands-on lab）** · 30 分钟练习，带进度记录\
@@ -462,7 +462,7 @@ python3 agent_scan.py synthetic_audit.csv
 - **期限推动决策。**
 
 - **2022 年 10 月 18 日**：webMethods 10.15 正式发布
-- **2027 年 10 月 31 日**：webMethods 10.15 结束支持（也是最后一个支持 AIX 和 z/Linux 的版本）
+- **2027 年 10 月 31 日**：webMethods 10.15 结束支持
 - **2027 年 12 月 2 日**：欧盟 AI 法案对附件 III 高风险系统（如信用评分）的义务开始适用
 - **2028 年 10 月 31 日**：webMethods 10.15 第一阶段延长支持结束（后续延长支持只含使用咨询和已知缺陷，到 2030 年 10 月 31 日）
 

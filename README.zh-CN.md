@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.1"><img alt="Release v3.0.1" src="https://img.shields.io/badge/release-v3.0.1-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.2"><img alt="Release v3.0.2" src="https://img.shields.io/badge/release-v3.0.2-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -50,7 +50,7 @@
 
 ### 如何引用
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.0.1) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.0.2) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub 的 **Cite this repository**（来自 [`CITATION.cff`](CITATION.cff)）会给出同样的 APA 和 BibTeX。转用或改编时，请署名为 **Daniel Yuanpeng Xu** 并链接到本仓库。
 

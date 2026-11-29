@@ -35,7 +35,7 @@
     ],
     debriefH: "复盘：你的审计日志和 Monitor 对照（10 分钟）",
     debrief: [
-      ["把两组的审计日志放在一起。Monitor 会显示同样的行吗？Monitor 读的是 Process Audit 数据库：流程和步骤的状态、流转和错误。在 10.15 里，谁接受、委派或完成了任务，要看 Task Engine 的审计，因为任务写入 Process Audit 默认是关闭的。", "#knowledge"],
+      ["把两组的审计日志放在一起。Monitor 会显示同样的行吗？Monitor 读的是 Process Audit 数据库：流程和步骤的状态、流转和错误。在 10.15 里，对任务的各次操作（接受、更新、委派规则触发）要看 Task Engine 的审计，因为任务写入 Process Audit 默认是关闭的。", "#knowledge"],
       ["如果这个流程打开了 Volatile Tracking，哪些行会消失？", "#knowledge"],
       ["找到规则版本变化的那一行。审计人员怎么知道每张申请是哪个版本决定的？", "#controls"],
       ["哪一步可以完全交给规则？哪一步必须由人来做？去「刷卡分类」里再试一次同样的问题。", "#swipe"]

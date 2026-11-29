@@ -16,6 +16,25 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - Two dead links in the track (docs.webmethods.io, a documentation.softwareag.com Monitor page) replaced with IBM 12.1 pages. The **Settings → JDBC Pools** path is no longer attributed to the Monitor archive page, which does not contain it.
 - The smoke test checks the verification card in both languages and that the track does not link to retired webMethods documentation hosts.
 
+## [3.0.2] — 2026-11-29
+
+Working documentation links, and facts re-checked against IBM. **Author: Daniel Yuanpeng Xu.**
+
+### Fixed
+- 🔗 **Every product documentation link works again.** All 120 links to documentation.softwareag.com returned 404 after the webMethods docs moved to IBM Documentation. Each now points to the matching IBM page (mostly 12.1; 11.1 or 10.15 where IBM has no newer copy), and the page text was checked against what the site says. Link labels name the IBM product and version.
+- 🔗 The retired Software AG forum post on 10.15 support is removed (IBM's lifecycle page already backs those dates). The SR 11-7 entry in *Controls* now describes **SR 26-2**, which superseded it on 17 April 2026.
+
+### Changed
+- ✏️ **Facts corrected against the current IBM pages:**
+  - Volatile Tracking does not hide an instance from Monitor. What Monitor shows depends on the process logging level (at 1 - None, no process status); Volatile Tracking makes the step iteration count inaccurate and is ignored in a cluster. The "Monitor shows nothing" drill, the time machine note, the QoS widget, troubleshooting and the glossary are updated.
+  - Suspend excludes Completed, Failed, Failed (Escalated) and **Suspended** instances (not Stopped).
+  - `pub.businessrules.client:invoke` defaults Create Missing Inputs to false since 10.7, like the REST service; the fact, practice and quiz are updated.
+  - Business Rules Settings menu name (12.1), one connection per cluster, event rules (CHANGED only from 10.11), KPIs, upgrade guide scope, Command Central deprecated in 12.1, IBM named as publisher.
+  - Claims that hot deploy needs no process rebuild are no longer presented as sourced facts.
+  - The last unsourced claims are settled: AIX/z-Linux support now points to IBM's system requirements reports instead of a retired forum post; task audit lists the operations the API actually records; Process Audit tables are mostly PRA_ (a few keep WM); step timeouts follow the 12.1 wording; the lab's routing step cites *About Gateway Types*.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.0.2**. The new cache name makes returning visitors pick up the corrected pages.
+- 📝 **Audit log:** `docs/link-audit-2026-11-29.txt` lists every old → new link with its verdict and note, and every fact correction with its IBM source and the files changed.
+
 ## [3.0.1] — 2026-11-29
 
 English first, and official sources only. **Author: Daniel Yuanpeng Xu.**

@@ -53,7 +53,7 @@
         { text: T("The manager task now appears, but a rule action elsewhere in the process still does nothing. One more setting?", "经理任务出现了，可流程里另一个规则动作还是什么都不做。还差哪个设置？"),
           choices: [
             [T("Set the process's Minimum Logging Level to 5 (Process and all steps)", "把流程的 Minimum Logging Level 设为 5（流程及所有步骤）"), 5, true, T("Processes that use rule actions need logging level 5.", "用到规则动作的流程，日志级别必须是 5。")],
-            [T("Turn on Volatile Tracking for speed", "为了速度打开 Volatile Tracking"), 10, false, T("That hides the process from Monitor and does nothing for rule actions.", "那只会让 Monitor 看不到流程，对规则动作毫无帮助。")]
+            [T("Turn on Volatile Tracking for speed", "为了速度打开 Volatile Tracking"), 10, false, T("That trades recoverability for speed and does nothing for rule actions.", "那是用可恢复性换速度，对规则动作毫无帮助。")]
           ],
           learn: [T("Processes with rule actions need the logging level '5 - Process and all steps'.", "用到规则动作的流程，日志级别必须是「5 - Process and all steps」。"), ["ruleactions"]] }
       ] },
@@ -63,12 +63,13 @@
         { text: T("A customer asks where order #4711 is. The process clearly ran (the confirmation email went out), but Omar can't find the instance in Monitor. What do you check first?",
             "一位客户问 #4711 号订单到哪了。流程显然跑过（确认邮件已经发出），可 Omar 在 Monitor 里找不到这个实例。你先查什么？"),
           choices: [
-            [T("The process's quality of service: is Volatile Tracking on?", "流程的服务质量：是不是打开了 Volatile Tracking？"), 5, true, T("It is. Status lives only in memory, so Monitor has nothing to show.", "确实打开了。状态只放在内存里，所以 Monitor 什么也显示不了。")],
+            [T("The process's logging level: is it set to 1 - None?", "流程的日志级别：是不是设成了 1 - None？"), 5, true, T("It is. At 1 - None nothing about a running process is logged, so Monitor has no process status to show.", "确实如此。设成 1 - None 时，正常运行的流程什么都不记录，所以 Monitor 没有流程状态可显示。")],
+            [T("The process's quality of service: is Volatile Tracking on?", "流程的服务质量：是不是打开了 Volatile Tracking？"), 10, false, T("Volatile Tracking keeps process status in memory, but it does not decide what is logged for Monitor; the logging level does.", "Volatile Tracking 把流程状态放在内存里，但它不决定给 Monitor 记录什么；决定这一点的是日志级别。")],
             [T("Ask for more Monitor privileges", "申请更多的 Monitor 权限"), 15, false, T("Privileges decide which actions you get, not whether an instance was recorded.", "权限决定你能做哪些操作，而不是这个实例有没有被记录。")],
             [T("Read the server log line by line", "一行一行地翻服务器日志"), 30, false, T("Half an hour gone. The answer is in the process's settings.", "半个小时过去了。答案其实在流程的设置里。")]
           ],
-          learn: [T("Volatile Tracking keeps status in memory only: faster, but lost if a server fails mid-step and not visible in Monitor.", "Volatile Tracking 只把状态放在内存里：更快，但步骤进行中服务器出故障就会丢失，而且 Monitor 看不到。"), ["qos"]] },
-        { text: T("Volatile Tracking is on and the logging level is low; the team chose them for speed. This process handles customer orders. What do you do?", "Volatile Tracking 是开的，日志级别也很低；团队是为了速度这么选的。这个流程处理的是客户订单。你怎么办？"),
+          learn: [T("What Monitor can show depends on the process logging level: at 1 - None it shows no process status, at 2 - Errors only it shows it for failed steps, and from 3 - Process only always.", "Monitor 能显示什么取决于流程的日志级别：1 - None 时看不到流程状态，2 - Errors only 时只在步骤失败时显示，从 3 - Process only 起都能看到。"), ["qos"]] },
+        { text: T("The logging level is 1 - None and Volatile Tracking is on; the team chose them for speed. This process handles customer orders. What do you do?", "日志级别是 1 - None，Volatile Tracking 也是开的；团队是为了速度这么选的。这个流程处理的是客户订单。你怎么办？"),
           choices: [
             [T("Turn Volatile Tracking off, raise the logging level, rebuild", "关掉 Volatile Tracking，调高日志级别，重新构建"), 10, true, T("From now on every order is visible and recoverable in Monitor.", "从现在起，每张订单在 Monitor 里都看得到、出了问题也能恢复。")],
             [T("Keep the settings and build a dashboard", "设置不变，另外做一个仪表盘"), 10, false, T("A dashboard can't show what was never recorded.", "仪表盘显示不了从来没被记录下来的东西。")]

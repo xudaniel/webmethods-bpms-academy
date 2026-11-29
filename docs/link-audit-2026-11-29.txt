@@ -1,0 +1,865 @@
+IBM webMethods BPMS Academy: documentation link audit and fact corrections
+Date checked: 2026-11-29
+Branch / PR: fix-dead-doc-links / #120
+
+WHY
+All 120 links to documentation.softwareag.com returned HTTP 404 after the webMethods
+documentation moved to IBM Documentation (www.ibm.com/docs). Each link was replaced with
+the matching IBM page, and the IBM page text was read and compared with the claim the site
+makes when it cites it. Where the IBM page disagreed, the site text was corrected.
+
+HOW IT WAS CHECKED
+- Candidate pages: IBM Docs search API (https://www.ibm.com/docs/api/v1/search).
+- Page text: IBM Docs content API (https://www.ibm.com/docs/api/v1/content/<topic>).
+- Version rule: newest version (12.1 > 11.1 > 10.15) whose text still supports the claim.
+- Every new URL opened as a real, titled IBM page (109 distinct URLs).
+- Result: 114 supported, 6 partly supported (site text corrected), 0 without a match.
+
+==============================================================================
+SECTION 1. FACT CORRECTIONS (site text changed, English and Chinese)
+==============================================================================
+[F01] Volatile Tracking and Monitor
+  Old: Volatile Tracking hides the instance from Monitor.
+  New: what Monitor shows depends on the process logging level (at 1 - None, no process status). Volatile Tracking loses status if a server fails mid-step, makes the step iteration count inaccurate, and is ignored in a cluster.
+  Source: Process Engine 12.1 Setting Quality of Service for a Process; Monitor 12.1 About Process Model Logging Levels
+  Files:  knowledge.js, drills.js (Monitor drill: correct answer is now the logging level), timemachine.js, diagrams.js (QoS widget), lab.js, support.js, zh/guides.js, zh/explore.js
+
+[F02] Suspend exclusions
+  Old: Completed, Failed, Failed (Escalated) or Stopped cannot be suspended.
+  New: Completed, Failed, Failed (Escalated) or Suspended cannot be suspended; Stop excludes Stopped.
+  Source: Monitor 12.1 Stopping, Suspending, or Resuming a Process Instance
+  Files:  howto.js, support.js, diagrams.js, zh/guides.js
+
+[F03] pub.businessrules.client:invoke default
+  Old: the flow service creates missing inputs by default.
+  New: Create Missing Inputs defaults to false since 10.7 (true only in 10.5), the same as the REST service. Fact, practice and quiz rewritten.
+  Source: Business Rules 12.1 pub.businessrules.client:invoke
+  Files:  knowledge.js, zh/guides.js, zh/explore.js
+
+[F04] Business Rules Settings menu
+  Old: System Settings > webMethods Business Rules Settings; configure each server.
+  New: System Settings > Business Rules Settings (10.15 name noted); one connection per cluster or group sharing database components.
+  Source: Business Rules 12.1 Configuring an Integration Server Connection
+  Files:  knowledge.js, howto.js, support.js, decision-lab.js, zh/guides.js, zh/labs.js
+
+[F05] Hot deploy and the process
+  Old (as sourced fact): process models need no rebuild when rules change.
+  New: removed from cited facts; no IBM page states it. Kept only as plain explanation where nothing is cited.
+  Source: Business Rules 12.1 Hot Deploying Rule Projects to Integration Server
+  Files:  knowledge.js, howto.js, decision-lab.js, lab.js, zh/guides.js, zh/labs.js
+
+[F06] Event rules
+  Old: for internal events it reads WHENEVER ... CHANGED.
+  New: from 10.11, CHANGED is the only event type.
+  Source: Business Rules 12.1 Working with Event Rules
+  Files:  knowledge.js, zh/guides.js
+
+[F07] KPIs
+  Old: Optimize for Process comes with KPIs.
+  New: Designer comes with pre-defined process-level KPIs (Volume, Cycle Time, Error Count) uploaded to Optimize.
+  Source: Process Engine 10.15 KPIs
+  Files:  knowledge.js, zh/guides.js
+
+[F08] Upgrade guide scope
+  Old: the 10.15 guide applies to the 10.15 Migration Framework and later.
+  New: IBM publishes a guide per release; the 12.1 guide covers upgrades from 9.9 or later.
+  Source: Installer 12.1 upgrade topics
+  Files:  knowledge.js, zh/guides.js
+
+[F09] Command Central
+  New: noted as deprecated in 12.1 where offered as an upgrade route.
+  Source: Installer 12.1 Using Command Central (Deprecated) to Upgrade
+  Files:  knowledge.js, zh/guides.js
+
+[F10] Publisher
+  Old: Software AG recommends / does not support.
+  New: IBM, or 'the docs', where the IBM pages say so.
+  Source: Process Engine, Monitor and Deployer 12.1 pages
+  Files:  knowledge.js, zh/guides.js
+
+[F11] Cluster caveat
+  Old: pages not rechecked against 12.1.
+  New: cited from 12.1, which still describes webMethods Broker (deprecated) for distributed mode.
+  Source: Process Engine 12.1 cluster topics
+  Files:  knowledge.js, zh/guides.js
+
+[F12] Call activity
+  Old: according to the Designer 10.7 documentation.
+  New: according to the Process Engine 12.1 documentation.
+  Source: Process Engine 12.1 Call Activity Concepts
+  Files:  knowledge.js, zh/guides.js
+
+[F13] AIX and z/Linux
+  Old: 10.15 is the last release supported on AIX and z/Linux (only source: a retired Software AG forum post).
+  New: no IBM page states it; readers are pointed to IBM's system requirements reports to check the target release.
+  Source: Installer 12.1 System Requirements for IBM webMethods Products (new source 141)
+  Files:  knowledge.js, kb-play.js, content.js, FEATURES*.md, zh/guides.js, zh/explore.js
+
+[F14] Task audit operations
+  Old: audit shows who accepted, delegated and completed.
+  New: lists operations such as created, accepted, updated and delegation rule fired, with times (no 'completed' operation in the API).
+  Source: Task Engine 12.1 getTaskAudit and TaskAudit
+  Files:  controls.js, howto.js, kit.js, zh/labs.js, zh/guides.js, zh/kit.js
+
+[F15] Process Audit table prefix
+  Old: PRA_ prefix from 9.6 (WM* before).
+  New: most tables start with PRA_; a few (WMPROCESSDEFINITION, WMSERVICE) keep WM.
+  Source: Process Engine 12.1 Process Audit Log Database Component Tables
+  Files:  knowledge.js, content.js, zh/guides.js, zh/explore.js
+
+[F16] Step timeouts
+  Old: pre-8.2 timeout transitions migrate to boundary timer events or join timeouts.
+  New: from 8.2 they are replaced with interrupting or non-interrupting boundary timer events when an 8.1 or earlier process is imported.
+  Source: Process Engine 12.1 About Process and Step Timeouts
+  Files:  knowledge.js, zh/guides.js
+
+[F17] Lab: route on the decision
+  Old: only cited the build-and-upload page.
+  New: also cites About Gateway Types (exclusive gateways and transition conditions).
+  Source: Process Engine 12.1 About Gateway Types
+  Files:  lab.js
+
+[F18] SR 11-7
+  Old: SR 11-7 (link 404).
+  New: SR 26-2, which superseded SR 11-7 on 17 April 2026 (Fed, OCC, FDIC).
+  Source: federalreserve.gov SR 26-2
+  Files:  controls.js, zh/labs.js, FEATURES*.md
+
+[F19] Software AG forum post
+  Old: 'Longer support for webMethods 10.15' (HTTP 410).
+  New: removed; IBM's 10.x lifecycle page already backs the dates.
+  Source: ibm.com/support/pages/node/7180543
+  Files:  knowledge.js, content.js, SOURCES*.md
+
+Claims checked and found supported (no text change): Deployer cannot determine dependencies
+for dynamically referenced processes (Deployer 12.1 BPM Process Development); the process
+debugger does not support unsatisfied AND joins (Process Engine 12.1 How Incomplete
+Transitions Affect Join Steps and Gateways).
+
+==============================================================================
+SECTION 2. LINK REPLACEMENTS (old -> new)
+==============================================================================
+Format: [n] VERDICT  product and version
+        old: <documentation.softwareag.com URL>
+        new: <www.ibm.com/docs URL>  (IBM page title)
+        used in: <files>
+        note: <what changed or why this version>
+
+[001] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/business_rules/wok10-11/10-11_Business_Rules_webhelp/business-rules-webhelp/co-about_event_rules_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-working-event-rules  (Working with Event Rules)
+      used in: js/knowledge.js
+      note: Same 12.1 page as the 10.7 event-rules link (the Business Rules Web Help); the two sources (#107, #108) could be merged. Same note: drop the 'For internal events' qualifier.
+
+[002] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/business_rules/wok10-11/10-11_Business_Rules_webhelp/business-rules-webhelp/re-post_clientinvoke.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-post-hostportrestv2pubbusinessrulesrestapiapibusinessrulesprojectsinvoke  (POST <host>:<port>/restv2/pub.businessrules.restApi.api:businessrules/projects/invoke)
+      used in: js/knowledge.js
+      note: Supports fact F7 REST part (projectName, invocationTarget RS/DT/D3, inputs, desiredOutputs, createMissingInputs default false, 404 in error field). In 12.1 the path is /restv2/...; label could be updated.
+
+[003] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/business_rules/wok10-15/readme/readme/usage-notes_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=readme-usage-notes  (Usage Notes)
+      used in: js/knowledge.js
+      note: Also states external event rules were removed because EDA 'has been deprecated since April 2018', automatic/manual project upgrade, and the 10.11 Java 11 ISO 8601 date-pattern change. Newer notes the author may want to add: Predictive Analytics Actions removed as of 11.1; Business Upgrade tool for rule projects as of 12.1.
+
+[004] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/business_rules/wok10-3/10-3_Business_Rules_webhelp/business-rules-webhelp/re-get_dt_json.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-get-base-urlprojectsruleprojectnamedecision-tablesdecisiontablename  (GET /projects/%ruleProjectName%/decision_tables/%decisionTableName%)
+      used in: js/knowledge.js
+
+[005] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/business_rules/wok10-7/10-7_Business_Rules_webhelp/business-rules-webhelp/co-summary_rest_is.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=services-summary-rest-integration-server  (Summary of REST Services on Integration Server)
+      used in: js/knowledge.js
+      note: 12.1 page also lists a GET /WmBusinessRules/health readiness endpoint.
+
+[006] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/business_rules/wok10-7/10-7_Business_Rules_webhelp/business-rules-webhelp/ta-writing_audit_information_to_db.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=auditing-writing-business-rules-information-database  (Writing Business Rules Auditing Information to the Database)
+      used in: js/knowledge.js
+      note: Supports fact F8 (Command Central Java system property; procedure does not apply to Microservices Runtime). 12.1 also documents a custom_wrapper.conf route and a JAVA_CUSTOM_OPTS route for Microservices Runtime.
+
+[007] PARTIAL   IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Digital_Event_Comm/intsagdes-compendium/co-about_hot_deployment.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-hot-deploying-rule-projects-integration-server  (Hot Deploying Rule Projects to Integration Server)
+      used in: js/decision-lab.js, js/howto.js, js/knowledge.js, js/zh/labs.js
+      note: Page supports: Rules Engine in WmBusinessRules on IS, hot deploy from the Business Rules UI in My webMethods to one or more IS, IS connection required first. NOT on the page: that the process model is untouched / need not be rebuilt (decision-lab.js, howto.js, knowledge.js all say this), and the Deployer route (that is on the separate page "Hot Deploying and Merging Rule Projects with IBM webMethods Deployer"). The 10.5 copy of this page has the same text, so the claim was likely never stated here; soften or cite another source for "without touching the process".
+
+[008] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Digital_Event_Comm/intsagdes-compendium/co-edit_dt.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=tables-modifying-decision-table  (Modifying a Decision Table)
+      used in: js/howto.js
+      note: Found by search (none of the given candidates fit). Lists modifying operators/values, reordering rules, in effect dates.
+
+[009] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/co-about_task_type_rules_and_events.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=types-about-task-type-rules-events  (About Task Type Rules and Events)
+      used in: js/knowledge.js
+      note: Supports task-rules fact F7 (view rules on Task Engine Administration page, change evaluation order) and the rule types.
+
+[010] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/co-accepting_a_task.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-accepting-task  (Accepting a Task)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/howto.js
+      note: Also confirms group/role tasks appear in every member's inbox and auto-accept on open.
+
+[011] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/co-administering_task_types_with_date_time_events.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=types-administering-task-datetime-events  (Administering Task Types with Date/Time Events)
+      used in: js/knowledge.js
+      note: Supports task-rules facts F5 and F6 (fixed date or interval from business calendar or IS service; recalc manually, on republish, or periodically).
+
+[012] SUPPORTS  IBM webMethods Task Engine 10.15
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/co-task_status_and_life_cycle.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle  (Task Status and Life Cycle)
+      used in: js/knowledge.js, play.html
+      note: 10.15 chosen because the site says scheduled tasks are made "in Business Console or with Task Engine services"; the 11.1 and 12.1 pages drop Business Console (only Task Engine built-in and RESTful services). If the author prefers the newest page (https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-task-status-life-cycle), remove "Business Console" from the fact. All other lifecycle facts (Active-only inbox, Suspended, terminal states, 7-day Delete Task rule run once per day) are on both versions.
+
+[013] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/ta-delegating_a_task_from_one_user_to_another.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-delegating-task-from-one-user-another  (Delegating a Task from One User to Another)
+      used in: js/howto.js
+      note: 'Reassign' is not on this page (Assign is a separate action).
+
+[014] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/to-concepts_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service  (Tuning Process Engine Performance and Quality of Service)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/controls.js, js/knowledge.js
+      note: Use this concepts topic (co-concepts_tuning...), not the same-named section landing page. Covers the trade-off, no Monitor visibility at max performance, and per-model settings. The defaults (Optimize Locally, Volatile Transition Documents, Volatile Tracking, UM URL) come from other sources, not this page.
+
+[015] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-3/C_Run_BPs_and_CAs/runbpca-compendium/to-runtime_items_13.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-upgrading-process-model-versions  (Upgrading Process Model Versions)
+      used in: js/knowledge.js
+
+[016] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Design_and_Implement_BPMs/desimplbpm-compendium/co-about_business_verification.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=reference-technical-details-preconfigured-verification-services  (Technical Details for Preconfigured Verification Services)
+      used in: js/knowledge.js
+      note: Supports fact F5 (column as JSON via POST; messages with description, row, severity ERROR/WARNING).
+
+[017] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Design_and_Implement_BPMs/desimplbpm-compendium/co-about_data_provider_service.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=reference-technical-details-preconfigured-data-provider-services  (Technical Details for Preconfigured Data Provider Services)
+      used in: js/knowledge.js
+      note: Supports fact F4 (one data provider REST service per column, values and descriptions for drop-down, STRICT mode).
+
+[018] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Design_and_Implement_BPMs/desimplbpm-compendium/re-clientinvoke.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=services-pubbusinessrulesclientinvoke  (pub.businessrules.client:invoke)
+      used in: js/knowledge.js
+      note: Site fact corrected (F03): since 10.7 both the flow service and the REST service default Create Missing Inputs to false; linked to the 12.1 page.
+
+[019] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Digital_Event_Comm/intsagdes-compendium/co-metaphor_editor_pane.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=area-decision-entity-editor-window  (The Decision Entity Editor Window)
+      used in: js/howto.js
+      note: Toolbar also lists reorder rules and in effect date.
+
+[020] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Digital_Event_Comm/intsagdes-compendium/ta-hot_deploy_decent.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-hot-deploying-rule-project  (Hot Deploying a Rule Project)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/howto.js
+      note: Found by search (exact successor of ta-hot_deploy_decent). Also covers Verify rule project (gaps, overlaps, missing rules, redundancies) and Hot Deployment Results dialog. 'Process model does not change' is not on this page.
+
+[021] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/co-about_task_actions.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=inbox-about-task-actions  (About Task Actions)
+      used in: js/howto.js
+      note: 'Lets the process continue' is not stated on this page (supported by About Tasks and Task Types).
+
+[022] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/co-delegating_tasks.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-delegating-tasks  (Delegating Tasks)
+      used in: js/howto.js
+      note: The 12.1 page has a garbled sentence ('A delegated task is automatically accepted ... must accept'); the companion page 'Delegating a Task from One User to Another' states it clearly: 'is not marked as accepted by the delegated user'.
+
+[023] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/co-task_assignments_events_and_rules.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-task-assignments-events-rules  (Task Assignments, Events, and Rules)
+      used in: js/knowledge.js
+      note: Supports task-rules facts F0-F4 (assignments/routing rules, events, filters, change rules, schedules, configured in Designer).
+
+[024] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/co-te_clustering.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-running-task-engine-in-clustered  (Running Task Engine in a Clustered Environment)
+      used in: js/knowledge.js
+      note: Supports cluster facts F5 and F6 (Task Engine role on each MWS node; Task Engine on IS needs separate MWS node, registers as MWS cluster node, needs Universal Messaging; no mixed clusters).
+
+[025] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/ta-releasing_a_task.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-releasing-task  (Releasing a Task)
+      used in: js/support.js
+      note: Also: release lets another user accept the task; release is recorded in the audit log.
+
+[026] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-4/C_Run_BPs_and_CAs/runbpca-compendium/to-runtime_items_11.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-distributed-cluster-mode  (Operating Process Engine in Distributed Cluster Mode)
+      used in: js/knowledge.js
+      note: Supports cluster fact F4 (distributed mode: own client prefix, steps split across nodes, one external PE database). The 12.1 page still describes only Broker (deprecated), so fact F7's caveat about Broker vs Universal Messaging remains valid; the 'not rechecked against 12.1' note can now say the 12.1 page is unchanged.
+
+[027] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Design_and_Implement_BPMs/desimplbpm-compendium/co-summary_audit_information.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=auditing-summary-business-rules-information  (Summary of Business Rules Auditing Information)
+      used in: js/knowledge.js
+      note: Supports fact F8 Project Deployed record (start time, correlation ID, host port, project name).
+
+[028] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Digital_Event_Comm/intsagdes-compendium/ta-configure_master_is.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-configuring-integration-connection  (Configuring an Integration Server Connection)
+      used in: js/decision-lab.js
+      note: Supports the decision-lab Hot Deploy pitfall. Minor wording: in 12.1 the menu path is Administration > My webMethods > System Settings > Business Rules Settings (no 'webMethods' prefix), and for a cluster or group sharing a database only one connection is needed, so 'each Integration Server connection' could be softened.
+
+[029] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/co-about_my_inbox.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-my-inbox  (About My Inbox)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/howto.js
+      note: Also describes the Search panel used to filter tasks.
+
+[030] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/co-about_tasks_and_task_types.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-about-tasks-task-types  (About Tasks and Task Types)
+      used in: js/lab.js
+
+[031] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/co-task_overview.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-task-overview  (Task Overview)
+      used in: js/lab.js
+      note: Found by search (same topic as old co-task_overview). Also states task types are published to My webMethods Server or deployed to Integration Server.
+
+[032] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/to-runtime_items_10.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-integration-server-cluster  (Operating Process Engine in an Integration Server Cluster)
+      used in: js/knowledge.js
+      note: Also: all Process Engines share a single database; 'IBM does not provide support' for more than one (site says Software AG). Still describes Broker (deprecated).
+
+[033] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/to-runtime_items_12.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-external-cluster  (Operating Process Engine in an External Cluster)
+      used in: js/knowledge.js
+      note: Also supports locking step context, same client prefix, and a single external RDBMS with the Process Engine database.
+
+[034] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-5/C_Run_BPs_and_CAs/runbpca-compendium/to-runtime_items_9.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-about-process-engine-clustered-operation  (About the Process Engine and Clustered Operation)
+      used in: js/knowledge.js
+      note: The 12.1 page still describes webMethods Broker (deprecated) as the messaging layer; the site's caveat that these pages were not rechecked against 12.1 can now say the 12.1 pages exist and still describe Broker.
+
+[035] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Design_and_Implement_BPMs/design_implement_bpm_compendium/ta-configure_master_is.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-configuring-integration-connection  (Configuring an Integration Server Connection)
+      used in: js/controls.js, js/knowledge.js
+      note: Host, port, user name and password fields are listed. Menu label in 12.1 (and 11.1) is "System Settings > Business Rules Settings"; "webMethods Business Rules Settings" is the 10.15 wording, so update knowledge.js if citing 12.1.
+
+[036] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Digital_Event_Comm/intsagdes-compendium/co-about-task-archiving.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-task-archiving  (About Task Archiving)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/content.js, js/controls.js, js/knowledge.js
+      note: States archiving is for auditing purposes and is not enabled out of the box.
+
+[037] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Digital_Event_Comm/intsagdes-compendium/co-about_csv_import.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-using-csv-import  (Using CSV Import)
+      used in: js/knowledge.js
+      note: Supports fact F6 (append only, left-to-right column mapping, same column count except In Effect, in effect set to Always, action result columns not importable).
+
+[038] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Digital_Event_Comm/intsagdes-compendium/co-about_event_rules.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-working-event-rules  (Working with Event Rules)
+      used in: js/knowledge.js
+      note: Supports fact F2. Wording fix: the 'For internal events' qualifier comes from 10.7 and earlier, which also had external (OCCURRED) events; from 10.11 on only the 'changed' type exists, so the site can drop 'For internal events'.
+
+[039] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/compendiums/v10-7/C_Digital_Event_Comm/intsagdes-compendium/ta-configure_master_is.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-configuring-integration-connection  (Configuring an Integration Server Connection)
+      used in: js/support.js
+      note: support.js path says "webMethods Business Rules Settings"; 12.1 (and 11.1) label it "Business Rules Settings". Same target as the C_Design_and_Implement_BPMs ta-configure_master_is link.
+
+[040] SUPPORTS  IBM webMethods Deployer 12.1
+      old: https://documentation.softwareag.com/webmethods/deployer/wdy10-15/webhelp/wdy-webhelp/wdy-webhelp/co-repository-based_deployment.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=repository-about-based-deployment  (About Repository-Based Deployment)
+      used in: js/knowledge.js
+      note: Also supports composites, the ACDL descriptor, the component list, separate build machine for daily or continuous builds, and build-number.xml / VCS revision number.
+
+[041] SUPPORTS  IBM webMethods Deployer 12.1
+      old: https://documentation.softwareag.com/webmethods/deployer/wdy10-15/webhelp/wdy-webhelp/wdy-webhelp/ta-adding_assets_to_broker_processmodel_mws_or_optimize_deployment_sets.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=dafswr-adding-assets-broker-processmodel-my-webmethods-server-optimize-deployment-sets  (Adding Assets to Broker, ProcessModel, My webMethods Server, or Optimize Deployment Sets)
+      used in: js/knowledge.js, play.html
+      note: Also states the generation-receipt cleanup, last-deployed version is enabled (check in Monitor), and only models "Built for execution" are listed. The claim that Deployer cannot resolve dependencies of dynamically referenced processes is not on this page.
+
+[042] SUPPORTS  IBM webMethods Deployer 12.1
+      old: https://documentation.softwareag.com/webmethods/deployer/wdy10-3/10-3_Deployer_webhelp/deployer-webhelp/re-bpm_process_development.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=deployment-bpm-process-development  (BPM Process Development)
+      used in: js/knowledge.js
+      note: Also: 'Deployer cannot determine dependencies for dynamically referenced processes.'
+
+[043] SUPPORTS  IBM webMethods Deployer 12.1
+      old: https://documentation.softwareag.com/webmethods/deployer/wdy10-5/10-5_Deployer_webhelp/deployer-webhelp/co-runtime-based_deployment.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=runtimes-about-runtime-based-deployment  (About Runtime-Based Deployment)
+      used in: js/knowledge.js
+
+[044] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/co-about_testing.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-local-rule-testing-overview  (Local Rule Testing Overview)
+      used in: js/knowledge.js
+      note: Supports fact F3 (local testing, stored test input values, launch configurations). No 12.1 version found; 11.1 is newest.
+
+[045] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.building.and.uploading.processes.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-building-uploading-process  (About Building and Uploading a Process)
+      used in: js/howto.js
+
+[046] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.decision.tables.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-decision-tables  (About Decision Tables)
+      used in: js/decision-lab.js, js/decision-lab.js
+      note: Supports the ProcessData pitfall (outgoing mappings only). Also supports the first pitfall (Process Aware, TaskData mapped, matching inputs/outputs), so the 10.7 decision-tables link in decision-lab.js can point here too.
+
+[047] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.interrupting.behavior.for.intermediate.events.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-interrupting-behavior-boundary-intermediate-events  (About Interrupting Behavior for Boundary Intermediate Events)
+      used in: js/knowledge.js
+      note: Supports process-design fact F6 (table by activity type).
+
+[048] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.join.timeouts.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-join-timeouts  (About Join Timeouts)
+      used in: js/knowledge.js
+      note: Supports process-design fact F2 (7.x required join timeouts; optional from 8.0) and part of F4. The 'process debugger does not support unsatisfied AND joins' statement is not on this page (comes from elsewhere).
+
+[049] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.transition.types.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-transition-types  (About Transition Types)
+      used in: js/knowledge.js, play.html
+      note: Step Iterations Exceeded, Unsatisfied Join (9.7 escalation rule) and join timeout sources are all on the page. The clause that pre-8.2 timeout transitions migrate to "boundary timer events" is not on this page (it only says they migrate to a join timeout transition); that part relies on another source.
+
+[050] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.about.webmethods.business.rules.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-webmethods-bpm-business  (About IBM webMethods BPM Business Rules)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/knowledge.js
+      note: Successor of Designer 'About webMethods Business Rules' (Process Development help), not the Business Rules landing page in the candidates. Process-aware requirement is not on this page.
+
+[051] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.advanced.rule.task.properties.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-rule-task-properties  (Advanced Rule Task Properties)
+      used in: js/controls.js
+      note: Also "Outputs are logged after the step executes", plus Integration Server Name, Allow Parallel Execution, Compensating, and the event-rule JMS trigger note.
+
+[052] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.creating.process.projects.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=projects-creating-process  (Creating Process Projects)
+      used in: js/lab.js
+      note: Path File > New > Process Project matches lab.js.
+
+[053] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/proc.process.audit.log.database.component.tables.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-process-audit-log-database-component-tables  (Process Audit Log Database Component Tables)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/content.js, js/controls.js, js/knowledge.js
+      note: Lists PRA_ tables incl. PRA_PROCESS_STEP and PRA_STEP_LOGGED_FIELD and ties logging to Minimum Logging Level. The parenthetical "WM* before 9.6" and the 10.15 task-logging default are not on this page.
+
+[054] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-15/webhelp/sdf-webhelp/sdf-webhelp/to-proc-rules_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-configuring-remote-integration-server  (Configuring a Remote Integration Server)
+      used in: js/knowledge.js
+      note: Also: rules run by default on the Process Engine's Integration Server; Microservices Runtime uses configuration variables templates.
+
+[055] SUPPORTS  IBM webMethods Task Engine 10.15
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/co-about_voting_strategies.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=tasks-about-task-voting-strategies  (About Task Voting Strategies)
+      used in: js/knowledge.js, play.html
+      note: Page also has the 51% default, groups/roles counted by member, design-time-only change, and the 30 users -> 16 votes example. No 11.1 or 12.1 version of this topic is in IBM Docs; 10.15 is the newest.
+
+[056] PARTIAL   IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.about.building.and.uploading.processes.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-building-uploading-process  (About Building and Uploading a Process)
+      used in: js/howto.js
+      note: Supports howto.js build step (runtime elements on IS, mapping services updated) and Build Report. Not supported: lab.js 'route' stage cites only this source for putting conditions on gateway transitions and 'every path reaches an end event'; add a gateway/transition-condition source there. Same new URL as the Designer 10.15 entry.
+
+[057] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.about.correlation.services.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-correlation-services  (About Correlation Services)
+      used in: js/knowledge.js
+      note: That the service returns a ProcessCorrelationID is stated on the About Correlation Fields page, not this one.
+
+[058] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.about.joins.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-joins  (About Joins)
+      used in: js/knowledge.js, play.html
+      note: Covers OR (synchronized default, unsynchronized for 7.x), AND and COMPLEX joins.
+
+[059] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.about.subprocess.types.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-subprocess-types  (About Subprocess Types)
+      used in: js/knowledge.js
+      note: Supports fact F8 (new subprocesses are BPMN; webMethods subprocesses deprecated; merge explicitly).
+
+[060] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.basic.event.properties.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-basic-event-properties  (Basic Event Properties)
+      used in: js/knowledge.js
+      note: Supports fact F6 (interrupt option only for boundary timer, message, signal events).
+
+[061] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/proc.configuring.build.and.upload.preferences.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=preferences-configuring-build-upload  (Configuring Build and Upload Preferences)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/howto.js
+      note: Default is Prompt (Designer asks), so 'not enabled automatically by default' is accurate.
+
+[062] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/pub_prt_correlate_establishCorrelation.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-pubprtcorrelateestablishcorrelation  (pub.prt.correlate:establishCorrelation)
+      used in: js/knowledge.js
+      note: Usage notes also state the Process Engine automatically establishes mappings when TN or IS documents start processes.
+
+[063] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/ta-test_dt.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=overview-testing-decision-table-locally  (Testing a Decision Table Locally)
+      used in: js/knowledge.js
+      note: Supports fact F3 (Run As, Results view, Load/Save input values). No 12.1 version found; 11.1 is newest.
+
+[064] SUPPORTS  IBM webMethods Task Engine 10.15
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-5/10-5_sdf-webhelp/sdf-webhelp/te_configuring_task_assgnmt_with_decision_table.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=assignment-configuring-task-decision-table  (Configuring a Task Assignment with a Decision Table)
+      used in: js/knowledge.js
+      note: Supports tasks fact F8 (Business Rule assignee, map inputs, select outputs, export rule project before running). No 11.1 or 12.1 version of this Task Development topic found; 10.15 is newest.
+
+[065] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-about_data_models.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-working-data-models-parameters  (Working with Data Models and Parameters)
+      used in: js/knowledge.js
+      note: Supports rules-in-practice fact F0. No 12.1 version of this Designer Rules Development topic was found in IBM Docs search; 11.1 is newest.
+
+[066] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-about_processing_modes.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=sets-about-rule-set-processing-modes  (About Rule Set Processing Modes)
+      used in: js/knowledge.js
+      note: No 12.1 version of this Rules Development topic was found in IBM search; 11.1 is the newest.
+
+[067] SUPPORTS  IBM webMethods Task Engine 10.15
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-about_votable_tasks.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-about-task-voting  (About Task Voting)
+      used in: js/knowledge.js, play.html
+      note: States voting is for Task Engine on My webMethods Server and is a collective status decision. Its worked example is 20 users -> 11 votes; the 30 -> 16 example is on About Task Voting Strategies. No 11.1/12.1 version found; 10.15 is newest.
+
+[068] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-intro_business_rules.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-rules-development-overview  (Rules Development Overview)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/controls.js, js/knowledge.js
+      note: Also: create and locally test decision tables, trees and event rules; exchange with the MWS repository for business analysts. No 12.1 version of this topic exists in IBM Docs; 11.1 is newest.
+
+[069] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/co-rules_terminology.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology  (Rules Development Terminology)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/knowledge.js
+      note: Found by search. 12.1 copy lives in 'Working with Business Rules in My webMethods' (Designer Rules Development help copy is 11.1: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-rules-development-terminology); text is the same. Drop '(Designer 10.7)' from the label. Process-aware/manual decision claim is not on this page (covered by source 25).
+
+[070] SUPPORTS  IBM webMethods Designer 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/help_working_with_RAD.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/wm-designer/12.1.0?topic=help-working-rest-api-descriptors  (Working with REST API Descriptors)
+      used in: js/knowledge.js
+      note: Page also says a consumer RAD generates 'connector services'; 'which a process step can call' is the site's own inference (page: use the connector service like any other flow service). Same text in the Integration Server 12.1 guide: https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-working-rest-api-descriptors
+
+[071] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.correlation.fields.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-correlation-fields  (About Correlation Fields)
+      used in: js/knowledge.js
+
+[072] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.correlation.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation  (About Document Correlation)
+      used in: js/knowledge.js, play.html
+      note: Also states correlation field vs correlation service vs no correlation, and that retry for intermediate receive steps is defined in the subscription trigger.
+
+[073] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.decision.tables.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-decision-tables  (About Decision Tables)
+      used in: js/knowledge.js, js/support.js
+      note: Also: TaskData mapped, task inputs/outputs match the table, ProcessData mappings only outgoing, do not overwrite or drop ProcessData. "About Manual Decisions" (rules-about-manual-decisions) repeats this.
+
+[074] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.process.and.step.timeouts.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-process-step-timeouts  (About Process and Step Timeouts)
+      used in: js/knowledge.js
+      note: Supports process-design facts F3 and F4 (timeout handler, then error handler task, then fail; static, pipeline field or business calendar; pre-8.2 timeout transitions replaced by boundary timer events).
+
+[075] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.about.rule.actions.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-rule-actions  (About Rule Actions)
+      used in: js/knowledge.js
+
+[076] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.advanced.rule.task.properties.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-rule-task-properties  (Advanced Rule Task Properties)
+      used in: js/howto.js
+
+[077] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.advanced.start.message.event.properties.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-message-start-event-properties  (Advanced Message Start Event Properties)
+      used in: js/lab.js
+      note: Also: dropping an IS document type on the step fills Receive Document automatically. Note JMS is the default protocol, so the lab step to choose Subscription is correct.
+
+[078] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.call.activity.concepts.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-call-activity-concepts  (Call Activity Concepts)
+      used in: js/knowledge.js
+      note: Supports fact F7 verbatim in 12.1. The author can change 'According to the Designer 10.7 documentation' to cite 12.1.
+
+[079] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.configuring.build.and.upload.preferences.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=preferences-configuring-build-upload  (Configuring Build and Upload Preferences)
+      used in: js/lab.js
+      note: 12.1 menu path is Window > Preferences > webMethods > Process Development > Build and Upload; the lab's 'where' text says 'Software AG' instead of 'webMethods'.
+
+[080] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.configuring.rule.tasks.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-configuring-rule-tasks  (Configuring Rule Tasks)
+      used in: js/knowledge.js, js/support.js
+      note: Event rule in a rule task needs a JMS trigger; advanced properties need Process Developer mode.
+
+[081] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.how.incomplete.transitions.affect.join.steps.and.gateways.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-how-incomplete-transitions-affect-join-steps-gateways  (How Incomplete Transitions Affect Join Steps and Gateways)
+      used in: js/knowledge.js, play.html
+      note: Also states 7.x needed join timeouts, 8.0+ does not require them, and the debugger does not support unsatisfied AND joins.
+
+[082] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.specifying.correlations.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-specifying-correlations  (Specifying Correlations)
+      used in: js/knowledge.js
+      note: Supports correlation facts F1-F3 (Correlation page in Properties view; Not Used / Field / service options). The pub.prt:CorrelationService and WMPRTXREF details come from other sources.
+
+[083] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.subscription.triggers.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-subscription-triggers  (About Subscription Triggers)
+      used in: js/lab.js
+      note: Also lists message start event with Subscription (For Publishable Documents) protocol, matching lab steps.
+
+[084] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.tracking.correlation.IDs.with.volatile.tracking.disabled.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pep-tracking-correlation-ids-process-engine-database-component-volatile-tracking-disabled  (Tracking Correlation IDs with the Process Engine Database Component (Volatile Tracking Disabled))
+      used in: js/knowledge.js, play.html
+      note: Also states the no-match case: creates a process instance ID, stores it with the correlation ID and starts a new process.
+
+[085] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.tracking.correlation.IDs.with.volatile.tracking.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-tracking-correlation-ids-volatile-tracking  (Tracking Correlation IDs with Volatile Tracking)
+      used in: js/knowledge.js
+      note: Also supports the no-match case (creates a process instance ID and starts a new process). The WMPRTXREF part is on the sibling 'Volatile Tracking Disabled' page (source 84).
+
+[086] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/proc.ww.process.versions..html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions  (Working with Process Versions)
+      used in: js/knowledge.js, play.html
+      note: Also has version 1 on creation, upload for analysis vs execution, the Process Audit metadata tables, WMGENERATIONRECEIPT, no subscription filter/IS document type change between versions ("No trigger available for incoming document"), and no deleting an executed model.
+
+[087] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/ta-create_rule_set.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=sets-creating-rule-set  (Creating a Rule Set)
+      used in: js/knowledge.js
+      note: No 12.1 version found in IBM search; 11.1 is the newest.
+
+[088] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/ta-launch_configuration.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=overview-creating-launch-configuration-local-testing  (Creating a Launch Configuration for Local Testing)
+      used in: js/knowledge.js
+      note: Supports fact F3 (launch configuration can prompt for data at launch). No 12.1 version found; 11.1 is newest.
+
+[089] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/ta-synchronize_data_model.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=parameters-synchronizing-data-model-underlying-is-document-type  (Synchronizing a Data Model with the Underlying IS Document Type)
+      used in: js/knowledge.js
+      note: Supports fact F1 (right-click data model, Sync Data Model). No 12.1 version found; 11.1 is newest.
+
+[090] SUPPORTS  IBM webMethods Task Engine 10.15
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/te_about_task_names.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-about-task-names-task-type-ids  (About Task Names and Task Type IDs)
+      used in: js/lab.js
+      note: Page also covers duplicate task type names. Newest version on IBM Docs is 10.15.
+
+[091] SUPPORTS  IBM webMethods Task Engine 10.15
+      old: https://documentation.softwareag.com/webmethods/designer/sdf10-7/10-7_sdf-webhelp/sdf-webhelp/te_create_task_process.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=atp-creating-new-task-from-task-step-in-process  (Creating a New Task from a Task Step in a Process)
+      used in: js/lab.js
+      note: Newest version on IBM Docs is 10.15 (task development guide has no 11.1/12.1 copy). Page also confirms Create Implementation > New Task and task appearing in the Solutions view; the 'user-task icon' detail in the lab check is not on the page.
+
+[092] SUPPORTS  IBM webMethods Integration Server 12.1
+      old: https://documentation.softwareag.com/webmethods/integration_server/pie10-7/10-7_Service_Monitoring_in_IS_webhelp/sm-webhelp/ta-archiving_data.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=management-archiving-data  (Archiving Data)
+      used in: js/knowledge.js
+      note: Also lists the negative effects: longer archive time, locking issues, database, transaction log and temp table growth.
+
+[093] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-3/10-3_Monitor_webhelp/monitor-webhelp/to-process_models_24.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions  (Enabling and Disabling Process Model Versions)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, examples/run-for-real/README.md, js/howto.js
+      note: Also: only one version enabled at a time; path is My webMethods: Navigate > Applications > Administration > Business > Business Processes, Edit > Process Details tab > Execution Enabled > Save.
+
+[094] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-3/10-3_Monitor_webhelp/monitor-webhelp/to-setup_18.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-audit-data-archiving-deletion-in  (Audit Data Archiving and Deletion in Monitor)
+      used in: js/knowledge.js
+      note: Supports the two schemas and the Archive database / partitions rules. The PRA_* table names in the site's fact are not on this page (they are on the stored-procedures page, source 88).
+
+[095] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-5/10-5_Monitor_webhelp/monitor-webhelp/to-processes_25.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps  (About Resubmitting Process Instances and Process Steps)
+      used in: js/controls.js, js/knowledge.js, play.html
+      note: Also covers pipeline editing before resubmit and "only webMethods-executed processes can be resubmitted". Same target page as the Monitor 10.7 link.
+
+[096] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-archive_data_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-overview-archiving-deleting-data-in-archive  (Overview of Archiving or Deleting Data in an Archive Database)
+      used in: js/knowledge.js
+      note: Text now says 'IBM recommends' rather than Software AG; the site's 'Software AG recommends' wording could be updated.
+
+[097] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-archive_data_3.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=addiad-archiving-deleting-audit-data-using-monitor-user-interface  (Archiving or Deleting Audit Data Using the Monitor User Interface)
+      used in: js/knowledge.js
+      note: Page offers 'Archive and Delete' and 'Delete only' after setting a retention period. In 12.1 the page covers only Process Audit Log tables; the 11.1 version of this topic is titled '(Deprecated)'.
+
+[098] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-archive_data_5.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-archiving-deleting-audit-data-using-stored-procedures  (Archiving or Deleting Audit Data Using Stored Procedures)
+      used in: js/knowledge.js
+      note: Supports the four procedures, PROCESS_ARCHIVE tables, p_action (ARCHIVE default), p_batchsize, p_status codes and p_modelid. 12.1 also lists MySQL/PostgreSQL procedure names and a 32776 (service Activity) status code not mentioned on the site.
+
+[099] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-concepts_13.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-working-process-instances-page  (Working with the Process Instances Page)
+      used in: js/howto.js, js/knowledge.js
+      note: Found by search. The candidate 'Monitoring Tasks in My webMethods' is about task inboxes, not the process-instance claims the site makes with this citation; rename the label (e.g. 'Working with the Process Instances Page (Monitor 12.1)'). Search by 'status or time' is not spelled out (page says keyword or advanced search).
+
+[100] PARTIAL   IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_23.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-stopping-suspending-resuming-process-instance  (Stopping, Suspending, or Resuming a Process Instance)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/howto.js
+      note: howto.js says Suspend excludes 'Completed, Failed, Failed (Escalated) or Stopped'; the page (12.1, also 10.15/11.1) lists 'Suspended', not 'Stopped' (Stopped is in the Stop exclusion list). Fix the site text. Stop/Suspend/Resume on Process Instance Detail page is supported.
+
+[101] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_25.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps  (About Resubmitting Process Instances and Process Steps)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/howto.js, js/knowledge.js, play.html
+      note: Supports Resubmit Closest/Earliest, completed-instance rule (step enabled before execution), failed-step rule, pipeline editing, and the Monitoring > Business > Process Instances path. Same target page as the Monitor 10.5 link.
+
+[102] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-processes_29.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=arpips-resubmitting-processes-from-step-optionally-editing-pipeline-information  (Resubmitting Processes from a Step and Optionally Editing Pipeline Information)
+      used in: js/howto.js
+      note: Then Save and Resubmit on Process Step Detail page.
+
+[103] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/monitor/wmn10-7/10-7_Monitor_webhelp/wmn-webhelp/to-setup_13.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-granting-users-ability-perform-actions  (Granting Users the Ability to Perform Monitor Actions)
+      used in: js/controls.js, js/knowledge.js
+      note: Page states an MWS Administrator-role member grants functional privileges via Permissions Management, including Business Monitoring > Resubmit.
+
+[104] SUPPORTS  IBM webMethods Optimize for Process 12.1
+      old: https://documentation.softwareag.com/webmethods/optimize/opt10-7/10-7_Optimize_webhelp/obe-webhelp/co-bizviz_overview.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=analytics-overview  (Overview of the Process Analytics Page)
+      used in: js/knowledge.js
+
+[105] SUPPORTS  IBM webMethods Optimize for Process 12.1
+      old: https://documentation.softwareag.com/webmethods/optimize/opt10-7/10-7_Optimize_webhelp/obe-webhelp/co-config_kpi_placeholder.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=administrators-configuring-kpis  (Configuring KPIs)
+      used in: js/knowledge.js
+
+[106] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/task_engine/wtn10-5/10-5_Task_Engine_webhelp/task-engine-webhelp/te_web_services_taskinfo.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-taskinfo  (TaskInfo)
+      used in: js/knowledge.js
+      note: Supports tasks fact F6 (priority optional, values none/low/medium/high/critical, case-sensitive; no expire date means never expires).
+
+[107] SUPPORTS  IBM webMethods Task Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/task_engine/wtn10-7/10-7_Task_Engine_webhelp/task-engine-webhelp/te_web_taskaudit.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-gettaskaudit  (getTaskAudit)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/content.js, js/controls.js, js/knowledge.js, js/support.js
+      note: The operation codes (accepted, delegation rule fired, etc.) and timestamps are on the companion TaskAudit page (https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-taskaudit); it lists no explicit "completed" operation, so controls.js "who accepted, delegated and completed" is slightly beyond what the API reference spells out.
+
+[108] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-0/Dynamic_Business_Orchestrator/10-0_Dynamic_Business_Orchestrator_webhelp/dbo-onlinehelp/co-about_webm_business_rules_6.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-rule-actions  (About Rule Actions)
+      used in: js/howto.js
+      note: Same page also replaces entry for proc.about.rule.actions.html.
+
+[109] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Design_and_Implement_BPMs/desimplbpm-compendium/to-about_this_guide_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-about-this-guide  (About this Guide)
+      used in: js/howto.js
+      note: 'Users with the right permissions' is not stated on this page.
+
+[110] SUPPORTS  IBM webMethods Monitor 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Monitoring_Services/monservice-compendium/to-setup_13.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-granting-users-ability-perform-actions  (Granting Users the Ability to Perform Monitor Actions)
+      used in: js/howto.js
+      note: Also lists Resubmit and Modify and Resubmit privileges; admin role required; Permissions Management path.
+
+[111] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Run_BPs_and_CAs/runbpca-compendium/to-runtime_items_13.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-upgrading-process-model-versions  (Upgrading Process Model Versions)
+      used in: js/support.js
+      note: The support.js statement that enabling a new version disables the previous one comes from its other source (enabling versions), not this page.
+
+[112] PARTIAL   IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-1/C_Run_BPs_and_CAs/runbpca-compendium/to-tuning_3.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process  (Setting Quality of Service for a Process)
+      used in: docs/SOURCES.md, docs/SOURCES.zh-CN.md, js/howto.js, js/knowledge.js
+      note: Supports knowledge.js engine facts (Optimize Locally enabled by default; Volatile Transition Documents enabled by default, helps at 2 MB or larger, no auto-recovery on messaging failure; Volatile Tracking disabled by default, status lost on failure). Not supported: lab.js pitfall that volatile tracking makes an instance invisible in Monitor; page only says step iteration count becomes inaccurate in Monitor. Note 12.1 default Minimum Logging Level wording is '5 - Process and all events, activities, and looped activities'.
+
+[113] PARTIAL   IBM webMethods Installer 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-15/related/SysReqs_Installation_and_Upgrade/upgrading-sag-products.pdf
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=pu-using-webmethods-installer-webmethods-update-manager-database-component-configurator-migration-utilities-upgrade  (Using IBM webMethods Installer, IBM webMethods Update Manager, Database Component Configurator, and Migration Utilities to Upgrade)
+      used in: js/knowledge.js
+      note: Supports the install / Database Component Configurator / migration utilities sequence. The claim that the 10.15 guide 'applies to the 10.15 Migration Framework and all later releases' is not on any IBM page found; IBM now publishes one upgrade guide per release (the 12.1 guide 'explains how to upgrade the webMethods products from 9.9 or later to 12.1', see https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-upgrades-covered-in-this-guide). Suggest replacing that sentence with the 12.1 scope statement. The Command Central route is covered by the Command 
+
+[114] SUPPORTS  IBM webMethods Installer 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-15/webhelp/mig-webhelp/mig-webhelp/to-command_central_8.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-using-command-central-deprecated  (Using Command Central (Deprecated) to Upgrade)
+      used in: js/knowledge.js
+      note: Page also says Command Central and Platform Manager 'are deprecated in version 12.1 and will be removed in a future release'. The site should mention that Command Central is deprecated as an upgrade route.
+
+[115] SUPPORTS  IBM webMethods Installer 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-15/webhelp/mig-webhelp/mig-webhelp/to-migrate_db_components_4.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=components-migrate-database-using-database-component-configurator  (Migrate Database Components Using Database Component Configurator)
+      used in: js/controls.js, js/knowledge.js
+      note: Also states to migrate ProcessEngine/ProcessAudit to finish in-progress or resubmit completed/failed instances in the new installation.
+
+[116] SUPPORTS  IBM webMethods Installer 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-15/webhelp/mig-webhelp/mig-webhelp/to-migrate_designer_busprocruntime_13.html
+      new: https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=designer-complete-business-process-upgrade  (Complete the Business Process Upgrade)
+      used in: js/knowledge.js
+      note: Same page also states 'asked if you want to upgrade running processes; respond No', JDBC Pools connection of ProcessEngine/ProcessAudit, WmMonitor reload and document retrieval for webMethods Messaging triggers.
+
+[117] SUPPORTS  IBM webMethods Process Engine 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite10-2/C_Dyn_Apps_Platform/dynapplat-compendium/proc.creating.a.process.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-creating-process  (Creating a Process)
+      used in: js/lab.js
+      note: Also advises avoiding trailing spaces and gives File > New > Process. Replaces a webMethods 10.2 compendium link; update the label (no longer "webMethods 10.2").
+
+[118] PARTIAL   IBM webMethods Process Engine 10.15
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite9-10/Comp/desimplca-compendium/to-analytics_decisions_13.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wmpe/10.15.0?topic=help-kpis  (KPIs)
+      used in: js/knowledge.js
+      note: Page supports built-in KPIs (pre-defined process-level Volume, Cycle Time, Error Count) and custom ones ('You can define as many step-level KPIs as you want'), but frames the built-in KPIs as coming with Designer and uploaded to Optimize, not 'Optimize for Process comes with KPIs'. Suggest rewording to 'Designer provides pre-defined process KPIs (Volume, Cycle Time, Error Count) and developers can define step-level KPIs; both are uploaded to Optimize'. Used 10.15 because in 12.1 the same text is split across 'About Process-Level KPIs' (https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?top
+
+[119] SUPPORTS  IBM webMethods Business Rules 11.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite9-10/Compendium_Building_Your_Event-Driven_Architecture/buildeda-compendium/co-about_processing_modes_2.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=tables-about-decision-table-processing-modes  (About Decision Table Processing Modes)
+      used in: js/knowledge.js
+      note: Lists Inferential, Sequential All and Sequential First, and the rule-set override. No 12.1 version found; 11.1 is the newest.
+
+[120] SUPPORTS  IBM webMethods Business Rules 12.1
+      old: https://documentation.softwareag.com/webmethods/wmsuites/wmsuite9-12/Compendium_Designing_and_Implementing_BPMs/desimplbpm-compendium/re-summary_rest.html
+      new: https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=services-summary-rest-my-webmethods-server  (Summary of REST Services on IBM My webMethods Server)
+      used in: js/knowledge.js
+      note: The old /project/.../decisiontable/... GET is marked deprecated on this page, replaced by GET /projects/%ruleProjectName%/decision_tables/%decisionTableName% (base URL /wm_rma/rest).
+
+==============================================================================
+OTHER LINKS
+==============================================================================
+- https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm (404) -> https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm
+- https://tech.forums.softwareag.com/t/longer-support-for-webmethods-10-15/276574 (410) -> removed
+- New sources added: knowledge #140 Monitor 12.1 About Process Model Logging Levels;
+  knowledge #141 Installer 12.1 System Requirements; lab 'gateways' Process Engine 12.1 About Gateway Types.
+- Not in this change: examples/run-for-real/README.md (fixed in PR #119).

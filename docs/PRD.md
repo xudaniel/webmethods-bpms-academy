@@ -5,7 +5,7 @@
 > ### ✍️ Author and product owner: **Daniel Yuanpeng Xu**
 > Daniel created the IBM webMethods BPMS Academy. He conceived, designed, directed, reviewed and published the curriculum, the knowledge base, the guides, the diagrams, the lab, this PRD and every *Author's view*, and he maintains every release. [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**Status:** live · **Current release:** [v3.0.1](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.1), 29 Nov 2026 · **First release:** v1.0.0, 15 Nov 2026
+**Status:** live · **Current release:** [v3.0.2](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.0.2), 29 Nov 2026 · **First release:** v1.0.0, 15 Nov 2026
 **Live site:** <https://xudaniel.github.io/webmethods-bpms-academy/> · **Changelog:** [CHANGELOG.md](../CHANGELOG.md)
 
 > Independent learning resource. Not an official IBM site, and not affiliated with or endorsed by IBM. This document uses public information only.
@@ -14,7 +14,7 @@
 
 - **What:** A free, phone-first website that teaches IBM webMethods BPMS: what it is, how it behaves, how to use it day to day, and why process platforms matter now that AI agents are arriving. Fully bilingual (English and Simplified Chinese), installable, works offline and prints cleanly.
 - **For whom:** First for **beginners** and **customers**. Then for the **people who use the product every day** (business users, process developers, business analysts, operations) and the **trainers and presenters** who teach it.
-- **What it includes today (v3.0.1):** 26 course sections; a cited knowledge base of 21 topics and 165 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; and a Run it for real track (a cited BPM 12.1 Process Engine you start yourself). The role picker is the front door. The README is one screen.
+- **What it includes today (v3.0.2):** 26 course sections; a cited knowledge base of 21 topics and 165 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; and a Run it for real track (a cited BPM 12.1 Process Engine you start yourself). The role picker is the front door. The README is one screen.
 
 ## 2. Problem
 
@@ -74,7 +74,7 @@
 
 ## 6. Scope and acceptance criteria
 
-### 6.1 What the product includes (v3.0.1)
+### 6.1 What the product includes (v3.0.2)
 
 Every item below is checked by the smoke test on each pull request, at phone width (390 × 844), with no JavaScript errors.
 
@@ -169,12 +169,13 @@ Because the site collects no analytics by design, success is measured from outsi
 **Daniel Yuanpeng Xu** is the author and product owner. He is a product manager in business process and decision automation, based in Toronto. He set the product direction, defined the audiences and scope, chose and verified the public sources, wrote the *Author's view* frameworks, directed and reviewed every change, and decides each release. The academy is his independent work and is not affiliated with or endorsed by IBM.
 
 - **Contact:** [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
-- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.0.1). https://github.com/xudaniel/webmethods-bpms-academy
+- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.0.2). https://github.com/xudaniel/webmethods-bpms-academy
 
 ## 14. Release history
 
 | Version | Date | What shipped |
 | --- | --- | --- |
+| 3.0.2 | 2026-11-29 | All 120 dead documentation.softwareag.com links now point to verified IBM Documentation pages; facts corrected against them (Volatile Tracking, Suspend, invoke defaults, SR 26-2 and more). Audit log in `docs/link-audit-2026-11-29.txt` (#120). |
 | 3.0.1 | 2026-11-29 | English is the official default language on every page; 中文 is opt-in via the header or `?lang=zh` (#117). The 11.1 fact cites IBM's own lifecycle page instead of a third-party copy. |
 | 3.0.0 | 2026-11-29 | Run it for real (`run.html`, `examples/run-for-real/`): a cited path from the browser simulator to a BPM 12.1 Process Engine, EN + 中文. README shortened to one screen; course opens on the role picker. |
 | 2.7.0 | 2026-11-23 | BPMS Quest (`play.html`): a self-contained six-level game course, EN + 中文 (#115). Hands-on tools in ten knowledge topics and guess-first questions (#112, #113, #114). Quiz answers spread over all four positions (#111). Call activity and boundary event facts follow the documentation wording (#110) |
