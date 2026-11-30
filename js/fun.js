@@ -138,7 +138,7 @@
   const K = window.KNOWLEDGE;
   if (!K && $("dyk")) $("dyk").hidden = true;
   if (K && $("dyk-text")) {
-    const pool = []; K.topics.forEach((t) => t.facts.forEach((f) => pool.push([t.id, t.title, f])));
+    const pool = []; K.topics.forEach((t) => t.facts.forEach((f) => pool.push([t.id, t.title, typeof f === "string" ? f : f.text])));
     let last = -1;
     const pick = () => {
       let i = Math.floor(Math.random() * pool.length); if (i === last) i = (i + 1) % pool.length; last = i;

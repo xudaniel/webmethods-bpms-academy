@@ -137,9 +137,9 @@ python3 -m http.server 8000
   结构：`[标题, 链接][]`\
   显示位置：市场 → 资料来源
 
-知识库在 `js/knowledge.js` 的 `window.KNOWLEDGE` 里。**产品家族和主题正文是中英双语、放在同一处：** `family` 为 `{ name: { en, zh }, role: { en, zh } }[]`，每个主题为 `{ id, title: { en, zh }, summary: { en, zh }, facts: { en, zh }[], practice: { en, zh }, sources: 编号[], reviewed?, image?, official? }`。文件末尾按 `window.LANG` 解析成当前语言（语言切换会整页重载）。**不要再**把主题译文写进 `js/zh/guides.js`。本文件里的 `glossary`、`quiz` 和带编号的 `sources` 仍是英文（中文仍由 zh 覆盖层提供）。术语、测验题和来源会自动并入主课程。
+知识库在 `js/knowledge.js` 的 `window.KNOWLEDGE` 里。**事实是一份目录：** 每条为 `{ id, en, zh, sources: 编号[], reviewed }`（如 `releases.01`）。主题为 `{ id, title/summary/practice: { en, zh }, facts[], sources, reviewed, image?, official? }`，产品家族为 `{ name: { en, zh }, role: { en, zh } }`。文件末尾按 `window.LANG` 解析，事实解析后是 `{ id, text, sources, reviewed }`。**不要再**把主题译文写进 `js/zh/guides.js`。
 
-内容规则：每个事实都要附公开出处；日期一律写绝对日期（如「2027 年 10 月」，不写「明年」）；不得加入客户名称、收入数字或任何非公开资料；每条新事实都要同时写好 `en` 和 `zh`。改知识库正文前请运行 `node tests/check_bilingual_kb.mjs`。
+内容规则：每个事实都要附公开出处；日期一律写绝对日期；不得加入客户名称、收入数字或非公开资料；每条事实都要有稳定 `id`、`en`/`zh` 和 `reviewed`。改知识库前请运行 `node tests/check_bilingual_kb.mjs` 和 `python3 tools/verify_fact_claims.py`。
 
 </details>
 
@@ -150,6 +150,7 @@ python3 -m http.server 8000
 pip install playwright
 playwright install chromium
 node tests/check_bilingual_kb.mjs
+python3 tools/verify_fact_claims.py
 python3 tests/run_for_real_verify.py
 python3 tests/smoke_test.py
 ```
@@ -182,6 +183,8 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 - [x] 网站界面中文版（#68）
 - [x] 从 webMethods Business Rules 迁移到 IBM ODM 决策服务的模块（知识库主题）
 - [ ] 扫描实验室：可调整门槛，可导出 CSV
+
+**v3.3.0 已完成：** 知识库事实改成目录（`id`、`en`、`zh`、`sources`、`reviewed`），由 `tools/verify_fact_claims.py` 复核；首页按四个产品排列，升级规划和场景合成「实战场景」一档。
 
 **v3.2.0 已完成：** 实战场景 / Solve real problems（`scenarios.html`）、双语数据、CI 对等检查、正门与身份路线链接。
 

@@ -23,7 +23,7 @@
     const P = window.PHONE, K = window.KNOWLEDGE, S = window.SUPPORT, A = window.ACADEMY || {}, H = window.HOWTO, L = window.LAB, B = window.BASICS_LIVE, C = window.CONTROLS;
     if (P) P.groups.forEach(([, items]) => items.forEach(([id, t, d]) => add("section", t, d, id)));
     if (K) K.topics.forEach((t) => {
-      t.facts.forEach((f) => add("fact", t.title, f, "knowledge", () => scrollTo("kb-" + t.id)));
+      t.facts.forEach((f) => add("fact", t.title, typeof f === "string" ? f : f.text, "knowledge", () => scrollTo("kb-" + t.id)));
       add("fact", t.title, t.practice, "knowledge", () => scrollTo("kb-" + t.id));
     });
     if (S) {

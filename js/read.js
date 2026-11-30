@@ -77,7 +77,7 @@
     const link = (n) => `<a href="${esc(K.sources[n][1])}" target="_blank" rel="noopener">${esc(K.sources[n][0])}</a>`;
     const kbN = chap("r-knowledge");
     $("r-kb").innerHTML = K.topics.map((t, i) => `<h3 data-kb="${esc(t.id)}">${kbN}${i + 1} ${esc(t.title)}</h3><p>${esc(t.summary)}</p>
-      <ul>${t.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      <ul>${t.facts.map((f) => `<li>${esc(typeof f === "string" ? f : f.text)}</li>`).join("")}</ul>
       <p class="callout"><strong>${T("In practice:", "实践中：")}</strong> ${esc(t.practice)}</p>
       <p class="sources">${t.sources.length ? T("Sources: ", "出处：") + t.sources.map(link).join(" · ") : T("Synthesis of the topics above; author's practitioner view.", "综合以上主题；作者的实践观点。")}${t.reviewed ? T(` · Last reviewed ${day(t.reviewed)}`, ` · 最近核对：${day(t.reviewed)}`) : ""}</p>`).join("");
   }

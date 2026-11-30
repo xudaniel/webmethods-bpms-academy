@@ -3,6 +3,17 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.3.0] — 2026-11-30
+
+A fact catalog, and the academy as four products on the front door. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- 📇 **Fact catalog.** Every knowledge fact is `{ id, en, zh, sources[], reviewed }` (199 ids such as `releases.01`). The page shows the id on each bullet; `tools/verify_fact_claims.py` re-checks the catalog and the official IBM claim probes in CI. (Carried over from the unreleased v3.1.2 branch, #130.)
+- 🪜 **Four products on the front door** (Start here and both READMEs), each with "you get / you need": Browser course → Quest and lab → **Solve real problems** (Upgrade planner and the four scenarios) → Run it for real. The Upgrade planner leads tier 3 because 10.15 support ends on 31 Oct 2027; classroom kit, briefs and the optimization primer stay under "Also".
+
+### Changed
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.3.0**.
+
 ## [3.2.0] — 2026-11-30
 
 Scenario track: solve real problems with cited public IBM docs. **Author: Daniel Yuanpeng Xu.**
