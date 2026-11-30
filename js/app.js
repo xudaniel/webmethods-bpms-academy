@@ -383,7 +383,7 @@
       box.innerHTML = `<div class="card cheat-sheet"><h3>${ZS ? esc(ZS.ui.cheat(c.role)) : esc(c.role) + " cheat sheet"}</h3>
         <table class="cheat">${c.actions.map(([a, w]) => `<tr><td><strong>${esc(a)}</strong></td><td><span class="where">${esc(w)}</span></td></tr>`).join("")}</table>
         <p><strong>${T("Golden rules", "黄金法则")}</strong></p><ol>${c.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ol>
-        <p class="sources">${ZS ? ZS.ui.byline : "IBM webMethods BPMS Academy · by Daniel Yuanpeng Xu · xudaniel.github.io/webmethods-bpms-academy · independent, not affiliated with IBM"}</p>
+        <p class="sources">${ZS ? ZS.ui.byline : "IBM webMethods BPMS Academy · by Daniel Yuanpeng Xu · xudaniel.github.io/webmethods-bpms-academy · personal project, not affiliated with IBM or any IBM competitor"}</p>
         <button class="tile print-cheat-btn" type="button"><strong>${T("Print this cheat sheet", "打印这张速查卡")}</strong></button></div>
         <div class="card self-check"><h3>${ZS ? esc(ZS.ui.checkYou(c.role)) : "Check yourself: " + esc(c.role)}</h3><p id="sc-score" class="lead">0 / ${c.check.length}</p>
         ${c.check.map((q, i) => `<div class="quiz-q" data-i="${i}"><strong>${i + 1}. ${esc(q.q)}</strong>${q.a.map((a, j) => `<button data-j="${j}">${esc(a)}</button>`).join("")}<div class="explain"></div></div>`).join("")}</div>`;

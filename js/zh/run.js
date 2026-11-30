@@ -8,7 +8,7 @@
     "run.back": "← 回到动手实验",
     "run.what.h": "和模拟器有什么不同",
     "run.what.p": "你离开贷款模拟器，启动带 Process Engine 包 <code>WmPRT</code> 的 Microservices Runtime、Universal Messaging 和 PostgreSQL。文件在 <a href=\"examples/run-for-real/README.zh-CN.md\">examples/run-for-real/</a>。My webMethods Server、Task Engine 和 Business Rules 不在这套最小环境里。本教程所依据的 helm 示例把 My webMethods Server 标为可选。",
-    "run.what.note": "Daniel Yuanpeng Xu 的独立学习资源。不是 IBM 官方网站，未获 IBM 或 Software AG 背书。只用公开资料。某一步对不上公开页面时，文中会写明。",
+    "run.what.note": "Daniel Yuanpeng Xu 的个人项目。不是 IBM 官方网站，与 IBM、Software AG 及 IBM 的任何竞争对手均无隶属关系，也未获其赞助或认可。只用公开资料。某一步对不上公开页面时，文中会写明。",
     "run.ver.h": "核实状态",
     "run.ver.p": "<strong>最后核对：2026 年 11 月 29 日</strong>，没有 IBM 授权。✅ = 跑过，📄 = 和所引页面一致，❓ = 没有核实（见本页末尾）。",
     "run.ver.1": "✅ PostgreSQL 加 <code>db/init.sql</code>：约 3 秒就绪，<code>wmpe</code>、<code>wmpa</code>、<code>wmarchive</code> 都在，编码 UTF8。",
