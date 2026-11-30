@@ -8,7 +8,7 @@
     title: "Unplugged classroom kit: play the engine",
     sub: "A board, coins and cards for a 40-minute table game. Teams play the Process Engine, the rules and the manager's inbox, write their own audit log, then compare it with what Monitor would show. No laptops, no licences. By Daniel Yuanpeng Xu.",
     back: "← Back to the course", printBoard: "Print the board (A3)", printCards: "Print cards and sheets (A4 / Letter)", printAll: "Print everything",
-    fictional: "All people, requests and amounts are fictional. Independent learning resource; not affiliated with or endorsed by IBM. Product names are trademarks of their owners.",
+    fictional: "All people, requests and amounts are fictional. Personal project; not affiliated with or endorsed by IBM, Software AG or any IBM competitor. Product names are trademarks of their owners.",
     // facilitator notes
     notes: "Facilitator notes",
     setupH: "Set up (5 minutes before the class)",

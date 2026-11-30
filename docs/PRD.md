@@ -5,7 +5,7 @@
 > ### ✍️ Author and product owner: **Daniel Yuanpeng Xu**
 > Daniel created the IBM webMethods BPMS Academy. He conceived, designed, directed, reviewed and published the curriculum, the knowledge base, the guides, the diagrams, the lab, this PRD and every *Author's view*, and he maintains every release. [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**Status:** live · **Current release:** [v3.3.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.3.0), 30 Nov 2026 · **First release:** v1.0.0, 15 Nov 2026
+**Status:** live · **Current release:** [v3.3.1](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.3.1), 30 Nov 2026 · **First release:** v1.0.0, 15 Nov 2026
 **Live site:** <https://xudaniel.github.io/webmethods-bpms-academy/> · **Changelog:** [CHANGELOG.md](../CHANGELOG.md)
 
 > Independent learning resource. Not an official IBM site, and not affiliated with or endorsed by IBM. This document uses public information only.
@@ -14,7 +14,7 @@
 
 - **What:** A free, phone-first website that teaches IBM webMethods BPMS: what it is, how it behaves, how to use it day to day, and why process platforms matter now that AI agents are arriving. Fully bilingual (English and Simplified Chinese), installable, works offline and prints cleanly.
 - **For whom:** First for **beginners** and **customers**. Then for the **people who use the product every day** (business users, process developers, business analysts, operations) and the **trainers and presenters** who teach it.
-- **What it includes today (v3.3.0):** 26 course sections; a cited knowledge base of 25 topics and 199 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; a Run it for real track (a cited BPM 12.1 Process Engine you start yourself); an upgrade planner for 10.15 → 12.1 built from official IBM sources only; and a scenario track (*Solve real problems*) for upgrade, living without MWS, stuck/failed instances and Process Engine performance. The role picker is the front door. The README is one screen.
+- **What it includes today (v3.3.1):** 26 course sections; a cited knowledge base of 25 topics and 199 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; a Run it for real track (a cited BPM 12.1 Process Engine you start yourself); an upgrade planner for 10.15 → 12.1 built from official IBM sources only; and a scenario track (*Solve real problems*) for upgrade, living without MWS, stuck/failed instances and Process Engine performance. The role picker is the front door. The README is one screen.
 
 ## 2. Problem
 
@@ -74,7 +74,7 @@
 
 ## 6. Scope and acceptance criteria
 
-### 6.1 What the product includes (v3.3.0)
+### 6.1 What the product includes (v3.3.1)
 
 Every item below is checked by the smoke test on each pull request, at phone width (390 × 844), with no JavaScript errors.
 
@@ -169,12 +169,13 @@ Because the site collects no analytics by design, success is measured from outsi
 **Daniel Yuanpeng Xu** is the author and product owner. He is a product manager in business process and decision automation, based in Toronto. He set the product direction, defined the audiences and scope, chose and verified the public sources, wrote the *Author's view* frameworks, directed and reviewed every change, and decides each release. The academy is his independent work and is not affiliated with or endorsed by IBM.
 
 - **Contact:** [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
-- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.3.0). https://github.com/xudaniel/webmethods-bpms-academy
+- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.3.1). https://github.com/xudaniel/webmethods-bpms-academy
 
 ## 14. Release history
 
 | Version | Date | What shipped |
 | --- | --- | --- |
+| 3.3.1 | 2026-11-30 | Every page notice says "personal project" and names IBM, Software AG and IBM competitors (#131), including the scenarios page; two cut-off notes in the link audit restored; the phone-guide QR image is cached offline (#126). |
 | 3.3.0 | 2026-11-30 | Fact catalog: every knowledge fact has an id, English and Chinese text, sources and a review date, re-checked in CI (`tools/verify_fact_claims.py`). The front door presents four products: Browser course → Quest and lab → Solve real problems (Upgrade planner and scenarios) → Run it for real. |
 | 3.2.0 | 2026-11-30 | Scenario track *Solve real problems* / 实战场景 (`scenarios.html`), bilingual data, CI parity gate, front-door and ops/dev path links. |
 | 3.1.1 | 2026-11-29 | The knowledge base keeps English and Chinese in one file (`js/knowledge.js`, `{ en, zh }`), checked by `tests/check_bilingual_kb.mjs`; CI also runs a no-entitlement check of the Run it for real files (`tests/run_for_real_verify.py`) (#125). |

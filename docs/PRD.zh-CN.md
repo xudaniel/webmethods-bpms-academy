@@ -5,7 +5,7 @@
 > ### ✍️ 作者和产品负责人：**Daniel Yuanpeng Xu**
 > IBM webMethods BPMS 学院由 Daniel 创建。课程体系、知识库、使用指南、示意图、动手实验、这份 PRD 和每一段「作者观点」，都由他构思、设计、主导、审阅并发布；每一个版本也由他维护。[GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**状态：** 已上线 · **当前版本：** [v3.3.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.3.0)，2026 年 11 月 30 日 · **首个版本：** v1.0.0，2026 年 11 月 15 日
+**状态：** 已上线 · **当前版本：** [v3.3.1](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.3.1)，2026 年 11 月 30 日 · **首个版本：** v1.0.0，2026 年 11 月 15 日
 **网站：** <https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh> · **更新日志：** [CHANGELOG.md](../CHANGELOG.md)
 
 > 独立学习资料。不是 IBM 官方网站，与 IBM 无关，也未获 IBM 认可。本文只使用公开信息。
@@ -14,7 +14,7 @@
 
 - **是什么：** 一个免费、手机优先的网站，教 IBM webMethods BPMS：它是什么、实际怎么运行、日常怎么用，以及 AI 智能体到来之后流程平台为什么更重要。全站中英双语，可以装到手机上，离线可用，打印效果干净。
 - **给谁用：** 首先是**新手**和**客户**；其次是**每天使用产品的人**（业务用户、流程开发者、业务分析师、运维）；还有讲授它的**讲师和售前**。
-- **现在有什么（v3.3.0）：** 26 个课程栏目；带出处的知识库（25 个主题、199 条事实）；身份路线、使用指南、速查卡和自测；10 分钟速成和 Basics 101；动手实验；模拟器、修图闯关、值班演练和小游戏；面向受监管行业的合规控制和高管简报；23 章的阅读版；优化入门页；不用电脑也能上课的不插电课堂套件；「在真引擎上跑」（自己启动一台有出处的 BPM 12.1 Process Engine）；只用 IBM 官方来源做成的 10.15 → 12.1 升级规划；以及「实战场景」轨（升级、没有 MWS、卡住/失败的实例、Process Engine 性能）。身份选择是正门。README 收成一屏。
+- **现在有什么（v3.3.1）：** 26 个课程栏目；带出处的知识库（25 个主题、199 条事实）；身份路线、使用指南、速查卡和自测；10 分钟速成和 Basics 101；动手实验；模拟器、修图闯关、值班演练和小游戏；面向受监管行业的合规控制和高管简报；23 章的阅读版；优化入门页；不用电脑也能上课的不插电课堂套件；「在真引擎上跑」（自己启动一台有出处的 BPM 12.1 Process Engine）；只用 IBM 官方来源做成的 10.15 → 12.1 升级规划；以及「实战场景」轨（升级、没有 MWS、卡住/失败的实例、Process Engine 性能）。身份选择是正门。README 收成一屏。
 
 ## 2. 要解决的问题
 
@@ -74,7 +74,7 @@
 
 ## 6. 范围和验收标准
 
-### 6.1 产品现在包含的内容（v3.3.0）
+### 6.1 产品现在包含的内容（v3.3.1）
 
 下面每一项都由冒烟测试在每个拉取请求上检查：手机宽度（390 × 844），不能有 JavaScript 错误。
 
@@ -169,12 +169,13 @@ v1.0.0 包括：「从这里开始」讲解、IBM webMethods 品牌、7 个主�
 **Daniel Yuanpeng Xu** 是作者和产品负责人，在多伦多从事业务流程和决策自动化方向的产品管理工作。他确定产品方向、定义用户和范围、挑选并核实公开来源、撰写「作者观点」框架、主导并审阅每一处改动，并决定每一次发布。本学院是他的独立作品，与 IBM 无关，也未获 IBM 认可。
 
 - **联系：** [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
-- **引用：** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.3.0). https://github.com/xudaniel/webmethods-bpms-academy
+- **引用：** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.3.1). https://github.com/xudaniel/webmethods-bpms-academy
 
 ## 14. 版本历史
 
 | 版本 | 日期 | 发布内容 |
 | --- | --- | --- |
+| 3.3.1 | 2026-11-30 | 所有页面的声明统一为「个人项目」，并写明与 IBM、Software AG 及 IBM 竞争对手均无关（#131），实战场景页也一并统一；链接审计里两条断掉的备注补全；手机指南的二维码图片加入离线缓存（#126）。 |
 | 3.3.0 | 2026-11-30 | 事实目录：知识库每条事实都有编号、中英文、来源和审阅日期，并在 CI 里复核（`tools/verify_fact_claims.py`）。首页按四个产品排列：浏览器课程 → 闯关和实验 → 实战场景（升级规划和场景）→ 在真引擎上跑。 |
 | 3.2.0 | 2026-11-30 | 实战场景 / Solve real problems（`scenarios.html`）、双语数据、CI 对等检查、正门与运维/开发路线链接。 |
 | 3.1.1 | 2026-11-29 | 知识库的中英文放进同一个文件（`js/knowledge.js`，`{ en, zh }`），由 `tests/check_bilingual_kb.mjs` 检查；CI 还会在没有 IBM 授权的情况下检查 Run it for real 的文件（`tests/run_for_real_verify.py`）（#125）。 |
