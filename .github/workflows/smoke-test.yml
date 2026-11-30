@@ -33,6 +33,8 @@ jobs:
           for f in js/*.js js/zh/*.js sw.js; do node --check "$f"; done
       - name: Check bilingual knowledge base
         run: node tests/check_bilingual_kb.mjs
+      - name: Check bilingual scenario track
+        run: node tests/check_bilingual_scenarios.mjs
       - name: Verify run-for-real track (no entitlement)
         run: python tests/run_for_real_verify.py
       - name: Run the smoke test

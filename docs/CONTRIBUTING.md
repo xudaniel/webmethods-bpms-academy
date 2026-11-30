@@ -43,6 +43,7 @@ Root folder: `webmethods-bpms-academy/`
 - `play.html` — BPMS Quest: a self-contained six-level game course (one file, works offline, EN + 中文)
 - `run.html` — Run it for real: the course page for a real Process Engine (EN + 中文)
 - `upgrade.html` — Upgrade planner, 10.15 → 12.1: countdown, readiness check and steps from official IBM pages only (EN + 中文); data in `js/upgrade-data.js`, rendering in `js/upgrade.js`, page text in `js/zh/upgrade.js`
+- `scenarios.html` — Solve real problems / 实战场景: four cited scenario paths (EN + 中文); data in `js/scenarios-data.js`, rendering in `js/scenarios.js`, page text in `js/zh/scenarios.js`
 - `README.md` — English README
 - `README.zh-CN.md` — Chinese README (中文说明)
 - `CHANGELOG.md` — release history
@@ -95,6 +96,7 @@ Root folder: `webmethods-bpms-academy/`
   - `make_synthetic.py`
 - `tests/`
   - `check_bilingual_kb.mjs` — every knowledge family/topic fact has matching `en`/`zh`
+  - `check_bilingual_scenarios.mjs` — every scenario field has matching `en`/`zh` and IBM (or IBM GitHub) sources
   - `run_for_real_verify.py` — Run-it-for-real file cross-check (no IBM entitlement)
   - `smoke_test.py` — headless browser check of every section
 
@@ -186,6 +188,8 @@ GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on ever
 - [x] Chinese user interface (#68)
 - [x] Module on moving webMethods Business Rules to IBM ODM decision services (knowledge topic)
 - [ ] Agent Scan Lab: adjustable thresholds and CSV export
+
+**Done in v3.2.0:** scenario track *Solve real problems* / 实战场景 (`scenarios.html`), bilingual data, CI parity gate, front-door and role-path links.
 
 **Done in v3.1.1:** the knowledge base keeps English and Chinese together in `js/knowledge.js`, with a CI check; a no-entitlement verify gate for Run it for real (#125).
 

@@ -32,7 +32,8 @@ window.PATHS = {
         { go: "howto", role: "dev", t: "Model, build and switch on", why: "Including the step everyone misses: Execution Enabled." },
         { go: "lab", t: "Hands-on lab", why: "Your first running process in 30 minutes." },
         { go: "trouble", area: "Start and deploy", t: "When it won't start", why: "The flowchart and the usual causes." },
-        { href: "run.html", t: "Run it for real", why: "After the lab: the same ideas on a Process Engine you start yourself." }
+        { href: "run.html", t: "Run it for real", why: "After the lab: the same ideas on a Process Engine you start yourself." },
+        { href: "scenarios.html", t: "Solve real problems", why: "Upgrade, living without MWS, stuck instances, Process Engine performance." }
       ] },
     { id: "analyst", icon: "📐", name: "Business analyst", intro: "You own the rules and the policy. About 20 minutes.",
       steps: [
@@ -46,7 +47,8 @@ window.PATHS = {
         { go: "architecture", t: "Architecture", why: "Engines, databases and where history lives." },
         { go: "howto", role: "ops", t: "Watch, fix and resubmit", why: "Instance states, permissions and a cheat sheet." },
         { go: "knowledge", kb: "history", t: "Execution history and audit", why: "What is logged, and where task history really is." },
-        { go: "trouble", area: "Monitor and operations", t: "Monitor problems", why: "Missing buttons, invisible instances, odd resubmits." }
+        { go: "trouble", area: "Monitor and operations", t: "Monitor problems", why: "Missing buttons, invisible instances, odd resubmits." },
+        { href: "scenarios.html", t: "Solve real problems", why: "Stuck or failed instances, upgrade planning, performance basics." }
       ] },
     { id: "trainer", icon: "🎓", name: "Trainer", intro: "You teach a team or a customer group. About 30 minutes to prepare.",
       steps: [

@@ -43,7 +43,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v3.1.1" not in await page.inner_text("#version"):
+        if "v3.2.0" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -755,7 +755,7 @@ async def main():
         cctx = await browser.new_context(viewport={"width": 390, "height": 844}, locale="zh-CN")
         cp = await cctx.new_page()
         cp.on("pageerror", lambda e: errors.append("zh read: " + str(e)))
-        for pg in ["index.html", "read.html", "brief.html", "kit.html", "play.html", "optimization.html", "run.html"]:
+        for pg in ["index.html", "read.html", "brief.html", "kit.html", "play.html", "optimization.html", "run.html", "upgrade.html", "scenarios.html"]:
             await cp.goto(f"http://127.0.0.1:8765/{pg}")
             await cp.wait_for_timeout(300)
             if await cp.evaluate("document.documentElement.lang") != "en":
@@ -891,14 +891,18 @@ async def main():
         first = await home.evaluate("document.querySelector('#start .card').id")
         if first != "path-card":
             failures.append("start page should open on the role picker")
-        for href in ["read.html", "play.html", "run.html", "upgrade.html", "kit.html", "brief.html", "optimization.html"]:
+        for href in ["read.html", "play.html", "run.html", "upgrade.html", "scenarios.html", "kit.html", "brief.html", "optimization.html"]:
             if await home.locator(f"#entry-branches a[href='{href}']").count() != 1:
                 failures.append(f"entry branches missing {href}")
         if await home.locator("#lab-real a[href='run.html']").count() != 1:
             failures.append("lab should link to run.html")
         await home.click(".role-chip[data-r=dev]")
-        if "Run it for real" not in await home.inner_text("#beginner-path"):
-            failures.append("developer path should end at Run it for real")
+        path_txt = await home.inner_text("#beginner-path")
+        if "Run it for real" not in path_txt or "Solve real problems" not in path_txt:
+            failures.append("developer path should include Run it for real and Solve real problems")
+        await home.click(".role-chip[data-r=ops]")
+        if "Solve real problems" not in await home.inner_text("#beginner-path"):
+            failures.append("operations path should include Solve real problems")
         await home.close()
         for lang, phrase in [("en", "Run it for real"), ("zh", "在真引擎上跑")]:
             rp = await browser.new_page(viewport={"width": 360, "height": 780})
@@ -941,6 +945,41 @@ async def main():
             if await up.evaluate("document.documentElement.scrollWidth") > 360:
                 failures.append(f"upgrade.html ({lang}) scrolls sideways at 360 px")
             await up.close()
+        # Scenario track (v3.2): bilingual Solve real problems / 实战场景
+        for lang, phrase, sc_id in [
+            ("en", "Solve real problems", "stuck-resubmit"),
+            ("zh", "实战场景", "upgrade-1015"),
+        ]:
+            sc = await browser.new_page(viewport={"width": 360, "height": 780})
+            sc.on("pageerror", lambda e: errors.append(f"scenarios.html: {e}"))
+            await sc.goto(f"http://127.0.0.1:8765/scenarios.html?lang={lang}")
+            body = await sc.inner_text("body")
+            if phrase not in body:
+                failures.append(f"scenarios.html ({lang}) missing track title")
+            if await sc.locator("#sc-list .sc-card").count() != 4:
+                failures.append(f"scenarios.html ({lang}) should render four scenarios")
+            if await sc.locator(f"#sc-{sc_id}").count() != 1:
+                failures.append(f"scenarios.html ({lang}) missing #{sc_id}")
+            if await sc.locator("#sc-sources li").count() < 10:
+                failures.append(f"scenarios.html ({lang}) should list cited sources")
+            if "not verified" not in body.lower() and "未核实" not in body:
+                failures.append(f"scenarios.html ({lang}) should mark unverified gaps")
+            hrefs = await sc.eval_on_selector_all(
+                "main a[href^='http']",
+                "els => els.map(e => e.href)",
+            )
+            bad = [
+                h for h in hrefs
+                if not (h.startswith("https://www.ibm.com/") or h.startswith("https://github.com/IBM/"))
+            ]
+            if bad:
+                failures.append(f"scenarios.html ({lang}) non-IBM external links: {bad[:3]}")
+            await sc.locator(f"#sc-{sc_id} .sc-opt").first.click()
+            if await sc.locator(f"#sc-{sc_id} .sc-feedback:not([hidden])").count() < 1:
+                failures.append(f"scenarios.html ({lang}) self-check should respond")
+            if await sc.evaluate("document.documentElement.scrollWidth") > 360:
+                failures.append(f"scenarios.html ({lang}) scrolls sideways at 360 px")
+            await sc.close()
         await browser.close()
     srv.shutdown()
     # Run it for real: no links to documentation hosts that no longer serve webMethods pages
@@ -967,12 +1006,15 @@ async def main():
     for rel in ["docs/FEATURES.md", "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.md", "docs/CONTRIBUTING.zh-CN.md",
                 "docs/SOURCES.md", "docs/SOURCES.zh-CN.md", "docs/RELEASE-NOTES-v3.0.0.md",
                 "examples/run-for-real/README.md", "examples/run-for-real/docker-compose.yml",
-                "examples/run-for-real/scripts/dcc.sh", "run.html", "upgrade.html", "tools/verify_official.py"]:
+                "examples/run-for-real/scripts/dcc.sh", "run.html", "upgrade.html", "scenarios.html",
+                "js/scenarios-data.js", "js/scenarios.js", "js/zh/scenarios.js",
+                "tests/check_bilingual_scenarios.mjs", "tools/verify_official.py"]:
         if not os.path.exists(rel):
             failures.append("missing " + rel)
     sw = open("sw.js", encoding="utf-8").read()
-    if "wm-academy-v3.1.1" not in sw or "run.html" not in sw or "upgrade.html" not in sw or "js/upgrade-data.js" not in sw:
-        failures.append("service worker cache should be v3.1.1 and include run.html and upgrade.html")
+    if ("wm-academy-v3.2.0" not in sw or "run.html" not in sw or "upgrade.html" not in sw
+            or "scenarios.html" not in sw or "js/scenarios-data.js" not in sw):
+        failures.append("service worker cache should be v3.2.0 and include scenarios + upgrade + run")
     link_re = re.compile(r'\]\(([^)]+)\)')
     for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
                 "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",
