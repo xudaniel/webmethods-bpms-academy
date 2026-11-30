@@ -43,7 +43,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v3.1.1" not in await page.inner_text("#version"):
+        if "v3.1.2" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -891,9 +891,21 @@ async def main():
         first = await home.evaluate("document.querySelector('#start .card').id")
         if first != "path-card":
             failures.append("start page should open on the role picker")
-        for href in ["read.html", "play.html", "run.html", "upgrade.html", "kit.html", "brief.html", "optimization.html"]:
+        for href in ["read.html", "play.html", "run.html", "upgrade.html", "kit.html", "brief.html", "optimization.html", "#lab", "#crash"]:
             if await home.locator(f"#entry-branches a[href='{href}']").count() != 1:
                 failures.append(f"entry branches missing {href}")
+        if await home.locator("#entry-branches .tier").count() != 4:
+            failures.append("start page should show four product tiers")
+        for tid in ["tier-course", "tier-practice", "tier-upgrade", "tier-real"]:
+            if await home.locator(f"#{tid}").count() != 1:
+                failures.append(f"missing product tier {tid}")
+        body_start = await home.inner_text("#entry-branches")
+        if "You get:" not in body_start or "You need:" not in body_start:
+            failures.append("product tiers should state what you get and what you need")
+        await home.click("nav button[data-section=knowledge]")
+        if await home.locator("#knowledge [data-fact-id='releases.01']").count() != 1:
+            failures.append("knowledge facts should expose catalog ids")
+        await home.click("nav button[data-section=start]")
         if await home.locator("#lab-real a[href='run.html']").count() != 1:
             failures.append("lab should link to run.html")
         await home.click(".role-chip[data-r=dev]")
@@ -971,8 +983,8 @@ async def main():
         if not os.path.exists(rel):
             failures.append("missing " + rel)
     sw = open("sw.js", encoding="utf-8").read()
-    if "wm-academy-v3.1.1" not in sw or "run.html" not in sw or "upgrade.html" not in sw or "js/upgrade-data.js" not in sw:
-        failures.append("service worker cache should be v3.1.1 and include run.html and upgrade.html")
+    if "wm-academy-v3.1.2" not in sw or "run.html" not in sw or "upgrade.html" not in sw or "js/upgrade-data.js" not in sw:
+        failures.append("service worker cache should be v3.1.2 and include run.html and upgrade.html")
     link_re = re.compile(r'\]\(([^)]+)\)')
     for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
                 "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",

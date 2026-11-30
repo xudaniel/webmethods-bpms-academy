@@ -61,14 +61,46 @@
     </div>
 
     <div class="card" id="entry-branches">
-      <h3 data-i18n="entry.h3">Other ways in</h3>
-      <p data-i18n="entry.p">The role path above is the way through the course. These pages are branches. None of them replaces the path.</p>
+      <h3 data-i18n="entry.h3">Four products in this academy</h3>
+      <p data-i18n="entry.p">The role path above is the way through the course. Below are the four products, in order: browser course → Quest and lab → Upgrade planner → Run it for real. Each line says what you get and what you need.</p>
+      <div class="tier-list">
+        <article class="tier" id="tier-course">
+          <div class="tier-head"><span class="tier-num" data-i18n="tier.1n">Product 1</span><h4 data-i18n="tier.1h">Browser course</h4></div>
+          <p class="tier-get" data-i18n="tier.1g"><strong>You get:</strong> a role path, the cited knowledge base, the 10-minute course and a printable reading version.</p>
+          <p class="tier-need" data-i18n="tier.1d"><strong>You need:</strong> a browser. Nothing to install.</p>
+          <div class="tier-links">
+            <a class="tile" href="#crash"><strong data-i18n="entry.crash">10-minute course</strong><small data-i18n="entry.crashs">Know nothing yet</small></a>
+            <a class="tile" href="read.html"><strong data-i18n="entry.read">Reading version</strong><small data-i18n="entry.reads">One page, printable</small></a>
+          </div>
+        </article>
+        <article class="tier" id="tier-practice">
+          <div class="tier-head"><span class="tier-num" data-i18n="tier.2n">Product 2</span><h4 data-i18n="tier.2h">Quest and lab</h4></div>
+          <p class="tier-get" data-i18n="tier.2g"><strong>You get:</strong> BPMS Quest (six levels, offline) and the 30-minute purchase-approval lab in the browser.</p>
+          <p class="tier-need" data-i18n="tier.2d"><strong>You need:</strong> a browser. No Process Engine yet.</p>
+          <div class="tier-links">
+            <a class="tile" href="play.html"><strong data-i18n="entry.play">BPMS Quest</strong><small data-i18n="entry.plays">A game, six levels</small></a>
+            <a class="tile" href="#lab"><strong data-i18n="entry.lab">30-minute lab</strong><small data-i18n="entry.labs">Still a browser exercise</small></a>
+          </div>
+        </article>
+        <article class="tier" id="tier-upgrade">
+          <div class="tier-head"><span class="tier-num" data-i18n="tier.3n">Product 3</span><h4 data-i18n="tier.3h">Upgrade planner</h4></div>
+          <p class="tier-get" data-i18n="tier.3g"><strong>You get:</strong> a 10.15 → 12.1 readiness check and step list taken only from official IBM pages.</p>
+          <p class="tier-need" data-i18n="tier.3d"><strong>You need:</strong> a browser. Useful before you touch a real estate.</p>
+          <div class="tier-links">
+            <a class="tile" href="upgrade.html"><strong data-i18n="entry.up">Upgrade planner</strong><small data-i18n="entry.ups">10.15 → 12.1, official IBM sources only</small></a>
+          </div>
+        </article>
+        <article class="tier" id="tier-real">
+          <div class="tier-head"><span class="tier-num" data-i18n="tier.4n">Product 4</span><h4 data-i18n="tier.4h">Run it for real</h4></div>
+          <p class="tier-get" data-i18n="tier.4g"><strong>You get:</strong> a cited guide to stand up a minimal IBM webMethods BPM 12.1 Process Engine (MSR, Universal Messaging, PostgreSQL).</p>
+          <p class="tier-need" data-i18n="tier.4d"><strong>You need:</strong> an IBM entitlement, a license file and Docker. After the lab.</p>
+          <div class="tier-links">
+            <a class="tile" href="run.html"><strong data-i18n="entry.run">Run it for real</strong><small data-i18n="entry.runs">A real Process Engine, after the lab</small></a>
+          </div>
+        </article>
+      </div>
+      <p class="tier-also" data-i18n="tier.also">Also:</p>
       <div class="grid">
-        <a class="tile" href="#crash"><strong data-i18n="entry.crash">10-minute course</strong><small data-i18n="entry.crashs">Know nothing yet</small></a>
-        <a class="tile" href="read.html"><strong data-i18n="entry.read">Reading version</strong><small data-i18n="entry.reads">One page, printable</small></a>
-        <a class="tile" href="play.html"><strong data-i18n="entry.play">BPMS Quest</strong><small data-i18n="entry.plays">A game, six levels</small></a>
-        <a class="tile" href="run.html"><strong data-i18n="entry.run">Run it for real</strong><small data-i18n="entry.runs">A real Process Engine, after the lab</small></a>
-        <a class="tile" href="upgrade.html"><strong data-i18n="entry.up">Upgrade planner</strong><small data-i18n="entry.ups">10.15 → 12.1, official IBM sources only</small></a>
         <a class="tile" href="kit.html"><strong data-i18n="entry.kit">Classroom kit</strong><small data-i18n="entry.kits">Teach without laptops</small></a>
         <a class="tile" href="brief.html"><strong data-i18n="entry.brief">Executive briefs</strong><small data-i18n="entry.briefs">One page for a client</small></a>
         <a class="tile" href="optimization.html"><strong data-i18n="entry.opt">Optimization primer</strong><small data-i18n="entry.opts">A side lesson</small></a>
@@ -381,7 +413,7 @@
       <div id="review-body"></div></div>
   </section>
 </main>
-<footer><span data-i18n="f.by">Created by</span> <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.1.1" id="version">v3.1.1</a> · © 2026 · <span data-i18n="f.ind">personal project · not affiliated with IBM or any IBM competitor</span> · <a href="read.html" data-i18n="f.read">reading version</a> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy" data-i18n="f.src">source on GitHub</a></footer>
+<footer><span data-i18n="f.by">Created by</span> <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.1.2" id="version">v3.1.2</a> · © 2026 · <span data-i18n="f.ind">personal project · not affiliated with IBM or any IBM competitor</span> · <a href="read.html" data-i18n="f.read">reading version</a> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy" data-i18n="f.src">source on GitHub</a></footer>
 <script src="js/i18n.js"></script>
 <script src="js/zh/core.js"></script>
 <script src="js/zh/beginner.js"></script>

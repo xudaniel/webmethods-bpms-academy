@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.1.1"><img alt="Release v3.1.1" src="https://img.shields.io/badge/release-v3.1.1-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.1.2"><img alt="Release v3.1.2" src="https://img.shields.io/badge/release-v3.1.2-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -25,17 +25,16 @@
 
 ## Start here
 
-The role path is the way in. Everything else is a branch.
+**Pick your role** first → [Open the course](https://xudaniel.github.io/webmethods-bpms-academy/#start). Then the academy is four products:
 
-1. **Pick your role** and follow the 3–5 steps → [Open the course](https://xudaniel.github.io/webmethods-bpms-academy/#start)
-2. **Read it straight through** → [Reading version](https://xudaniel.github.io/webmethods-bpms-academy/read.html)
-3. **Play one purchase order** → [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html)
-4. **Do the 30-minute lab** (still a browser exercise) → [Lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab)
-5. **Run it for real** on IBM webMethods BPM 12.1 → [Track](https://xudaniel.github.io/webmethods-bpms-academy/run.html) · [files](examples/run-for-real/README.md)
-6. **Plan the move from 10.15 to 12.1**, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
-7. **Teach without laptops** → [Classroom kit](https://xudaniel.github.io/webmethods-bpms-academy/kit.html)
+| # | Product | You get | You need |
+| --- | --- | --- | --- |
+| 1 | **Browser course** | Role path, cited knowledge base, [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash), [reading version](https://xudaniel.github.io/webmethods-bpms-academy/read.html) | A browser |
+| 2 | **Quest and lab** | [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html), [30-minute lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab) | A browser (no engine) |
+| 3 | **Upgrade planner** | [10.15 → 12.1 plan](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html) from official IBM pages only | A browser |
+| 4 | **Run it for real** | [BPM 12.1 Process Engine track](https://xudaniel.github.io/webmethods-bpms-academy/run.html) · [files](examples/run-for-real/README.md) | IBM entitlement, license, Docker |
 
-Also: [executive briefs](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) · [optimization primer](https://xudaniel.github.io/webmethods-bpms-academy/optimization.html)
+Also: [classroom kit](https://xudaniel.github.io/webmethods-bpms-academy/kit.html) · [executive briefs](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) · [optimization primer](https://xudaniel.github.io/webmethods-bpms-academy/optimization.html)
 
 Longer pages, moved out of this file and not cut: [course guide](docs/FEATURES.md) · [contributing](docs/CONTRIBUTING.md) · [sources](docs/SOURCES.md) · [changelog](CHANGELOG.md) · [PRD](docs/PRD.md)
 
@@ -51,7 +50,7 @@ He set the product direction, defined the audiences and scope, chose and checked
 
 ### How to cite
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.1.1) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.1.2) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) gives the same citation in APA and BibTeX. If you reuse or adapt any material, please credit **Daniel Yuanpeng Xu** and link to this repository.
 

@@ -516,6 +516,28 @@ nav .search-btn { z-index: 1; }
 .path-primary { border: 2px solid var(--primary); }
 .path-primary h2 { margin-top: 0; }
 a.tile { display: block; text-decoration: none; color: inherit; }
+
+/* Product tiers on the front door */
+.tier-list { display: grid; gap: .85rem; margin: .8rem 0 1rem; }
+.tier {
+  border: 1px solid var(--border); border-radius: 10px; padding: .85rem 1rem;
+  background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+}
+.tier-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .7rem; margin-bottom: .35rem; }
+.tier-num {
+  font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--primary-dark); background: var(--primary-light); padding: .15rem .45rem; border-radius: 6px;
+}
+.tier h4 { margin: 0; font-size: 1.02rem; }
+.tier-get, .tier-need { margin: .2rem 0; font-size: .92rem; color: var(--muted); }
+.tier-get strong, .tier-need strong { color: var(--text); font-weight: 600; }
+.tier-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem; }
+.tier-links a.tile { flex: 1 1 140px; min-width: 140px; }
+.tier-also { margin-top: .4rem; }
+.kb-fact-id {
+  display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .72rem;
+  color: var(--muted); background: #f2f4f8; padding: .05rem .35rem; border-radius: 4px; margin-right: .25rem;
+}
 .run-page pre { white-space: pre-wrap; overflow-x: auto; background: #f2f4f8; padding: .7rem; border-radius: 8px; }
 .run-page a, .run-page code, .run-page pre, .run-page td { overflow-wrap: anywhere; }
 .run-page .table-wrap { max-width: 100%; }

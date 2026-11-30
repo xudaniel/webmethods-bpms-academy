@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Gate: knowledge-base family/topics are bilingual { en, zh } with matching
- * fact counts, and resolve correctly for both languages. No browser needed.
+ * Gate: knowledge-base family/topics are bilingual, and every fact is a catalog
+ * row { id, en, zh, sources[], reviewed }. No browser needed.
  *
  * Usage: node tests/check_bilingual_kb.mjs
  */
@@ -19,8 +19,9 @@ function fail(msg) {
 
 function loadRaw() {
   const code = fs.readFileSync(path.join(root, "js/knowledge.js"), "utf8");
-  // Stop before localize so we can inspect { en, zh } objects.
-  const cut = code.indexOf("// Resolve { en, zh } fields");
+  const cut = code.indexOf("// Resolve bilingual fields") >= 0
+    ? code.indexOf("// Resolve bilingual fields")
+    : code.indexOf("// Resolve { en, zh } fields");
   if (cut < 0) fail("knowledge.js missing bilingual resolve block");
   const sandbox = {
     window: { LANG: "en", ACADEMY: null },
@@ -63,21 +64,49 @@ if (!raw) {
     if (!isBi(row.name) || !isBi(row.role)) fail(`family[${i}] must be { name:{en,zh}, role:{en,zh} }`);
   });
   if (!Array.isArray(raw.topics) || raw.topics.length < 1) fail("topics missing");
-  const ids = new Set();
+  const topicIds = new Set();
+  const factIds = new Set();
   let facts = 0;
+  const sourceKeys = new Set(Object.keys(raw.sources || {}).map(String));
   raw.topics.forEach((t) => {
     if (!t.id) fail("topic missing id");
-    if (ids.has(t.id)) fail(`duplicate topic id ${t.id}`);
-    ids.add(t.id);
+    if (topicIds.has(t.id)) fail(`duplicate topic id ${t.id}`);
+    topicIds.add(t.id);
+    if (!t.reviewed || !/^\d{4}-\d{2}-\d{2}$/.test(t.reviewed)) fail(`${t.id}: topic reviewed YYYY-MM-DD required`);
     if (!isBi(t.title)) fail(`${t.id}: title must be {en,zh}`);
     if (!isBi(t.summary)) fail(`${t.id}: summary must be {en,zh}`);
     if (!isBi(t.practice)) fail(`${t.id}: practice must be {en,zh}`);
     if (!Array.isArray(t.facts) || t.facts.length < 1) fail(`${t.id}: facts missing`);
+    if (!Array.isArray(t.sources)) fail(`${t.id}: sources must stay a number[]`);
     t.facts.forEach((f, i) => {
-      if (!isBi(f)) fail(`${t.id} fact[${i}] must be {en,zh}`);
+      if (!f || typeof f !== "object") {
+        fail(`${t.id} fact[${i}] must be a catalog object`);
+        return;
+      }
+      if (!f.id || typeof f.id !== "string") fail(`${t.id} fact[${i}] missing id`);
+      if (factIds.has(f.id)) fail(`duplicate fact id ${f.id}`);
+      factIds.add(f.id);
+      if (!isBi(f)) fail(`${f.id}: must include en and zh`);
+      if (!Array.isArray(f.sources)) fail(`${f.id}: sources[] required`);
+      if (t.id !== "checklist" && f.sources.length < 1) fail(`${f.id}: non-synthesis facts need at least one source`);
+      f.sources.forEach((n) => {
+        if (!sourceKeys.has(String(n))) fail(`${f.id}: unknown source ${n}`);
+      });
+      if (!f.reviewed || !/^\d{4}-\d{2}-\d{2}$/.test(f.reviewed)) fail(`${f.id}: reviewed YYYY-MM-DD required`);
+      const urlOk = f.sources.every((n) => {
+        const s = raw.sources[n] || raw.sources[String(n)];
+        return s && /^https:\/\/www\.ibm\.com\//.test(s[1]);
+      });
+      if (f.sources.length && !urlOk && t.id !== "checklist") {
+        // Allow non-ibm only if every URL is still https — but prefer ibm.com for cited facts.
+        const allHttps = f.sources.every((n) => {
+          const s = raw.sources[n] || raw.sources[String(n)];
+          return s && /^https:\/\//.test(s[1]);
+        });
+        if (!allHttps) fail(`${f.id}: source URLs must be https`);
+      }
     });
     facts += t.facts.length;
-    if (!Array.isArray(t.sources)) fail(`${t.id}: sources must stay a number[]`);
   });
   if (raw.topics.length !== 25) fail(`expected 25 topics, got ${raw.topics.length}`);
   if (facts !== 199) fail(`expected 199 facts, got ${facts}`);
@@ -93,9 +122,11 @@ if (!raw) {
 const en = loadResolved("en");
 const zh = loadResolved("zh");
 if (en && zh) {
-  if (typeof en.topics[0].title !== "string") fail("en resolve left bilingual objects");
-  if (en.topics[0].title === zh.topics[0].title) fail("en/zh titles should differ after resolve");
-  if (en.topics[0].facts[0] === zh.topics[0].facts[0]) fail("en/zh facts should differ after resolve");
+  const ef = en.topics[0].facts[0];
+  const zf = zh.topics[0].facts[0];
+  if (!ef || typeof ef !== "object" || !ef.text) fail("en resolve should leave fact objects with .text");
+  if (!zf || ef.text === zf.text) fail("en/zh fact text should differ after resolve");
+  if (!ef.id || !ef.sources || !ef.reviewed) fail("resolved facts must keep id, sources, reviewed");
   if (!Array.isArray(en.family[0]) || en.family[0].length !== 2) fail("family should resolve to [name, role]");
 }
 
@@ -105,5 +136,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `check_bilingual_kb OK: ${raw.topics.length} topics, ${raw.topics.reduce((n, t) => n + t.facts.length, 0)} bilingual facts, ${raw.family.length} family rows.`
+  `check_bilingual_kb OK: ${raw.topics.length} topics, ${raw.topics.reduce((n, t) => n + t.facts.length, 0)} catalogued facts, ${raw.family.length} family rows.`
 );

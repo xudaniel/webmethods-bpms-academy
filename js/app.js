@@ -274,7 +274,14 @@
     $("kb-topics").innerHTML = K.topics.map((t) => `<div class="card kb-topic" id="kb-${t.id}">
       <h3>${esc(t.title)}${t.official ? ` <span class="up-badge">${T("✅ Official IBM sources only", "✅ 只用 IBM 官方来源")}</span>` : ""}</h3><p class="lead">${esc(t.summary)}</p>
       ${t.image ? `<figure class="kb-fig"><img src="${esc(t.image)}" alt="${T("Diagram: ", "示意图：")}${esc(t.title)}" loading="lazy" onerror="this.closest('figure').remove()"></figure>` : ""}
-      <ul class="kb-facts">${t.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      <ul class="kb-facts">${t.facts.map((f) => {
+        const text = typeof f === "string" ? f : f.text;
+        const fid = typeof f === "string" ? "" : f.id;
+        const fsrc = typeof f === "string" ? t.sources : (f.sources || t.sources || []);
+        const freviewed = typeof f === "string" ? t.reviewed : (f.reviewed || t.reviewed);
+        const tip = [fid, freviewed ? T("Reviewed ", "核对于 ") + freviewed : "", fsrc.length ? T("Sources: ", "来源：") + fsrc.join(", ") : ""].filter(Boolean).join(" · ");
+        return `<li data-fact-id="${esc(fid)}" title="${esc(tip)}"><span class="kb-fact-id" aria-hidden="true">${esc(fid)}</span> ${esc(text)}</li>`;
+      }).join("")}</ul>
       <p class="callout"><strong>${T("In practice:", "实践建议：")}</strong> ${esc(t.practice)}</p>
       ${t.sources.length ? `<p class="sources">${T("Sources: ", "来源：")}${srcLinks(t.sources)}</p>` : `<p class="sources">${T("Synthesis of the topics above; author's practitioner view.", "以上主题的归纳；作者的实践观点。")}</p>`}
       ${t.reviewed ? `<p class="kb-reviewed">${T("Last reviewed against its sources: ", "最近一次对照来源核对：")}${new Date(t.reviewed + "T12:00:00").toLocaleDateString(zh ? "zh-CN" : "en-GB", { day: "numeric", month: zh ? "long" : "short", year: "numeric" })}</p>` : ""}
