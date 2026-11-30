@@ -42,6 +42,7 @@ python3 -m http.server 8000
 - `play.html` — BPMS 闯关：独立的六关小游戏课程（单个文件，可离线，中英文）
 - `run.html` — 在真引擎上跑：真正的 Process Engine 这条课程页（中英文）
 - `upgrade.html` — 升级规划，10.15 → 12.1：倒计时、准备度自查和升级步骤，只用 IBM 官方页面（中英文）；数据在 `js/upgrade-data.js`，渲染在 `js/upgrade.js`，页面文字在 `js/zh/upgrade.js`
+- `scenarios.html` — 实战场景 / Solve real problems：四条有出处的场景路径（中英文）；数据在 `js/scenarios-data.js`，渲染在 `js/scenarios.js`，页面文字在 `js/zh/scenarios.js`
 - `README.md` — 英文说明
 - `README.zh-CN.md` — 中文说明（本文件）
 - `CHANGELOG.md` — 版本更新日志
@@ -91,6 +92,7 @@ python3 -m http.server 8000
   - `make_synthetic.py`
 - `tests/`
   - `check_bilingual_kb.mjs` — 知识库中英字段成对、条数一致
+  - `check_bilingual_scenarios.mjs` — 实战场景中英字段成对，出处为 IBM（或 IBM GitHub）
   - `run_for_real_verify.py` — 「在真引擎上跑」文件交叉核对（无需 IBM 授权）
   - `smoke_test.py` — 用无头浏览器检查每个栏目
 
@@ -180,6 +182,8 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 - [x] 网站界面中文版（#68）
 - [x] 从 webMethods Business Rules 迁移到 IBM ODM 决策服务的模块（知识库主题）
 - [ ] 扫描实验室：可调整门槛，可导出 CSV
+
+**v3.2.0 已完成：** 实战场景 / Solve real problems（`scenarios.html`）、双语数据、CI 对等检查、正门与身份路线链接。
 
 **v3.1.1 已完成：** 知识库的中英文放进 `js/knowledge.js` 同一个文件，并有 CI 检查；Run it for real 加了不需要 IBM 授权的校验（#125）。
 

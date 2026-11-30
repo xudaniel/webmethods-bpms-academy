@@ -33,6 +33,7 @@
     "entry.read": "阅读版", "entry.reads": "一页看完，可打印",
     "entry.play": "BPMS 闯关", "entry.plays": "小游戏，六关",
     "entry.run": "在真引擎上跑", "entry.runs": "实验之后，一台真正的 Process Engine", "entry.up": "升级规划", "entry.ups": "10.15 → 12.1，只用 IBM 官方来源",
+    "entry.sc": "实战场景", "entry.scs": "升级、没有 MWS、卡住的实例、性能",
     "entry.kit": "课堂套件", "entry.kits": "不用电脑上课",
     "entry.brief": "高管简报", "entry.briefs": "给客户的一页纸",
     "entry.opt": "优化入门", "entry.opts": "课外的一课",
@@ -90,6 +91,8 @@
     ],
     branches: [
       ["run.html", "在真引擎上跑", "实验之后，一台真正的 Process Engine"],
+      ["scenarios.html", "实战场景", "升级、没有 MWS、卡住的实例、性能"],
+      ["upgrade.html", "升级规划", "10.15 → 12.1，只用官方来源"],
       ["play.html", "BPMS 闯关", "小游戏，不是正门"],
       ["kit.html", "课堂套件", "不用电脑上课"],
       ["brief.html", "高管简报", "给客户的一页纸"],
@@ -153,7 +156,8 @@
           { go: "howto", role: "dev", t: "建模、构建、启用", why: "包括人人都会漏掉的一步：Execution Enabled。" },
           { go: "lab", t: "动手实验", why: "30 分钟跑起你的第一个流程。" },
           { go: "trouble", area: "Start and deploy", t: "流程不启动时", why: "排查流程图和常见原因。" },
-          { href: "run.html", t: "在真引擎上跑", why: "实验之后：同一套概念，落到一台你自己启动的 Process Engine 上。" }
+          { href: "run.html", t: "在真引擎上跑", why: "实验之后：同一套概念，落到一台你自己启动的 Process Engine 上。" },
+          { href: "scenarios.html", t: "实战场景", why: "升级、没有 MWS、卡住的实例、Process Engine 性能。" }
         ] },
       { id: "analyst", icon: "📐", name: "业务分析师", intro: "规则和政策归你管。大约 20 分钟。",
         steps: [
@@ -167,7 +171,8 @@
           { go: "architecture", t: "架构", why: "引擎、数据库，以及历史记录存在哪里。" },
           { go: "howto", role: "ops", t: "监控、修复、重新提交", why: "实例状态、权限和速查卡。" },
           { go: "knowledge", kb: "history", t: "执行历史和审计", why: "记录了什么，任务历史到底在哪。" },
-          { go: "trouble", area: "Monitor and operations", t: "Monitor 的问题", why: "按钮不见、看不到实例、重新提交不正常。" }
+          { go: "trouble", area: "Monitor and operations", t: "Monitor 的问题", why: "按钮不见、看不到实例、重新提交不正常。" },
+          { href: "scenarios.html", t: "实战场景", why: "卡住或失败的实例、升级规划、性能基础。" }
         ] },
       { id: "trainer", icon: "🎓", name: "培训讲师", intro: "你要给团队或客户上课。准备大约 30 分钟。",
         steps: [

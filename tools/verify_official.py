@@ -355,6 +355,46 @@ CHECKS = [
     ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=scenarios-same-installation-directory-hosts-ports-live-database", [
         "Risky; rollback is complicated.",
     ]),
+
+    # ---------------- scenario track: stuck / resubmit (Monitor 12.1) ----------------
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps", [
+        "Only webMethods-executed processes can be resubmitted.",
+        "Resubmit Closest",
+        "Resubmit Earliest",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses", [
+        "Failed (Escalated)",
+        "Suspended",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-working-process-instances-page", [
+        "Navigate > Applications > Monitoring > Business > Process Instances",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-about-process-model-levels", [
+        "1 - None",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=folder-pubmonitorprocessmodelcontrolchangemodelenabled", [
+        "changeModelEnabled",
+    ]),
+
+    # ---------------- scenario track: Process Engine performance / cluster ----------------
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process", [
+        "Optimize Locally",
+        "Volatile Transition Documents",
+        "Volatile Tracking",
+        "per process model",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service", [
+        "quality of service",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-about-process-engine-clustered-operation", [
+        "Process Engine database",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-integration-server-cluster", [
+        "Integration Server cluster",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-external-cluster", [
+        "External Cluster",
+    ]),
 ]
 
 

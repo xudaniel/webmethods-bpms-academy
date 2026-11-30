@@ -8,6 +8,8 @@ window.PHONE = {
   ],
   branches: [
     ["run.html", "Run it for real", "A real Process Engine, after the lab"],
+    ["scenarios.html", "Solve real problems", "Upgrade, without MWS, stuck instances, performance"],
+    ["upgrade.html", "Upgrade planner", "10.15 → 12.1, official sources only"],
     ["play.html", "BPMS Quest", "A game, not the main path"],
     ["kit.html", "Classroom kit", "Teach without laptops"],
     ["brief.html", "Executive briefs", "One page for a client meeting"],

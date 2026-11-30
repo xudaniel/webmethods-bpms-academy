@@ -3,6 +3,19 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.2.0] — 2026-11-30
+
+Scenario track: solve real problems with cited public IBM docs. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- 🧭 **Solve real problems / 实战场景** (`scenarios.html`, EN + 中文): four scenario paths — upgrade 10.15 → 12.1, living without My webMethods Server (only what docs confirm), stuck or failed instances (diagnose and resubmit), and Process Engine performance and scaling basics. Each scenario has a symptom/goal, steps with links to the upgrade planner and knowledge topics, decision points, common mistakes, a short self-check, a Run it for real note (and what that stack does not include), and explicit **not verified** items. Data lives in one bilingual file (`js/scenarios-data.js`).
+- 🧪 **`tests/check_bilingual_scenarios.mjs`**: CI gate for bilingual parity and IBM/GitHub-IBM source URLs on every scenario field.
+- Links from the start-page *Other ways in*, the phone sections menu, and the Process developer and Operations role paths.
+
+### Changed
+- `tools/verify_official.py` covers Monitor resubmit/status pages and Process Engine QoS/cluster sentences used by the scenario track.
+- Service-worker cache and version strings are **v3.2.0** (no git tag required to publish the changelog entry).
+
 ## [3.1.1] — 2026-11-29
 
 One bilingual knowledge base and a check for Run it for real. **Author: Daniel Yuanpeng Xu.**
