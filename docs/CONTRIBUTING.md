@@ -189,7 +189,7 @@ GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on ever
 - [x] Module on moving webMethods Business Rules to IBM ODM decision services (knowledge topic)
 - [ ] Agent Scan Lab: adjustable thresholds and CSV export
 
-**Done in v3.2.0:** scenario track *Solve real problems* / 实战场景 (`scenarios.html`), bilingual data, CI parity gate, front-door and role-path links.
+**Done in v3.2.0:** scenario track *Solve real problems* / 实战场景 (`scenarios.html`), bilingual data, CI parity gate, front-door and role-path links; release docs `docs/PRD-v3.2.0.md`, `docs/PRD-v3.2.0.zh.md`, `docs/RELEASE-NOTES-v3.2.0.md`, `docs/RELEASE-NOTES-v3.2.0.zh.md`.
 
 **Done in v3.1.1:** the knowledge base keeps English and Chinese together in `js/knowledge.js`, with a CI check; a no-entitlement verify gate for Run it for real (#125).
 

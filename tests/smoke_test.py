@@ -1005,6 +1005,8 @@ async def main():
         failures.append("Chinese disclaimer wording changed")
     for rel in ["docs/FEATURES.md", "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.md", "docs/CONTRIBUTING.zh-CN.md",
                 "docs/SOURCES.md", "docs/SOURCES.zh-CN.md", "docs/RELEASE-NOTES-v3.0.0.md",
+                "docs/RELEASE-NOTES-v3.2.0.md", "docs/RELEASE-NOTES-v3.2.0.zh.md",
+                "docs/PRD-v3.2.0.md", "docs/PRD-v3.2.0.zh.md",
                 "examples/run-for-real/README.md", "examples/run-for-real/docker-compose.yml",
                 "examples/run-for-real/scripts/dcc.sh", "run.html", "upgrade.html", "scenarios.html",
                 "js/scenarios-data.js", "js/scenarios.js", "js/zh/scenarios.js",
