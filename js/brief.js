@@ -11,7 +11,7 @@
     problem: "The problem", view: "Author's view", helps: "Where process plus rules help", controls: "Controls that matter", control: "Control",
     askedBy: "Asked for by", evidence: "Evidence the platform produces", dates: "Dates on the horizon", sources: "Sources", practice: "common practice",
     fig: "Where each part runs: Designer, Integration Server (Process Engine, Business Rules), the two databases, and My webMethods Server (Task Engine, Monitor).",
-    foot: "Educational material, not legal, compliance or investment advice. Independent learning resource; not affiliated with or endorsed by IBM. Product names are trademarks of their owners.\n        Full detail: xudaniel.github.io/webmethods-bpms-academy (Controls section)." };
+    foot: "Educational material, not legal, compliance or investment advice. Personal project; not affiliated with or endorsed by IBM, Software AG or any IBM competitor. Product names are trademarks of their owners.\n        Full detail: xudaniel.github.io/webmethods-bpms-academy (Controls section)." };
   const LIFECYCLE = ["webMethods support lifecycle (IBM)", "https://www.ibm.com/support/pages/node/7180543"];
 
   const BRIEFS = {

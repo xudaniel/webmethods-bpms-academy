@@ -3,6 +3,18 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.3.1] — 2026-11-30
+
+Notices and small fixes. **Author: Daniel Yuanpeng Xu.**
+
+### Changed
+- 🏷️ **One notice everywhere** (#131): every page and print byline says "personal project" and that the site is not affiliated with or endorsed by IBM, Software AG or any IBM competitor, in English and 中文. This now also covers the *Solve real problems* page, which was added after #131 was opened.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.3.1**.
+
+### Fixed
+- 📝 `docs/link-audit-2026-11-29.txt`: entries [113] and [118] had notes cut off mid-sentence; they now carry the full notes from the link check (#126).
+- 📱 The phone guide's QR image (`assets/qr-site.png`) is in the offline cache (#126).
+
 ## [3.3.0] — 2026-11-30
 
 A fact catalog, and the academy as four products on the front door. **Author: Daniel Yuanpeng Xu.**

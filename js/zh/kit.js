@@ -6,7 +6,7 @@
     title: "不插电课堂套件：扮演引擎",
     sub: "一张棋盘、几枚硬币和一套卡片，玩一场 40 分钟的桌游。每组分别扮演 Process Engine、规则和经理的收件箱，自己写审计日志，最后和 Monitor 会显示的内容对照。不用电脑，不用许可证。作者 Daniel Yuanpeng Xu。",
     back: "← 返回课程", printBoard: "打印棋盘（A3）", printCards: "打印卡片和表格（A4 / Letter）", printAll: "全部打印",
-    fictional: "所有人物、申请和金额都是虚构的。独立学习资料，与 IBM 无关，也未获 IBM 认可。产品名称归各自所有者所有。",
+    fictional: "所有人物、申请和金额都是虚构的。个人项目，与 IBM、Software AG 及 IBM 的任何竞争对手均无关，也未获其认可。产品名称归各自所有者所有。",
     notes: "主持人说明",
     setupH: "准备（开课前 5 分钟）",
     setup: [

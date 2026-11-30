@@ -8,7 +8,7 @@
     "up.back": "← 回到知识库",
     "up.off.h": "✅ 只用官方来源",
     "up.off.p": "本页每一条事实都来自 IBM 自己公开的文档：IBM Documentation（<code>www.ibm.com/docs</code>）和 IBM Support 页面（<code>www.ibm.com/support</code>）。每一行都链接到它所依据的 IBM 页面。这里没有作者观点，也没有猜测。IBM 公开页面没写的，本页会直说。",
-    "up.off.note": "Daniel Yuanpeng Xu 的独立学习资源。不是 IBM 官方网站，未获 IBM 或 Software AG 背书。请始终以你所用版本和补丁级别对应的 IBM 指南为准，合同问题请向 IBM 确认。",
+    "up.off.note": "Daniel Yuanpeng Xu 的个人项目。不是 IBM 官方网站，与 IBM、Software AG 及 IBM 的任何竞争对手均无隶属关系，也未获其赞助或认可。请始终以你所用版本和补丁级别对应的 IBM 指南为准，合同问题请向 IBM 确认。",
     "up.clock.h": "时间表",
     "up.chk.h": "准备度自查",
     "up.chk.p": "勾选符合你们环境的情况。每勾一项，计划里就多一条待办，并附上说明原因的 IBM 页面。勾选只保存在这个浏览器里。",
