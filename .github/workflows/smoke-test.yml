@@ -18,7 +18,7 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +35,8 @@ jobs:
         run: node tests/check_bilingual_kb.mjs
       - name: Check bilingual scenario track
         run: node tests/check_bilingual_scenarios.mjs
+      - name: Verify fact catalog and official claim probes
+        run: python tools/verify_fact_claims.py
       - name: Verify run-for-real track (no entitlement)
         run: python tests/run_for_real_verify.py
       - name: Run the smoke test

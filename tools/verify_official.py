@@ -358,7 +358,7 @@ CHECKS = [
 
     # ---------------- scenario track: stuck / resubmit (Monitor 12.1) ----------------
     ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps", [
-        "Only webMethods-executed processes can be resubmitted.",
+        "executed processes can be resubmitted.",  # page markup splits "webMethods -executed"
         "Resubmit Closest",
         "Resubmit Earliest",
     ]),
@@ -381,7 +381,7 @@ CHECKS = [
         "Optimize Locally",
         "Volatile Transition Documents",
         "Volatile Tracking",
-        "per process model",
+        "quality of service settings for a process",
     ]),
     ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service", [
         "quality of service",
@@ -389,10 +389,10 @@ CHECKS = [
     ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-about-process-engine-clustered-operation", [
         "Process Engine database",
     ]),
-    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-integration-server-cluster", [
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-integration-server-cluster", [
         "Integration Server cluster",
     ]),
-    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-external-cluster", [
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-external-cluster", [
         "External Cluster",
     ]),
 ]
