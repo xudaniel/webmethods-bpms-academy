@@ -19,7 +19,7 @@ const kbPath = path.join(root, "js/knowledge.js");
 
 function loadRaw() {
   const code = fs.readFileSync(kbPath, "utf8");
-  const cut = code.indexOf("// Resolve { en, zh } fields");
+  const cut = code.indexOf("// Resolve bilingual fields for the active language");
   if (cut < 0) throw new Error("resolve marker missing");
   const sandbox = { window: { LANG: "en", ACADEMY: null }, console, Object, Array, JSON };
   vm.createContext(sandbox);
