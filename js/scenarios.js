@@ -16,6 +16,20 @@
   const cite = (ks) => (ks && ks.length
     ? `<p class="sources">${zh ? "公开来源：" : "Sources: "}${ks.map(link).join(" · ")}</p>`
     : "");
+
+  const KB = window.KNOWLEDGE;
+  const OFFICIAL = /^https:\/\/(www\.ibm\.com\/|github\.com\/IBM\/)/;
+  const factById = new Map();
+  if (KB && KB.topics) KB.topics.forEach((topic) => topic.facts.forEach((f) => factById.set(f.id, f)));
+  const catalogFacts = (ids) => {
+    const found = (ids || []).map((id) => factById.get(id)).filter(Boolean);
+    if (!found.length) return "";
+    return `<ul class="sc-facts">${found.map((f) => {
+      const refs = (f.sources || []).map((n) => KB.sources[n]).filter((s) => s && OFFICIAL.test(s[1]))
+        .map((s) => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`);
+      return `<li>${esc(f.text)}${refs.length ? ` <span class="sources">(${refs.join(" · ")})</span>` : ""}</li>`;
+    }).join("")}</ul>`;
+  };
   const fmt = (iso) => new Date(iso + "T12:00:00").toLocaleDateString(zh ? "zh-CN" : "en-GB", {
     day: "numeric", month: zh ? "long" : "short", year: "numeric"
   });
@@ -46,7 +60,7 @@
       const links = (st.links || []).map((l) =>
         `<a href="${esc(l.href)}">${esc(t(l))}</a>`
       ).join(" · ");
-      return `<li><strong>${esc(t(st.title))}</strong><p>${esc(t(st.body))}</p>${links ? `<p class="sources">${links}</p>` : ""}${cite(st.src)}</li>`;
+      return `<li><strong>${esc(t(st.title))}</strong><p>${esc(t(st.body))}</p>${catalogFacts(st.facts)}${links ? `<p class="sources">${links}</p>` : ""}${cite(st.src)}</li>`;
     }).join("");
     const decisions = (sc.decisions || []).map((d) =>
       `<li><strong>${esc(t(d.q))}</strong><p>${esc(t(d.a))}</p>${cite(d.src)}</li>`
