@@ -49,9 +49,10 @@
           {
             title: { en: "Read the clock", zh: "先看截止日" },
             body: {
-              en: "IBM's lifecycle page lists 10.15 end of support on 31 Oct 2027, with paid extended support after that. BPM 12.1 uses Support Cycle-5 (5+1+3).",
-              zh: "IBM 的生命周期页面写明 10.15 在 2027 年 10 月 31 日支持结束，之后是付费延长支持。BPM 12.1 使用 Support Cycle-5（5+1+3）。"
+              en: "Plan against the IBM lifecycle dates below. BPM 12.1 uses Support Cycle-5 (5+1+3).",
+              zh: "按下面的 IBM 生命周期日期做计划。BPM 12.1 使用 Support Cycle-5（5+1+3）。"
             },
+            facts: ["releases.02"],
             src: ["life"]
           },
           {
@@ -385,9 +386,10 @@
           {
             title: { en: "Key switches", zh: "关键开关" },
             body: {
-              en: "Optimize Locally (default on), Volatile Transition Documents (default on), Volatile Tracking (default off; ignored in a cluster). Logging level also decides what Monitor shows — at 1 - None, no process status.",
-              zh: "Optimize Locally（默认开）、Volatile Transition Documents（默认开）、Volatile Tracking（默认关；集群中忽略）。日志级别也决定 Monitor 显示什么——1 - None 时没有流程状态。"
+              en: "Set these per process model, and check each one in Monitor. The logging level also decides what Monitor shows: at 1 - None, there is no process status.",
+              zh: "这些设置按流程模型分别设定，并在 Monitor 里逐项核对。日志级别也决定 Monitor 显示什么：1 - None 时没有流程状态。"
             },
+            facts: ["engine.05", "engine.06", "engine.07"],
             src: ["qos", "loglvl"]
           },
           {

@@ -3,6 +3,17 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+One fact, one place, for the scenario track. **Author: Daniel Yuanpeng Xu.**
+
+### Changed
+- 📇 **Scenario steps cite catalog facts by id.** *Read the clock* (10.15 end of support) and *Key switches* (Optimize Locally, Volatile Transition Documents, Volatile Tracking) now take their wording from the fact catalog (`releases.02`, `engine.05`–`engine.07`) instead of restating it, so a correction in `js/knowledge.js` reaches the scenario page. Each catalog fact shows only its official IBM sources on that page.
+- `tests/check_bilingual_scenarios.mjs` fails when a scenario references an unknown catalog id, or a catalog fact with no official IBM source.
+
+### Fixed
+- `tests/check_bilingual_scenarios.mjs` and `tools/upgrade_fact_catalog.mjs` looked for a resolve marker in `js/knowledge.js` that no longer exists, so the first stopped with an error and the second could not re-run. Both now use the current marker.
+
 ## [3.3.1] — 2026-11-30
 
 Notices and small fixes. **Author: Daniel Yuanpeng Xu.**
