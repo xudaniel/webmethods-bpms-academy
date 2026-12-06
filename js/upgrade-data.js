@@ -2,43 +2,16 @@
 // (www.ibm.com/docs or www.ibm.com/support) and tools/verify_official.py re-checks the supporting sentence
 // on each page. English and 中文 sit side by side; product names, menu paths and commands stay in English.
 (function () {
-  const I = "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=";
   window.UPGRADE = {
     checked: "2026-11-29",
 
-    // Numbered in this order on the page
-    sources: {
-      life: ["webMethods support lifecycle (IBM Support)", "https://www.ibm.com/support/pages/node/7180543"],
-      bpm121: ["IBM webMethods BPM 12.1 product lifecycle (IBM Support)", "https://www.ibm.com/support/pages/ibm-webmethods-bpm121"],
-      paths: ["Supported Upgrade Paths for IBM Products On Premises (Installer 12.1)", I + "supported-upgrade-paths-products-premises"],
-      covered: ["Upgrades Covered in This Guide (Installer 12.1)", I + "upgrade-upgrades-covered-in-this-guide"],
-      general: ["General Upgrade Procedure Requirements (Installer 12.1)", I + "upgrade-general-procedure-requirements"],
-      prep: ["Preparing, Planning, and Testing (Installer 12.1)", I + "upgrade-preparing-planning-testing"],
-      os: ["Support for Upgrade Across Operating Systems (Installer 12.1)", I + "upgrade-support-across-operating-systems"],
-      dbreq: ["Requirements and Cautions: database components (Installer 12.1)", I + "components-requirements-cautions"],
-      dbprep: ["Prepare Database Components for Migration (Installer 12.1)", I + "components-prepare-database-migration"],
-      dcc: ["Migrate Database Components Using Database Component Configurator (Installer 12.1)", I + "components-migrate-database-using-database-component-configurator"],
-      mwsup: ["Upgrade IBM My webMethods Server (Installer 12.1)", I + "premises-upgrade-my-webmethods-server"],
-      mwsinst: ["Install the New IBM My webMethods Server (Installer 12.1)", I + "server-install-new-my-webmethods"],
-      mwsold: ["Prepare the Old IBM My webMethods Server Installation (Installer 12.1)", I + "server-prepare-old-my-webmethods-installation"],
-      mwslim: ["Limitations when Upgrading to My webMethods Server version 12.1 (Installer 12.1)", I + "mmws-limitations-when-upgrading-my-webmethods-server-version-121"],
-      mwscustom: ["Migrating Custom Applications (Installer 12.1)", I + "server-migrating-custom-applications"],
-      mwsmig: ["Perform a Custom Migration: My webMethods Server (Installer 12.1)", I + "utility-perform-custom-migration"],
-      mwsrun: ["Run the Migration Utility: My webMethods Server (Installer 12.1)", I + "server-run-migration-utility"],
-      mwswhat: ["Instances, Configurations, Data, and Assets that Can be Migrated (Installer 12.1)", I + "mmws-instances-configurations-data-assets-that-can-be-migrated"],
-      mwsinit: ["Initialize an IBM My webMethods Server Instance (Installer 12.1)", I + "upgrade-initialize-my-webmethods-server-instance"],
-      mwsclone: ["Switch from Clone Migrated Database to Live Migrated Database (Installer 12.1)", I + "cmwsu-switch-from-clone-migrated-database-live-migrated-database"],
-      mwscluster: ["Cluster Upgrade Guidelines: My webMethods Server (Installer 12.1)", I + "server-cluster-upgrade-guidelines"],
-      rulesmws: ["Complete the Business Rules Upgrade (Installer 12.1)", I + "server-complete-business-rules-upgrade"],
-      rulescli: ["Upgrade webMethods Business Rules Projects (Installer 12.1)", I + "designer-upgrade-webmethods-business-rules-projects"],
-      projects: ["Migrate Business Process and Business Rule Projects (Installer 12.1)", I + "designer-migrate-business-process-business-rule-projects"],
-      taskapps: ["Migrate Task Application Projects (Installer 12.1)", I + "designer-migrate-task-application-projects"],
-      designer: ["Before Migrating IBM webMethods Designer (Installer 12.1)", I + "designer-before-migrating-webmethods"],
-      bpdone: ["Complete the Business Process Upgrade (Installer 12.1)", I + "designer-complete-business-process-upgrade"],
-      finish: ["Configure Products, Update Host Names, Adjust Assets for Release Changes, Re-enable Auto-Startup (Installer 12.1)", I + "uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup"],
-      optold: ["Prepare the Old Optimize Installation (Installer 12.1)", I + "optimize-prepare-old-installation"],
-      optpw: ["Migrate Password Encryption During Upgrade to Version 12.1: Optimize (Installer 12.1)", I + "optimize-migrate-password-encryption-during-upgrade-version-121"]
-    },
+    // Picked from js/ibm-sources.js (one list of IBM pages); numbered in this order on the page.
+    sources: window.IBM_SOURCES.pick([
+      "life", "bpm121", "paths", "covered", "general", "prep", "os", "dbreq", "dbprep", "dcc", "mwsup",
+      "mwsinst", "mwsold", "mwslim", "mwscustom", "mwsmig", "mwsrun", "mwswhat", "mwsinit", "mwsclone",
+      "mwscluster", "rulesmws", "rulescli", "projects", "taskapps", "designer", "bpdone", "finish", "optold",
+      "optpw"
+    ]),
 
     // ---------- the clock ----------
     countdown: [

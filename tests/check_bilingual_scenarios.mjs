@@ -21,6 +21,7 @@ function isBi(v) {
 function load() {
   const sandbox = { window: {}, console, Object, Array, JSON };
   vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/ibm-sources.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/scenarios-data.js"), "utf8"), sandbox);
   return sandbox.window.SCENARIOS;
 }

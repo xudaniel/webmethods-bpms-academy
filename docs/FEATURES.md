@@ -13,7 +13,7 @@ The short [README](../README.md) links here. Everything below is the previous RE
 - 🛠️ **Fix a problem**: 16 searchable symptoms → [Troubleshooting](https://xudaniel.github.io/webmethods-bpms-academy/#trouble)
 - 🎲 **Teach without laptops**: print a board and cards and play the engine around a table → [Classroom kit](https://xudaniel.github.io/webmethods-bpms-academy/kit.html)
 - 🎮 **Play it**: follow one purchase order through six levels in 15 minutes, earn stars and a certificate → [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html)
-- ⏳ **Plan the upgrade**: 10.15 support ends 31 Oct 2027; a countdown, a readiness check and IBM's upgrade steps, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
+- ⏳ **Plan the upgrade**: 10.15 support ends 31 Oct 2027; a countdown, a readiness check, IBM's upgrade steps and a readiness report to print, save as PDF or email, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
 - 🌐 **Read it in Chinese** → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 
 <details>
@@ -23,7 +23,7 @@ The short [README](../README.md) links here. Everything below is the previous RE
 - 📦 **Follow one story**: Mia's $1,200 laptop request travels through the whole course with Sam (manager), Priya (analyst), Leo (developer) and Omar (operations); each section shows the next moment and where her request is now → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **Know nothing? Take the 10-minute course**: five 2-minute steps (what a BPMS is, who does each step, the IBM webMethods parts, drawing to running, why it matters for AI agents), one picture each, then three quick checks → [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
 - 🧱 **Learn the fundamentals first**: seven 2-minute lessons (process vs instance, who does each step, five BPMN shapes, rules vs process, tasks, the engine and audit trail, drawing to running), each with a picture and one question → [Basics 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
-- ⏳ **Plan the upgrade**: 10.15 support ends 31 Oct 2027; a countdown, a readiness check and IBM's upgrade steps, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
+- ⏳ **Plan the upgrade**: 10.15 support ends 31 Oct 2027; a countdown, a readiness check, IBM's upgrade steps and a readiness report to print, save as PDF or email, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
 - 🌐 **Read it in Chinese**: tap **中文** in the header (or open `?lang=zh`). English is the official language and always opens first; 中文 is one tap away, and your choice is remembered on your device. The whole site is translated: every course section, diagrams, games and quizzes, the reading version and both executive briefs → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 - 🌱 **Understand every word**: tap any underlined term (BPMN, IS, MWS, Hot Deploy…) for a one-line plain-English explanation, and switch on **Beginner mode** to see only the 17 sections you need first → Everywhere
 - 🗺️ **See the whole product in one picture**, from model to audit trail, and tap any box to jump to its guide → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)

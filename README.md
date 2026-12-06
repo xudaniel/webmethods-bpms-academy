@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.3.1"><img alt="Release v3.3.1" src="https://img.shields.io/badge/release-v3.3.1-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.4.0"><img alt="Release v3.4.0" src="https://img.shields.io/badge/release-v3.4.0-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -31,7 +31,7 @@
 | --- | --- | --- | --- |
 | 1 | **Browser course** | Role path, cited knowledge base, [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash), [reading version](https://xudaniel.github.io/webmethods-bpms-academy/read.html) | A browser |
 | 2 | **Quest and lab** | [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html), [30-minute lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab) | A browser (no engine) |
-| 3 | **Solve real problems** | [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html) (10.15 → 12.1, official IBM pages only) · [Scenarios](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html): without MWS, stuck or failed instances, Process Engine performance | A browser, and the facts of your own system |
+| 3 | **Solve real problems** | [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html) (10.15 → 12.1, official IBM pages only, with a readiness report to print or email) · [Scenarios](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html): without MWS, stuck or failed instances, Process Engine performance | A browser, and the facts of your own system |
 | 4 | **Run it for real** | [BPM 12.1 Process Engine track](https://xudaniel.github.io/webmethods-bpms-academy/run.html) · [files](examples/run-for-real/README.md) | IBM entitlement, license, Docker |
 
 Also: [classroom kit](https://xudaniel.github.io/webmethods-bpms-academy/kit.html) · [executive briefs](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) · [optimization primer](https://xudaniel.github.io/webmethods-bpms-academy/optimization.html)
@@ -50,7 +50,7 @@ He set the product direction, defined the audiences and scope, chose and checked
 
 ### How to cite
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.3.1) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.4.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) gives the same citation in APA and BibTeX. If you reuse or adapt any material, please credit **Daniel Yuanpeng Xu** and link to this repository.
 
@@ -58,7 +58,7 @@ GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) g
 
 **Created and maintained by [Daniel Yuanpeng Xu](https://github.com/Xudaniel)** · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-© 2026 Daniel Yuanpeng Xu. All rights reserved. No open-source license has been chosen yet, so default copyright applies. To reuse the material, open an issue, and always credit Daniel Yuanpeng Xu.
+© 2026 Daniel Yuanpeng Xu. **Content** (text, facts, diagrams, quizzes, docs) is licensed under [CC BY 4.0](LICENSE-CONTENT.md): reuse and adapt it for any purpose, including customer meetings and training, as long as you credit Daniel Yuanpeng Xu. **Code** is under the [MIT License](LICENSE). Sentences quoted from IBM documentation and IBM product names belong to IBM and are not covered.
 
 <details>
 <summary>Section links from earlier versions of this README</summary>

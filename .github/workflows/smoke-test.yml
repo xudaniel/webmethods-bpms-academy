@@ -35,6 +35,8 @@ jobs:
         run: node tests/check_bilingual_kb.mjs
       - name: Check bilingual scenario track
         run: node tests/check_bilingual_scenarios.mjs
+      - name: Check one list of IBM sources
+        run: node tests/check_sources.mjs
       - name: Verify fact catalog and official claim probes
         run: python tools/verify_fact_claims.py
       - name: Verify run-for-real track (no entitlement)

@@ -572,3 +572,26 @@ a.tile { display: block; text-decoration: none; color: inherit; }
   .upgrade-page header { background: none; color: #000; }
   .upgrade-page header a { display: none; }
 }
+
+/* v3.4: last-verified stamp, readiness report (upgrade.html) */
+.verified-stamp { border-left: 3px solid var(--success); padding-left: .6rem; }
+.up-name { display: block; margin: 1rem 0 .4rem; }
+.up-name span { display: block; font-size: .9rem; color: var(--muted); margin-bottom: .25rem; }
+.up-name input { width: 100%; max-width: 28rem; padding: .55rem .65rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.up-report { max-width: 860px; margin: 1rem auto; border: 2px solid var(--primary); }
+.up-report-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: .8rem; }
+.up-report-bar strong { flex: 1 1 100%; }
+#up-report-body h2 { margin-top: 0; }
+#up-report-body h3 { margin: 1rem 0 .3rem; font-size: 1rem; color: var(--primary-dark); }
+#up-report-body p, #up-report-body li { overflow-wrap: anywhere; }
+#up-report-body .rp-boxes { list-style: none; padding-left: 0; }
+#up-report-body .rp-ref { color: var(--muted); font-size: .85rem; }
+#up-report-body .rp-src { font-size: .85rem; }
+#up-report-body .rp-foot { font-size: .8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: .5rem; }
+@media print {
+  body.print-report > *:not(#up-report) { display: none !important; }
+  body.print-report #up-report { display: block !important; border: 0; box-shadow: none; margin: 0; max-width: none; }
+  body.print-report .up-report-bar { display: none !important; }
+  body.print-report #up-report-body a { color: #000; text-decoration: none; }
+  body.print-report #up-report-body li { break-inside: avoid; }
+}

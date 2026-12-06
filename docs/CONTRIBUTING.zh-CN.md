@@ -43,6 +43,9 @@ python3 -m http.server 8000
 - `run.html` — 在真引擎上跑：真正的 Process Engine 这条课程页（中英文）
 - `upgrade.html` — 升级规划，10.15 → 12.1：倒计时、准备度自查和升级步骤，只用 IBM 官方页面（中英文）；数据在 `js/upgrade-data.js`，渲染在 `js/upgrade.js`，页面文字在 `js/zh/upgrade.js`
 - `scenarios.html` — 实战场景 / Solve real problems：四条有出处的场景路径（中英文）；数据在 `js/scenarios-data.js`，渲染在 `js/scenarios.js`，页面文字在 `js/zh/scenarios.js`
+- `js/ibm-sources.js` — 升级规划和实战场景引用的 IBM 页面统一清单；`js/upgrade-data.js` 和 `js/scenarios-data.js` 按键名从中挑选，自己不写网址
+- `js/verified.js` — 「最近一次对照 IBM 官方页面核对」日期；由 `python3 tools/verify_fact_claims.py --stamp` 写入，不要手改
+- `LICENSE`（MIT，代码）和 `LICENSE-CONTENT.md`（CC BY 4.0，内容）
 - `README.md` — 英文说明
 - `README.zh-CN.md` — 中文说明（本文件）
 - `CHANGELOG.md` — 版本更新日志
@@ -93,6 +96,7 @@ python3 -m http.server 8000
 - `tests/`
   - `check_bilingual_kb.mjs` — 知识库中英字段成对、条数一致
   - `check_bilingual_scenarios.mjs` — 实战场景中英字段成对，出处为 IBM（或 IBM GitHub）
+  - `check_sources.mjs` — 统一的 IBM 来源清单：同一网址不重复声明；升级规划和实战场景不在 `js/ibm-sources.js` 之外声明网址；知识库没有完全重复的来源
   - `run_for_real_verify.py` — 「在真引擎上跑」文件交叉核对（无需 IBM 授权）
   - `smoke_test.py` — 用无头浏览器检查每个栏目
 
@@ -150,6 +154,7 @@ python3 -m http.server 8000
 pip install playwright
 playwright install chromium
 node tests/check_bilingual_kb.mjs
+node tests/check_sources.mjs
 python3 tools/verify_fact_claims.py
 python3 tests/run_for_real_verify.py
 python3 tests/smoke_test.py
@@ -183,6 +188,10 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 - [x] 网站界面中文版（#68）
 - [x] 从 webMethods Business Rules 迁移到 IBM ODM 决策服务的模块（知识库主题）
 - [ ] 扫描实验室：可调整门槛，可导出 CSV
+
+**每次发布前：** 运行 `python3 tools/verify_fact_claims.py --stamp`。引用的 IBM 原文全部找到时，它会把当天日期和数量写进 `js/verified.js`，升级规划、实战场景和知识库会显示出来。两次发布之间，`.github/workflows/ibm-check.yml` 每周一自动复核一次；有原文找不到就开一个带 `ibm-docs-drift` 标签的 issue，复核重新通过后自动关闭。
+
+**v3.4.0 已完成：** 统一的 IBM 来源清单（`js/ibm-sources.js`、`tests/check_sources.mjs`）；每周 IBM 文档复核；「最近一次核对」日期；升级规划的准备度报告（打印、PDF、Markdown）；内容采用 CC BY 4.0、代码采用 MIT；实战场景的步骤按编号引用事实目录（#136）。
 
 **v3.3.0 已完成：** 知识库事实改成目录（`id`、`en`、`zh`、`sources`、`reviewed`），由 `tools/verify_fact_claims.py` 复核；首页按四个产品排列，升级规划和场景合成「实战场景」一档。
 
