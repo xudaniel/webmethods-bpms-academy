@@ -21,6 +21,7 @@
     <h2 data-i18n="up.off.h">✅ Official sources only</h2>
     <p data-i18n="up.off.p">Every fact on this page comes from IBM's own public documentation: IBM Documentation (<code>www.ibm.com/docs</code>) and IBM Support pages (<code>www.ibm.com/support</code>). Each line links to the IBM page it was read from. Nothing here is the author's opinion or a guess. Where IBM's public pages say nothing, this page says so.</p>
     <p class="sources" id="up-checked"></p>
+    <p class="sources" data-verified="plain"></p>
     <p class="callout" data-i18n="up.off.note">Personal project by Daniel Yuanpeng Xu. Not an official IBM site, and not affiliated with, sponsored or endorsed by IBM, Software AG or any IBM competitor. Always follow the IBM guide for your exact release and fix level, and confirm contract questions with IBM.</p>
   </article>
 
@@ -38,7 +39,9 @@
     <h3 data-i18n="up.plan.h">Your plan</h3>
     <p id="up-plan-empty" class="sources" data-i18n="up.plan.empty">Nothing ticked yet. The steps below apply to every upgrade.</p>
     <ol id="up-plan" class="howto-steps"></ol>
-    <p><button class="btn secondary" type="button" id="up-print" data-i18n="up.print">🖨 Print this plan</button> <button class="btn secondary" type="button" id="up-reset" data-i18n="up.reset">Clear ticks</button></p>
+    <label class="up-name"><span data-i18n="up.name">Name for this plan (optional, for example a team or system; stays in this browser)</span><input type="text" id="up-name" maxlength="120" autocomplete="off"></label>
+    <p><button class="btn" type="button" id="up-print" data-i18n="up.print">📄 Readiness report</button> <button class="btn secondary" type="button" id="up-reset" data-i18n="up.reset">Clear ticks</button></p>
+    <p class="sources" data-i18n="up.print.p">The report puts your answers, your to-dos, the step progress, the questions to ask IBM and every IBM source in one document. Print it, save it as a PDF, or download it as a Markdown file to email.</p>
   </article>
 
   <article class="card" id="steps">
@@ -59,10 +62,21 @@
     <p class="sources" data-i18n="up.src.more">More cited detail in the knowledge base: <a href="index.html#kb-upgrade">Upgrading from 10.15</a> · <a href="index.html#kb-bpm-1015-to-121">What changes for BPM from 10.15 to 12.1</a> · <a href="run.html">Run it for real</a></p>
   </article>
 </main>
-<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.3.1" id="version">v3.3.1</a> · © 2026 · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<section class="card up-report" id="up-report" hidden aria-labelledby="up-report-h">
+  <div class="up-report-bar">
+    <strong id="up-report-h" data-i18n="up.rep.h">Your readiness report</strong>
+    <button class="btn" type="button" id="up-report-print" data-i18n="up.rep.print">🖨 Print or save as PDF</button>
+    <button class="btn secondary" type="button" id="up-report-md" data-i18n="up.rep.md">⬇ Download (.md)</button>
+    <button class="btn secondary" type="button" id="up-report-close" data-i18n="up.rep.close">Close</button>
+  </div>
+  <div id="up-report-body"></div>
+</section>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.4.0" id="version">v3.4.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
 <script src="js/i18n.js"></script>
 <script src="js/zh/upgrade.js"></script>
 <script>I18N.page();</script>
+<script src="js/verified.js"></script>
+<script src="js/ibm-sources.js"></script>
 <script src="js/upgrade-data.js"></script>
 <script src="js/upgrade.js"></script>
 <script src="js/mobile.js"></script>

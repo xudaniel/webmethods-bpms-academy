@@ -9,13 +9,16 @@ Usage:
     python3 tools/verify_fact_claims.py              # catalog + official probes
     python3 tools/verify_fact_claims.py --urls         # also GET each cited URL
     python3 tools/verify_fact_claims.py --list-facts   # print fact ids
+    python3 tools/verify_fact_claims.py --stamp        # on success, write js/verified.js (the date shown on pages)
 
 Needs network for probes and --urls. Exit 0 only when every step passes.
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -67,6 +70,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--urls", action="store_true", help="GET every unique fact source URL")
     ap.add_argument("--list-facts", action="store_true", help="print fact ids and exit")
+    ap.add_argument("--stamp", action="store_true", help="on success, write js/verified.js with today's date and counts")
     args = ap.parse_args()
 
     facts = export_facts()
@@ -97,8 +101,9 @@ def main() -> int:
                 failures.append(f"{f['id']}: missing URL for source {s['n']}")
 
     print("→ official claim probes (verify_official.py)")
-    r = run(["python3", "tools/verify_official.py"])
+    r = run([sys.executable, "tools/verify_official.py"])
     sys.stdout.write(r.stdout)
+    probe = re.search(r"(\d+)/(\d+) sentences found on (\d+) official IBM pages", r.stdout)
     if r.returncode != 0:
         sys.stderr.write(r.stderr)
         failures.append("verify_official.py failed — a cited sentence is missing from an IBM page")
@@ -123,8 +128,26 @@ def main() -> int:
         for f in failures:
             print(" -", f)
         return 1
+    if args.stamp:
+        if not probe:
+            print("verify_fact_claims: could not read the probe summary; js/verified.js not written.")
+            return 1
+        write_stamp(int(probe.group(1)), int(probe.group(3)), len(facts))
     print("verify_fact_claims OK.")
     return 0
+
+
+def write_stamp(sentences: int, pages: int, facts: int) -> None:
+    """Write js/verified.js: the date and counts of the last full pass, shown on the planner, scenarios and KB."""
+    today = datetime.date.today().isoformat()
+    data = json.dumps({"date": today, "sentences": sentences, "pages": pages, "facts": facts})
+    path = ROOT / "js" / "verified.js"
+    code = path.read_text(encoding="utf-8")
+    code, n = re.subn(r"window\.VERIFIED = \{[^\n]*\};", "window.VERIFIED = " + data + ";", code, count=1)
+    if n != 1:
+        raise SystemExit("js/verified.js: could not find the window.VERIFIED line")
+    path.write_text(code, encoding="utf-8")
+    print(f"Wrote js/verified.js: {today}, {sentences} sentences on {pages} IBM pages, {facts} facts.")
 
 
 if __name__ == "__main__":

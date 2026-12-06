@@ -21,11 +21,39 @@ function isBi(v) {
 function load() {
   const sandbox = { window: {}, console, Object, Array, JSON };
   vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/ibm-sources.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/scenarios-data.js"), "utf8"), sandbox);
   return sandbox.window.SCENARIOS;
 }
 
+const OFFICIAL = /^https:\/\/(www\.ibm\.com\/|github\.com\/IBM\/)/;
+
+function loadCatalog() {
+  const code = fs.readFileSync(path.join(root, "js/knowledge.js"), "utf8");
+  const cut = code.indexOf("// Resolve bilingual fields for the active language");
+  if (cut < 0) throw new Error("knowledge.js resolve marker missing");
+  const sandbox = { window: { LANG: "en", ACADEMY: null }, console, Object, Array, JSON };
+  vm.createContext(sandbox);
+  vm.runInContext(code.slice(0, cut), sandbox);
+  const K = sandbox.window.KNOWLEDGE;
+  const facts = new Map();
+  (K.topics || []).forEach((t) => (t.facts || []).forEach((f) => facts.set(f.id, f)));
+  return { facts, sources: K.sources };
+}
+
 const S = load();
+const catalog = loadCatalog();
+const checkFactRefs = (where, refs) => {
+  (refs || []).forEach((id) => {
+    const f = catalog.facts.get(id);
+    if (!f) {
+      fail(`${where} unknown catalog fact ${id}`);
+      return;
+    }
+    const official = (f.sources || []).map((n) => catalog.sources[n]).filter((s) => s && OFFICIAL.test(s[1]));
+    if (!official.length) fail(`${where} catalog fact ${id} has no official IBM source to show`);
+  });
+};
 if (!S) {
   fail("SCENARIOS did not load");
 } else {
@@ -62,6 +90,7 @@ if (!S) {
       (st.src || []).forEach((k) => {
         if (!S.sources[k]) fail(`${sc.id} step[${i}] unknown source key ${k}`);
       });
+      checkFactRefs(`${sc.id} step[${i}]`, st.facts);
       (st.links || []).forEach((l, j) => {
         if (!l.href || !isBi({ en: l.en, zh: l.zh })) fail(`${sc.id} step[${i}] link[${j}] must be bilingual with href`);
       });

@@ -3,12 +3,15 @@ message: "If you use or adapt this material, please cite it and credit the autho
 title: "IBM webMethods BPMS Academy"
 abstract: "Independent, mobile-first course and cited knowledge base on IBM webMethods BPMS for beginners, customers and everyday users. Not affiliated with or endorsed by IBM."
 type: software
+license:
+  - "CC-BY-4.0"
+  - "MIT"
 authors:
   - family-names: "Xu"
     given-names: "Daniel Yuanpeng"
     alias: "Xudaniel"
-version: "3.3.1"
-date-released: "2026-11-29"
+version: "3.4.0"
+date-released: "2026-12-06"
 url: "https://xudaniel.github.io/webmethods-bpms-academy/"
 repository-code: "https://github.com/xudaniel/webmethods-bpms-academy"
 keywords:

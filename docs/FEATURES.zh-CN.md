@@ -13,7 +13,7 @@
 - 🛠️ **排查问题**：16 个可搜索的症状 → [故障排查](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#trouble)
 - 🎲 **不用电脑上课**：打印棋盘和卡片，围着桌子扮演引擎 → [课堂套件](https://xudaniel.github.io/webmethods-bpms-academy/kit.html?lang=zh)
 - 🎮 **边玩边学**：15 分钟跟一张采购单闯六关，拿星星和证书 → [BPMS 闯关](https://xudaniel.github.io/webmethods-bpms-academy/play.html?lang=zh)
-- ⏳ **规划升级**：10.15 的支持在 2027 年 10 月 31 日结束；倒计时、准备度自查和 IBM 的升级步骤，只用 IBM 官方来源 → [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)
+- ⏳ **规划升级**：10.15 的支持在 2027 年 10 月 31 日结束；倒计时、准备度自查、IBM 的升级步骤，以及可打印、另存为 PDF 或用邮件发送的准备度报告，只用 IBM 官方来源 → [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)
 
 <details>
 <summary><b>全部功能（20 项）</b></summary>

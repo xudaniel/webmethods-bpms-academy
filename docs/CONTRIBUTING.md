@@ -44,6 +44,9 @@ Root folder: `webmethods-bpms-academy/`
 - `run.html` — Run it for real: the course page for a real Process Engine (EN + 中文)
 - `upgrade.html` — Upgrade planner, 10.15 → 12.1: countdown, readiness check and steps from official IBM pages only (EN + 中文); data in `js/upgrade-data.js`, rendering in `js/upgrade.js`, page text in `js/zh/upgrade.js`
 - `scenarios.html` — Solve real problems / 实战场景: four cited scenario paths (EN + 中文); data in `js/scenarios-data.js`, rendering in `js/scenarios.js`, page text in `js/zh/scenarios.js`
+- `js/ibm-sources.js` — one list of the IBM pages that the planner and scenarios cite; `js/upgrade-data.js` and `js/scenarios-data.js` pick from it by key and declare no URLs of their own
+- `js/verified.js` — the *Last checked against IBM's pages* stamp; written by `python3 tools/verify_fact_claims.py --stamp`, never by hand
+- `LICENSE` (MIT, code) and `LICENSE-CONTENT.md` (CC BY 4.0, content)
 - `README.md` — English README
 - `README.zh-CN.md` — Chinese README (中文说明)
 - `CHANGELOG.md` — release history
@@ -97,6 +100,7 @@ Root folder: `webmethods-bpms-academy/`
 - `tests/`
   - `check_bilingual_kb.mjs` — every knowledge family/topic fact has matching `en`/`zh`
   - `check_bilingual_scenarios.mjs` — every scenario field has matching `en`/`zh` and IBM (or IBM GitHub) sources
+  - `check_sources.mjs` — one list of IBM sources: no URL declared twice, no URL declared outside `js/ibm-sources.js` by the planner or scenarios, no exact duplicate in the knowledge base
   - `run_for_real_verify.py` — Run-it-for-real file cross-check (no IBM entitlement)
   - `smoke_test.py` — headless browser check of every section
 
@@ -154,6 +158,7 @@ Rules for content: cite a public source for every factual claim, keep dates abso
 pip install playwright
 playwright install chromium
 node tests/check_bilingual_kb.mjs
+node tests/check_sources.mjs
 python3 tools/verify_fact_claims.py
 python3 tests/run_for_real_verify.py
 python3 tests/smoke_test.py
@@ -189,6 +194,10 @@ GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on ever
 - [x] Chinese user interface (#68)
 - [x] Module on moving webMethods Business Rules to IBM ODM decision services (knowledge topic)
 - [ ] Agent Scan Lab: adjustable thresholds and CSV export
+
+**Before each release:** run `python3 tools/verify_fact_claims.py --stamp`. When every quoted IBM sentence is found, it writes today's date and counts to `js/verified.js`, which the planner, scenarios and knowledge base show. Between releases, `.github/workflows/ibm-check.yml` repeats the check every Monday and opens an issue labelled `ibm-docs-drift` when a sentence is missing (and closes it when the check passes again).
+
+**Done in v3.4.0:** one list of IBM sources (`js/ibm-sources.js`, `tests/check_sources.mjs`); a weekly IBM docs check; the *Last checked* stamp; the upgrade planner's readiness report (print, PDF, Markdown); content under CC BY 4.0 and code under MIT; scenario steps cite catalog facts by id (#136).
 
 **Done in v3.3.0:** knowledge facts are a catalog (`id`, `en`, `zh`, `sources`, `reviewed`) re-checked by `tools/verify_fact_claims.py`; the front door shows four products, with Upgrade planner and scenarios together as *Solve real problems*.
 

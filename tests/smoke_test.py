@@ -25,6 +25,8 @@ async def home_kb_check(browser):
     await pg.goto("http://127.0.0.1:8765/index.html#knowledge")
     ok = await pg.locator("#kb-upgrade-cta a[href='upgrade.html']").count() == 1
     ok = ok and await pg.locator("#kb-topics .kb-topic .up-badge").count() >= 4
+    # v3.4: last-checked stamp in the knowledge base
+    ok = ok and "Last checked against IBM's pages" in await pg.inner_text("#knowledge [data-verified]")
     await pg.close()
     return ok
 
@@ -43,7 +45,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v3.3.1" not in await page.inner_text("#version"):
+        if "v3.4.0" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -935,7 +937,7 @@ async def main():
         if await home_kb_check(browser) is False:
             failures.append("knowledge base should link to the upgrade planner and badge official topics")
         for lang, phrase in [("en", "Official sources only"), ("zh", "只用官方来源")]:
-            up = await browser.new_page(viewport={"width": 360, "height": 780})
+            up = await browser.new_page(viewport={"width": 360, "height": 780}, accept_downloads=True)
             up.on("pageerror", lambda e: errors.append(f"upgrade.html: {e}"))
             await up.goto(f"http://127.0.0.1:8765/upgrade.html?lang={lang}")
             body = await up.inner_text("body")
@@ -954,6 +956,28 @@ async def main():
             bad = [h for h in hrefs if not h.startswith("https://www.ibm.com/")]
             if bad:
                 failures.append(f"upgrade.html ({lang}) links outside www.ibm.com: {bad[:3]}")
+            stamp = {"en": "Last checked against IBM's pages", "zh": "最近一次对照 IBM 官方页面核对"}[lang]
+            if stamp not in await up.inner_text("[data-verified]"):
+                failures.append(f"upgrade.html ({lang}) should show the last-checked stamp")
+            # v3.4: readiness report lists the ticked to-do and its IBM sources; downloads as Markdown
+            await up.fill("#up-name", "Smoke test estate")
+            await up.click("#up-print")
+            rep = up.locator("#up-report")
+            if not await rep.is_visible():
+                failures.append(f"upgrade.html ({lang}) readiness report should open")
+            else:
+                rtext = await rep.inner_text()
+                if "Smoke test estate" not in rtext or await rep.locator("#up-report-body .rp-src li").count() < 3:
+                    failures.append(f"upgrade.html ({lang}) readiness report should carry the plan name and numbered IBM sources")
+                if await rep.locator("#up-report-body a[href^='http']:not([href^='https://www.ibm.com/'])").count():
+                    failures.append(f"upgrade.html ({lang}) readiness report should cite only www.ibm.com")
+                async with up.expect_download() as dl_info:
+                    await up.click("#up-report-md")
+                dl = await dl_info.value
+                md = open(await dl.path(), encoding="utf-8").read()
+                title = {"en": "# Readiness report", "zh": "# 升级准备度报告"}[lang]
+                if not md.startswith(title) or "[x]" not in md or "https://www.ibm.com/" not in md:
+                    failures.append(f"upgrade.html ({lang}) Markdown report should have the title, the ticked answer and IBM links")
             if await up.evaluate("document.documentElement.scrollWidth") > 360:
                 failures.append(f"upgrade.html ({lang}) scrolls sideways at 360 px")
             await up.close()
@@ -974,6 +998,9 @@ async def main():
                 failures.append(f"scenarios.html ({lang}) missing #{sc_id}")
             if await sc.locator("#sc-sources li").count() < 10:
                 failures.append(f"scenarios.html ({lang}) should list cited sources")
+            stamp = {"en": "Last checked against IBM's pages", "zh": "最近一次对照 IBM 官方页面核对"}[lang]
+            if stamp not in await sc.inner_text("[data-verified]"):
+                failures.append(f"scenarios.html ({lang}) should show the last-checked stamp")
             if "not verified" not in body.lower() and "未核实" not in body:
                 failures.append(f"scenarios.html ({lang}) should mark unverified gaps")
             hrefs = await sc.eval_on_selector_all(
@@ -1022,13 +1049,16 @@ async def main():
                 "examples/run-for-real/README.md", "examples/run-for-real/docker-compose.yml",
                 "examples/run-for-real/scripts/dcc.sh", "run.html", "upgrade.html", "scenarios.html",
                 "js/scenarios-data.js", "js/scenarios.js", "js/zh/scenarios.js",
-                "tests/check_bilingual_scenarios.mjs", "tools/verify_official.py"]:
+                "tests/check_bilingual_scenarios.mjs", "tools/verify_official.py",
+                "LICENSE", "LICENSE-CONTENT.md", "js/ibm-sources.js", "js/verified.js",
+                "tests/check_sources.mjs", ".github/workflows/ibm-check.yml"]:
         if not os.path.exists(rel):
             failures.append("missing " + rel)
     sw = open("sw.js", encoding="utf-8").read()
-    if ("wm-academy-v3.3.1" not in sw or "run.html" not in sw or "upgrade.html" not in sw
-            or "scenarios.html" not in sw or "js/scenarios-data.js" not in sw):
-        failures.append("service worker cache should be v3.3.1 and include scenarios + upgrade + run")
+    if ("wm-academy-v3.4.0" not in sw or "run.html" not in sw or "upgrade.html" not in sw
+            or "scenarios.html" not in sw or "js/scenarios-data.js" not in sw
+            or "js/ibm-sources.js" not in sw or "js/verified.js" not in sw):
+        failures.append("service worker cache should be v3.4.0 and include scenarios + upgrade + run")
     link_re = re.compile(r'\]\(([^)]+)\)')
     for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
                 "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",

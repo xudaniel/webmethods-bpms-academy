@@ -3,6 +3,27 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.4.0] — 2026-12-06
+
+Stays true, gets used: the official-sources promise is now checked every week, and the upgrade planner gives you something to take into a meeting. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- 📄 **Readiness report** in the upgrade planner (`upgrade.html`, EN + 中文). One document with your answers to the 12 readiness questions, the cited to-dos they create, progress on the 15 upgrade steps, the questions IBM's public pages do not answer, and every IBM source it cites, numbered. Print it, save it as a PDF (only the report prints), or download it as Markdown to email. An optional plan name (for example a team or system) and all ticks stay in the browser.
+- 🔁 **Weekly IBM docs check** (`.github/workflows/ibm-check.yml`). Every Monday GitHub Actions runs `tools/verify_fact_claims.py`, which opens each official IBM page and looks for every quoted sentence. If one is missing it opens an issue labelled `ibm-docs-drift` (or comments on the open one) with the log, and it closes that issue when the check passes again.
+- 🗓 **"Last checked against IBM's pages" stamp** on the upgrade planner, the scenarios and the knowledge base, in both languages, with the number of quoted sentences and IBM pages. `python3 tools/verify_fact_claims.py --stamp` writes it to `js/verified.js` after a full pass; run it before each release. On 6 Dec 2026: **168 of 168 sentences found on 97 official IBM pages**, 199 facts.
+- 📚 **One list of IBM sources** (`js/ibm-sources.js`): the planner and the scenarios pick their 44 IBM pages from it by key instead of each keeping its own copy (3 pages were listed in both). `tests/check_sources.mjs`, now in CI, fails when a URL is declared twice, a data file declares its own URL, a key is unused, or the knowledge base lists the same page twice under the same title.
+- ⚖️ **Open licence.** Content (text, facts, diagrams, quizzes, docs) is under **CC BY 4.0** (`LICENSE-CONTENT.md`, EN + 中文): reuse and adapt it for any purpose, including customer meetings and training, with credit to Daniel Yuanpeng Xu. Code is under the **MIT License** (`LICENSE`). IBM's quoted sentences and product names are not covered. Footers, both READMEs, `CITATION.cff` and the PRD say so; the PRD's open licence question is closed.
+
+### Changed
+- The planner's header line now says how many IBM pages it was written from; the new stamp gives the date of the last check.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.4.0**; the offline cache adds `js/ibm-sources.js` and `js/verified.js`.
+- 📇 **Scenario steps cite catalog facts by id.** *Read the clock* (10.15 end of support) and *Key switches* (Optimize Locally, Volatile Transition Documents, Volatile Tracking) now take their wording from the fact catalog (`releases.02`, `engine.05`–`engine.07`) instead of restating it, so a correction in `js/knowledge.js` reaches the scenario page. Each catalog fact shows only its official IBM sources on that page.
+- `tests/check_bilingual_scenarios.mjs` fails when a scenario references an unknown catalog id, or a catalog fact with no official IBM source.
+
+### Fixed
+- Knowledge base source 108 was an exact copy of source 107 (*Working with Event Rules*, Business Rules 12.1); the topic now cites 107 once. 192 sources.
+- `tests/check_bilingual_scenarios.mjs` and `tools/upgrade_fact_catalog.mjs` looked for a resolve marker in `js/knowledge.js` that no longer exists, so the first stopped with an error and the second could not re-run. Both now use the current marker.
+
 ## [3.3.1] — 2026-11-30
 
 Notices and small fixes. **Author: Daniel Yuanpeng Xu.**

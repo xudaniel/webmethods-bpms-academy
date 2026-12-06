@@ -3,34 +3,14 @@
 // Every cited claim points at a public IBM page in `sources`, or is listed under unverified.
 // Scenarios reuse knowledge-base topics and the upgrade planner instead of copying long fact lists.
 (function () {
-  const M = "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=";
-  const PE = "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=";
-  const IS = "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=";
-  const INST = "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=";
-  const MWS = "https://www.ibm.com/docs/en/webmethods-integration/wm-my-webmethods-server/12.1.0?topic=";
 
   window.SCENARIOS = {
     checked: "2026-11-30",
-    sources: {
-      life: ["webMethods support lifecycle (IBM Support)", "https://www.ibm.com/support/pages/node/7180543"],
-      paths: ["Supported Upgrade Paths for IBM Products On Premises (Installer 12.1)", INST + "supported-upgrade-paths-products-premises"],
-      covered: ["Upgrades Covered in This Guide (Installer 12.1)", INST + "upgrade-upgrades-covered-in-this-guide"],
-      general: ["General Upgrade Procedure Requirements (Installer 12.1)", INST + "upgrade-general-procedure-requirements"],
-      qos: ["Quality of service settings (Process Engine 12.1)", PE + "service-setting-quality-process"],
-      tune: ["Tuning Process Engine performance and quality of service (Process Engine 12.1)", PE + "concepts-tuning-process-engine-performance-quality-service"],
-      loglvl: ["About process model logging levels (Monitor 12.1)", M + "logging-about-process-model-levels"],
-      statuses: ["About Process Instance Statuses (Monitor 12.1)", M + "instance-about-process-statuses"],
-      resub: ["About Resubmitting Process Instances and Process Steps (Monitor 12.1)", M + "monitoring-about-resubmitting-process-instances-process-steps"],
-      priv: ["Granting users the ability to perform Monitor actions (Monitor 12.1)", M + "monitor-granting-users-ability-perform-actions"],
-      instances: ["Working with the Process Instances page (Monitor 12.1)", M + "monitoring-working-process-instances-page"],
-      cluster: ["About the Process Engine and Clustered Operation (Process Engine 12.1)", PE + "items-about-process-engine-clustered-operation"],
-      iscluster: ["Operating Process Engine in an Integration Server cluster (Process Engine 12.1)", PE + "items-operating-process-engine-in-integration-server-cluster"],
-      extcluster: ["Operating Process Engine in an external cluster (Process Engine 12.1)", PE + "items-operating-process-engine-in-external-cluster"],
-      docker: ["Using Integration Server with Docker (Integration Server 12.1)", IS + "guide-using-integration-server-docker"],
-      mwsdocker: ["Creating and customizing Docker images for My webMethods Server installations (12.1)", MWS + "umwsd-creating-customizing-docker-images-my-webmethods-server-installations"],
-      enable: ["pub.monitor.process.modelControl:changeModelEnabled (Monitor 12.1)", M + "folder-pubmonitorprocessmodelcontrolchangemodelenabled"],
-      helm: ["Process Engine example (IBM webMethods Helm charts)", "https://github.com/IBM/webmethods-helm-charts/blob/main/microservicesruntime/examples/process-engine/README.md"]
-    },
+    // Picked from js/ibm-sources.js (one list of IBM pages); numbered in this order on the page.
+    sources: window.IBM_SOURCES.pick([
+      "life", "paths", "covered", "general", "qos", "tune", "loglvl", "statuses", "resub", "priv",
+      "instances", "cluster", "iscluster", "extcluster", "docker", "mwsdocker", "enable", "helm"
+    ]),
 
     scenarios: [
       {
@@ -49,9 +29,10 @@
           {
             title: { en: "Read the clock", zh: "先看截止日" },
             body: {
-              en: "IBM's lifecycle page lists 10.15 end of support on 31 Oct 2027, with paid extended support after that. BPM 12.1 uses Support Cycle-5 (5+1+3).",
-              zh: "IBM 的生命周期页面写明 10.15 在 2027 年 10 月 31 日支持结束，之后是付费延长支持。BPM 12.1 使用 Support Cycle-5（5+1+3）。"
+              en: "Plan against the IBM lifecycle dates below. BPM 12.1 uses Support Cycle-5 (5+1+3).",
+              zh: "按下面的 IBM 生命周期日期做计划。BPM 12.1 使用 Support Cycle-5（5+1+3）。"
             },
+            facts: ["releases.02"],
             src: ["life"]
           },
           {
@@ -385,9 +366,10 @@
           {
             title: { en: "Key switches", zh: "关键开关" },
             body: {
-              en: "Optimize Locally (default on), Volatile Transition Documents (default on), Volatile Tracking (default off; ignored in a cluster). Logging level also decides what Monitor shows — at 1 - None, no process status.",
-              zh: "Optimize Locally（默认开）、Volatile Transition Documents（默认开）、Volatile Tracking（默认关；集群中忽略）。日志级别也决定 Monitor 显示什么——1 - None 时没有流程状态。"
+              en: "Set these per process model, and check each one in Monitor. The logging level also decides what Monitor shows: at 1 - None, there is no process status.",
+              zh: "这些设置按流程模型分别设定，并在 Monitor 里逐项核对。日志级别也决定 Monitor 显示什么：1 - None 时没有流程状态。"
             },
+            facts: ["engine.05", "engine.06", "engine.07"],
             src: ["qos", "loglvl"]
           },
           {
