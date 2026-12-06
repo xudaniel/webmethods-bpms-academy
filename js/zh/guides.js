@@ -6,6 +6,7 @@
   Object.assign(Z.page, {
     "kb.h2": "IBM webMethods BPMS 知识库",
     "kb.lead": "实际使用者需要知道的 IBM webMethods BPMS 运行机制：版本、Process Engine 和它的服务质量设置、执行历史、Task Engine、Business Rules，以及一份设计清单。每个主题都引用公开文档。",
+    "kb.report": "⚑ 发现错误？点事实前面的编号（例如 <span class=\"kb-fact-id\">releases.02 ⚑</span>）就能在 GitHub 上报告。会打开一张已填好的表单；在你提交之前，什么都不会发送。",
     "kb.up": "⏳ <strong>10.15 的支持在 2027 年 10 月 31 日结束。</strong><a href=\"upgrade.html?lang=zh\">升级规划</a>把 IBM 12.1 升级指南变成倒计时、准备度自查和分步计划，只用 IBM 官方来源。",
     "ht.h2": "IBM webMethods BPMS 使用指南",
     "ht.lead": "给每天和产品打交道的人准备的分步指南。选你的身份。每份指南最后都告诉你怎么确认成功了，并附上官方文档链接。",

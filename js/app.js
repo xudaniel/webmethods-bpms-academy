@@ -270,6 +270,19 @@
     $("kb-family").innerHTML = `<tr><th>${T("Component", "组件")}</th><th>${T("What it does in a BPMS solution", "在 BPMS 方案里做什么")}</th></tr>` +
       K.family.map(([n, d]) => `<tr><td><strong>${esc(n)}</strong></td><td>${esc(d)}</td></tr>`).join("");
     $("kb-family-src").innerHTML = T("Sources: ", "来源：") + srcLinks(K.familySources.concat([9, 17]));
+    // v3.5: each fact id opens a prefilled GitHub issue form (.github/ISSUE_TEMPLATE/fact-report.yml).
+    // Nothing is sent until the reader submits it on GitHub; the site itself stores and sends nothing.
+    function reportUrl(fid, topic, text) {
+      const q = new URLSearchParams({
+        template: "fact-report.yml",
+        title: `Fact ${fid}: `,
+        "fact-id": fid,
+        topic: topic,
+        "fact-text": text.length > 500 ? text.slice(0, 500) + "…" : text,
+        language: zh ? "中文" : "English"
+      });
+      return "https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?" + q.toString();
+    }
     $("kb-tabs").innerHTML = K.topics.map((t) => `<button class="tile" data-kb="${t.id}"><strong>${esc(t.title)}</strong></button>`).join("");
     $("kb-topics").innerHTML = K.topics.map((t) => `<div class="card kb-topic" id="kb-${t.id}">
       <h3>${esc(t.title)}${t.official ? ` <span class="up-badge">${T("✅ Official IBM sources only", "✅ 只用 IBM 官方来源")}</span>` : ""}</h3><p class="lead">${esc(t.summary)}</p>
@@ -280,7 +293,8 @@
         const fsrc = typeof f === "string" ? t.sources : (f.sources || t.sources || []);
         const freviewed = typeof f === "string" ? t.reviewed : (f.reviewed || t.reviewed);
         const tip = [fid, freviewed ? T("Reviewed ", "核对于 ") + freviewed : "", fsrc.length ? T("Sources: ", "来源：") + fsrc.join(", ") : ""].filter(Boolean).join(" · ");
-        return `<li data-fact-id="${esc(fid)}" title="${esc(tip)}"><span class="kb-fact-id" aria-hidden="true">${esc(fid)}</span> ${esc(text)}</li>`;
+        const id = fid ? `<a class="kb-fact-id" href="${esc(reportUrl(fid, t.title, text))}" target="_blank" rel="noopener" aria-label="${esc(T("Report a problem with fact ", "报告这条事实的问题：") + fid)}">${esc(fid)} ⚑</a>` : "";
+        return `<li data-fact-id="${esc(fid)}" title="${esc(tip)}">${id} ${esc(text)}</li>`;
       }).join("")}</ul>
       <p class="callout"><strong>${T("In practice:", "实践建议：")}</strong> ${esc(t.practice)}</p>
       ${t.sources.length ? `<p class="sources">${T("Sources: ", "来源：")}${srcLinks(t.sources)}</p>` : `<p class="sources">${T("Synthesis of the topics above; author's practitioner view.", "以上主题的归纳；作者的实践观点。")}</p>`}

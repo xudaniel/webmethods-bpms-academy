@@ -16,12 +16,14 @@
 - ⏳ **规划升级**：10.15 的支持在 2027 年 10 月 31 日结束；倒计时、准备度自查、IBM 的升级步骤，以及可打印、另存为 PDF 或用邮件发送的准备度报告，只用 IBM 官方来源 → [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)
 
 <details>
-<summary><b>全部功能（20 项）</b></summary>
+<summary><b>全部功能（23 项）</b></summary>
 
 - 👋 **选你的角色**（新手、客户、业务用户、流程开发、业务分析师、运维、讲师），拿到一条会自动打勾的 3–5 步路线 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - 📦 **跟着一个故事学**：Mia 申请一台 1,200 美元的笔记本电脑，这张单子走遍整门课，经理 Sam、业务分析师 Priya、开发 Leo、运维 Omar 依次登场；每个栏目讲下一段故事，并显示单子现在走到哪一步 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **什么都不会？先上 10 分钟速成**：5 步、每步 2 分钟（BPMS 是什么、每一步谁来做、IBM webMethods 的几个组件、从画图到运行、为什么对 AI agent 重要），每步一张图，最后 3 道小题 → [10 分钟速成](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
 - 🧱 **先学基础**：7 节 2 分钟小课（流程与实例、每一步谁来做、五个 BPMN 图形、规则与流程分开、人工任务、引擎与审计记录、从画图到运行），每节配一张图和一道题 → [基础 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
+- ⏳ **规划升级**：10.15 的支持在 2027 年 10 月 31 日结束；倒计时、准备度自查、IBM 的升级步骤，以及可打印、另存为 PDF 或用邮件发送的准备度报告，只用 IBM 官方来源 → [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)
+- ⚑ **报告错误事实**：在知识库里点事实前面的编号（例如 `releases.02 ⚑`），就会打开一张预先填好的 GitHub 表单；你提交之前什么都不会发送 → [知识库](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#knowledge)
 - 🌐 **用中文学**：点页头的 **中文** 按钮（或打开 `?lang=zh`），英文是本站的正式默认语言，总是先打开英文；中文一点就切换，你的选择会记在你的设备上。整个网站都已译好：课程全部栏目、示意图、小游戏和测验、阅读版和两份高管简报 → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 - 🌱 **每个术语都看得懂**：点任意带下划线的术语（BPMN、IS、MWS、Hot Deploy……），弹出一句大白话解释；打开**新手模式**，只显示最先需要的 17 个栏目 → 全站
 - 🗺️ **用一张图看懂整个产品**：从建模到审计记录，点任意一个框就跳到对应教程 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)

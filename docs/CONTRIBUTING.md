@@ -57,7 +57,7 @@ Root folder: `webmethods-bpms-academy/`
 - `assets/` — app icons, QR code, diagrams (SVG), README screenshots
 - `docs/`
   - `PRD.md`, `PRD.zh-CN.md` — product requirements document (English, Chinese)
-  - `USER-TESTING.md` — 15-minute user test kit
+  - `USER-TESTING.md` — 20-minute user test kit; results in `user-tests/RESULTS.md`
 - `css/`
   - `styles.css` — layout, components, mobile breakpoints
   - `read.css` — reading version: diagrams and print styles
@@ -197,6 +197,8 @@ GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on ever
 
 **Before each release:** run `python3 tools/verify_fact_claims.py --stamp`. When every quoted IBM sentence is found, it writes today's date and counts to `js/verified.js`, which the planner, scenarios and knowledge base show. Between releases, `.github/workflows/ibm-check.yml` repeats the check every Monday and opens an issue labelled `ibm-docs-drift` when a sentence is missing (and closes it when the check passes again).
 
+**Done in v3.5.0:** each knowledge fact's id opens a prefilled *Report a fact* issue form (`.github/ISSUE_TEMPLATE/fact-report.yml`); the user test is 20 minutes with an upgrade task and a fact-check task; results go in `docs/user-tests/RESULTS.md`.
+
 **Done in v3.4.0:** one list of IBM sources (`js/ibm-sources.js`, `tests/check_sources.mjs`); a weekly IBM docs check; the *Last checked* stamp; the upgrade planner's readiness report (print, PDF, Markdown); content under CC BY 4.0 and code under MIT; scenario steps cite catalog facts by id (#136).
 
 **Done in v3.3.0:** knowledge facts are a catalog (`id`, `en`, `zh`, `sources`, `reviewed`) re-checked by `tools/verify_fact_claims.py`; the front door shows four products, with Upgrade planner and scenarios together as *Solve real problems*.
@@ -242,6 +244,6 @@ GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on ever
 
 Issues and pull requests are welcome. Please keep changes small, cite public sources for any new facts, run `tests/smoke_test.py` before opening a PR, and do not include confidential or customer data.
 
-**Try it with a real user:** run the [15-minute user test](USER-TESTING.md) and file the results with the [feedback form](https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=feedback.yml).
+**Try it with a real user:** run the [20-minute user test](USER-TESTING.md) and file the results with the [feedback form](https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=feedback.yml).
 
 </details>

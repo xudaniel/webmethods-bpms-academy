@@ -54,7 +54,7 @@ python3 -m http.server 8000
 - `assets/` — App 图标、二维码、示意图（SVG）、README 截图
 - `docs/`
   - `PRD.md`、`PRD.zh-CN.md` — 产品需求文档（英文、中文）
-  - `USER-TESTING.md` — 15 分钟用户测试脚本
+  - `USER-TESTING.md` — 20 分钟用户测试脚本；结果记在 `user-tests/RESULTS.md`
 - `css/`
   - `styles.css` — 布局、组件、手机适配
   - `read.css` — 阅读版：图示和打印样式
@@ -191,6 +191,8 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 
 **每次发布前：** 运行 `python3 tools/verify_fact_claims.py --stamp`。引用的 IBM 原文全部找到时，它会把当天日期和数量写进 `js/verified.js`，升级规划、实战场景和知识库会显示出来。两次发布之间，`.github/workflows/ibm-check.yml` 每周一自动复核一次；有原文找不到就开一个带 `ibm-docs-drift` 标签的 issue，复核重新通过后自动关闭。
 
+**v3.5.0 已完成：** 知识库每条事实的编号都能打开预先填好的「报告一条事实」issue 表单（`.github/ISSUE_TEMPLATE/fact-report.yml`）；用户测试改为 20 分钟，新增升级任务和核对事实任务；结果记在 `docs/user-tests/RESULTS.md`。
+
 **v3.4.0 已完成：** 统一的 IBM 来源清单（`js/ibm-sources.js`、`tests/check_sources.mjs`）；每周 IBM 文档复核；「最近一次核对」日期；升级规划的准备度报告（打印、PDF、Markdown）；内容采用 CC BY 4.0、代码采用 MIT；实战场景的步骤按编号引用事实目录（#136）。
 
 **v3.3.0 已完成：** 知识库事实改成目录（`id`、`en`、`zh`、`sources`、`reviewed`），由 `tools/verify_fact_claims.py` 复核；首页按四个产品排列，升级规划和场景合成「实战场景」一档。
@@ -236,6 +238,6 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 
 欢迎提交 issue 和 pull request。请保持改动小而聚焦，新增事实需附公开出处，提交前运行 `tests/smoke_test.py`，并且不要包含机密或客户数据。
 
-**找真实用户试一试：**按[15 分钟用户测试](USER-TESTING.md#中文15-分钟用户测试)做一次，用[反馈表](https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=feedback.yml)提交结果。
+**找真实用户试一试：**按[20 分钟用户测试](USER-TESTING.md#中文20-分钟用户测试)做一次，用[反馈表](https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=feedback.yml)提交结果。
 
 </details>

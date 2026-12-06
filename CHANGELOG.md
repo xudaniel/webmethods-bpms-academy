@@ -3,6 +3,18 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [3.5.0] — 2026-12-06
+
+Learn from real readers: a way to report a wrong fact, and a user test that covers the new work. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- ⚑ **Report a fact.** In the knowledge base each fact's id (for example `releases.02 ⚑`) is now a link. It opens a GitHub issue form (`.github/ISSUE_TEMPLATE/fact-report.yml`, EN + 中文) with the fact id, topic, the fact's text and the reader's language already filled in. The reader adds what looks wrong and, optionally, a public source. Nothing is sent until they submit on GitHub; the site still stores and sends nothing. A one-line hint above the topics explains it. The upgrade planner and scenario pages have a *report a problem* link in the footer, so their page bodies still link only to IBM.
+- 📊 **User test results log** (`docs/user-tests/RESULTS.md`, EN + 中文): one row per session, a target table (two of three testers finish each task without help) and the three findings that matter most. Status: no sessions run yet.
+
+### Changed
+- 🧪 **The user test is now 20 minutes** (`docs/USER-TESTING.md`, EN + 中文). New *Task 4, upgrade*: a customer on 10.15 with running instances; find the end-of-support date and give them something to take to their team (success: the readiness report). New *fact check*: find how to report a wrong fact. The feedback form lists both tasks and asks for minutes per task.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v3.5.0**.
+
 ## [3.4.0] — 2026-12-06
 
 Stays true, gets used: the official-sources promise is now checked every week, and the upgrade planner gives you something to take into a meeting. **Author: Daniel Yuanpeng Xu.**
