@@ -1,5 +1,5 @@
 name: Test session feedback / 测试反馈
-description: Results from a 15-minute user test (see docs/USER-TESTING.md). No names or customer data.
+description: Results from a 20-minute user test (see docs/USER-TESTING.md). No names or customer data.
 title: "Test session: "
 labels: ["feedback"]
 body:
@@ -32,6 +32,13 @@ body:
         - label: "Task 1: finished the 10-minute course / 完成 10 分钟速成"
         - label: "Task 2: found the fix for a process that does not start / 找到流程启动不了的解决办法"
         - label: "Task 3: found a page to answer the AI question / 找到回答 AI 问题的页面"
+        - label: "Task 4: found the 10.15 end-of-support date and opened the readiness report / 找到 10.15 支持结束日期并打开准备度报告"
+        - label: "Fact check: found how to report a wrong fact / 找到报告错误事实的方法"
+  - type: input
+    id: times
+    attributes:
+      label: Minutes per task (1, 2, 3, 4) / 每个任务用时（分钟）
+      placeholder: "4, 3, 2, 4"
   - type: textarea
     id: stuck
     attributes:

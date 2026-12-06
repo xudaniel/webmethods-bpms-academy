@@ -10,7 +10,7 @@ authors:
   - family-names: "Xu"
     given-names: "Daniel Yuanpeng"
     alias: "Xudaniel"
-version: "3.4.0"
+version: "3.5.0"
 date-released: "2026-12-06"
 url: "https://xudaniel.github.io/webmethods-bpms-academy/"
 repository-code: "https://github.com/xudaniel/webmethods-bpms-academy"

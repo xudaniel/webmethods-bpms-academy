@@ -5,7 +5,7 @@
 > ### ✍️ Author and product owner: **Daniel Yuanpeng Xu**
 > Daniel created the IBM webMethods BPMS Academy. He conceived, designed, directed, reviewed and published the curriculum, the knowledge base, the guides, the diagrams, the lab, this PRD and every *Author's view*, and he maintains every release. [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**Status:** live · **Current release:** [v3.4.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.4.0), 6 Dec 2026 · **First release:** v1.0.0, 15 Nov 2026
+**Status:** live · **Current release:** [v3.5.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.5.0), 6 Dec 2026 · **First release:** v1.0.0, 15 Nov 2026
 **Live site:** <https://xudaniel.github.io/webmethods-bpms-academy/> · **Changelog:** [CHANGELOG.md](../CHANGELOG.md)
 
 > Independent learning resource. Not an official IBM site, and not affiliated with or endorsed by IBM. This document uses public information only.
@@ -14,7 +14,7 @@
 
 - **What:** A free, phone-first website that teaches IBM webMethods BPMS: what it is, how it behaves, how to use it day to day, and why process platforms matter now that AI agents are arriving. Fully bilingual (English and Simplified Chinese), installable, works offline and prints cleanly.
 - **For whom:** First for **beginners** and **customers**. Then for the **people who use the product every day** (business users, process developers, business analysts, operations) and the **trainers and presenters** who teach it.
-- **What it includes today (v3.4.0):** 26 course sections; a cited knowledge base of 25 topics and 199 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; a Run it for real track (a cited BPM 12.1 Process Engine you start yourself); an upgrade planner for 10.15 → 12.1 built from official IBM sources only; and a scenario track (*Solve real problems*) for upgrade, living without MWS, stuck/failed instances and Process Engine performance. The role picker is the front door. The README is one screen.
+- **What it includes today (v3.5.0):** 26 course sections; a cited knowledge base of 25 topics and 199 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; a Run it for real track (a cited BPM 12.1 Process Engine you start yourself); an upgrade planner for 10.15 → 12.1 built from official IBM sources only; and a scenario track (*Solve real problems*) for upgrade, living without MWS, stuck/failed instances and Process Engine performance. The role picker is the front door. The README is one screen.
 
 ## 2. Problem
 
@@ -74,7 +74,7 @@
 
 ## 6. Scope and acceptance criteria
 
-### 6.1 What the product includes (v3.4.0)
+### 6.1 What the product includes (v3.5.0)
 
 Every item below is checked by the smoke test on each pull request, at phone width (390 × 844), with no JavaScript errors.
 
@@ -82,7 +82,7 @@ Every item below is checked by the smoke test on each pull request, at phone wid
 | --- | --- | --- |
 | Start | Role picker with seven 3–5 step paths; one-picture map; Mia's story across 17 sections | Each role shows its path; the map links to guides; story cards render |
 | Learn first | 10-minute course (5 steps, 3 checks); Basics 101 (7 lessons) | Steps advance; checks answer; progress saved |
-| Knowledge | 25 cited topics, 199 facts (four marked official IBM sources only: patching, users and sign-on, containers, high availability and backup), 9-component family table, interactive quality-of-service diagram, last-reviewed dates | Counter shows the numbers; every topic cites sources |
+| Knowledge | 25 cited topics, 199 facts (four marked official IBM sources only: patching, users and sign-on, containers, high availability and backup), 9-component family table, interactive quality-of-service diagram, last-reviewed dates; each fact id opens a prefilled *Report a fact* issue form | Counter shows the numbers; every topic cites sources; every fact id links to the form with its id |
 | Controls | 7 controls mapped to SR 26-2 (which superseded SR 11-7 on 17 Apr 2026), OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA; executive briefs for banking and insurance | Rows and frameworks render; briefs print on one A4 page each |
 | How to use | 4 role guides, cheat sheets, self-checks, beginner path, demo script | Each guide contains its key step (Accept, Execution Enabled, Hot Deploy, Resubmit) |
 | Practise | Hands-on lab (8 stages), decision lab, Fix the diagram (5 levels), Swipe sort, on-call drills (3), simulator with time machine, Agent Scan Lab, capstone (clothing-store markdown approval), BPMS Quest game course (play.html, 6 levels), hands-on tools in 10 knowledge topics | Each tool runs end to end in the test |
@@ -119,7 +119,7 @@ Because the site collects no analytics by design, success is measured from outsi
 | Measure | Signal | Target |
 | --- | --- | --- |
 | Reach | GitHub stars, forks and repository traffic (owner view) | Steady growth; no target set yet |
-| Learnability | Three 15-minute user tests ([USER-TESTING.md](USER-TESTING.md)) | Two of three participants complete each task without help |
+| Learnability | Three 20-minute user tests ([USER-TESTING.md](USER-TESTING.md)) | Two of three participants complete each task without help |
 | Demo use | Customer demos run with the script (author's log) | Used in real customer conversations |
 | Teaching use | Classes run with the workshop plan or the kit | One class run and debriefed |
 | Usefulness | Issues or messages asking for a topic or correction | At least one external request handled |
@@ -139,7 +139,7 @@ Because the site collects no analytics by design, success is measured from outsi
 **Done since v1.0:** knowledge topics on Monitor and Optimize, deployment and upgrades; a diagram for each worked case; the whole site in Chinese; moving webMethods Business Rules to IBM ODM; an unplugged classroom kit; English as the official default (v3.0.1); the cluster and correlation facts rechecked against the 12.1 documentation (v3.0.2); one list of IBM sources, a weekly IBM docs check, a readiness report and an open licence (v3.4.0).
 
 **Next**
-- Run the three user tests and fix what they find.
+- Run the three user tests (20-minute script with the upgrade task, `docs/USER-TESTING.md`), log them in `docs/user-tests/RESULTS.md` and fix what they find.
 - Simulator: timer escalation and parallel-gateway scenarios.
 - Agent Scan Lab: adjustable thresholds and CSV export of the results.
 
@@ -170,12 +170,13 @@ Because the site collects no analytics by design, success is measured from outsi
 **Daniel Yuanpeng Xu** is the author and product owner. He is a product manager in business process and decision automation, based in Toronto. He set the product direction, defined the audiences and scope, chose and verified the public sources, wrote the *Author's view* frameworks, directed and reviewed every change, and decides each release. The academy is his independent work and is not affiliated with or endorsed by IBM.
 
 - **Contact:** [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
-- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.4.0). https://github.com/xudaniel/webmethods-bpms-academy
+- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.5.0). https://github.com/xudaniel/webmethods-bpms-academy
 
 ## 14. Release history
 
 | Version | Date | What shipped |
 | --- | --- | --- |
+| 3.5.0 | 2026-12-06 | Learn from real readers: each knowledge fact's id opens a prefilled GitHub *Report a fact* form; the user test grows to 20 minutes with an upgrade task and a fact-check task; a results log (`docs/user-tests/RESULTS.md`). |
 | 3.4.0 | 2026-12-06 | Trust and reuse: one list of IBM sources for the planner and scenarios, checked in CI; a weekly IBM docs check that opens an issue on drift; a *Last checked against IBM's pages* stamp; the upgrade planner's readiness report (print, PDF, Markdown); content under CC BY 4.0 and code under MIT; scenario steps cite catalog facts by id (#136). |
 | 3.3.1 | 2026-11-30 | Every page notice says "personal project" and names IBM, Software AG and IBM competitors (#131), including the scenarios page; two cut-off notes in the link audit restored; the phone-guide QR image is cached offline (#126). |
 | 3.3.0 | 2026-11-30 | Fact catalog: every knowledge fact has an id, English and Chinese text, sources and a review date, re-checked in CI (`tools/verify_fact_claims.py`). The front door presents four products: Browser course → Quest and lab → Solve real problems (Upgrade planner and scenarios) → Run it for real. |

@@ -534,6 +534,8 @@ a.tile { display: block; text-decoration: none; color: inherit; }
 .tier-links { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .55rem; }
 .tier-links a.tile { flex: 1 1 140px; min-width: 140px; }
 .tier-also { margin-top: .4rem; }
+a.kb-fact-id { text-decoration: none; }
+a.kb-fact-id:hover, a.kb-fact-id:focus { color: var(--primary-dark); background: var(--primary-light); }
 .kb-fact-id {
   display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .72rem;
   color: var(--muted); background: #f2f4f8; padding: .05rem .35rem; border-radius: 4px; margin-right: .25rem;

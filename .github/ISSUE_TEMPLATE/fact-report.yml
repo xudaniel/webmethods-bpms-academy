@@ -1,0 +1,49 @@
+name: Report a fact / 报告一条事实
+description: Something in the academy looks wrong, out of date or badly sourced. Opened from a fact's id (for example releases.02) on the site. / 网站上某条内容看起来错误、过时或出处不对。
+title: "Fact: "
+labels: ["fact-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking. The fields below were filled in from the site; add what looks wrong and, if you can, the IBM page that says otherwise. Do not include customer names, customer data or internal plans.
+        谢谢你帮忙核对。下面的字段已从网站自动填好；请写下哪里不对，最好附上说法不同的 IBM 页面。不要填写客户名称、客户数据或内部计划。
+  - type: input
+    id: fact-id
+    attributes:
+      label: Fact id / 事实编号
+      description: For example releases.02. Leave empty if the problem is not in the knowledge base. / 例如 releases.02；问题不在知识库里就留空。
+  - type: input
+    id: topic
+    attributes:
+      label: Topic or page / 主题或页面
+  - type: textarea
+    id: fact-text
+    attributes:
+      label: What the site says / 网站上的原文
+  - type: textarea
+    id: problem
+    attributes:
+      label: What looks wrong / 哪里不对
+      description: Wrong, out of date, unclear, or the source does not say it. / 错误、过时、说不清楚，或者出处里没有这句话。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: A source that says otherwise (optional) / 说法不同的来源（可选）
+      description: Public pages only, ideally www.ibm.com/docs or www.ibm.com/support. / 只限公开页面，最好是 www.ibm.com/docs 或 www.ibm.com/support。
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language you read it in / 阅读语言
+      options:
+        - English
+        - 中文
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public information only / 只含公开信息
+      options:
+        - label: This report contains no customer names, customer data or non-public information. / 本报告不含客户名称、客户数据或非公开信息。
+          required: true
