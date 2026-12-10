@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // One list of IBM sources. Fails when:
 //  - js/ibm-sources.js declares the same URL twice, or a URL outside www.ibm.com / github.com/IBM;
-//  - js/upgrade-data.js or js/scenarios-data.js declares its own URL instead of picking from js/ibm-sources.js;
+//  - js/upgrade-data.js, js/scenarios-data.js or js/sandbox/data.js declares its own URL instead of picking from js/ibm-sources.js;
+//  - a key in js/ibm-sources.js is used by no page (planner, scenarios, sandbox);
 //  - js/knowledge.js lists the same URL twice under the same title (an exact duplicate).
 // Also prints how many knowledge-base sources point at a page that is in the shared list (for information).
 // Run: node tests/check_sources.mjs
@@ -9,6 +10,7 @@ import fs from "fs";
 import path from "path";
 import vm from "vm";
 import { fileURLToPath } from "url";
+import { createRequire } from "module";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
@@ -42,11 +44,13 @@ for (const [k, v] of Object.entries(all)) {
 }
 
 // 2. Data files pick, they do not declare
-for (const f of ["js/upgrade-data.js", "js/scenarios-data.js"]) {
+for (const f of ["js/upgrade-data.js", "js/scenarios-data.js", "js/sandbox/data.js"]) {
   const urls = read(f).match(/https?:\/\/[^\s"'`)]+/g) || [];
   if (urls.length) fail(`${f}: declares its own URL(s) (${urls.slice(0, 2).join(", ")}); add them to js/ibm-sources.js and pick by key`);
 }
-const used = new Set([...Object.keys(W.UPGRADE.sources), ...Object.keys(W.SCENARIOS.sources)]);
+const SANDBOX = createRequire(import.meta.url)(path.join(root, "js/sandbox/data.js"));
+for (const k of SANDBOX.sourceKeys) if (!all[k]) fail(`js/sandbox/data.js: unknown source key ${k}`);
+const used = new Set([...Object.keys(W.UPGRADE.sources), ...Object.keys(W.SCENARIOS.sources), ...SANDBOX.sourceKeys]);
 const unused = Object.keys(all).filter((k) => !used.has(k));
 if (unused.length) fail(`ibm-sources.js: keys no page uses: ${unused.join(", ")}`);
 
@@ -65,4 +69,4 @@ if (failures.length) {
   console.error("check_sources FAILED:\n  " + failures.join("\n  "));
   process.exit(1);
 }
-console.log(`check_sources OK: ${Object.keys(all).length} shared IBM pages (planner ${Object.keys(W.UPGRADE.sources).length}, scenarios ${Object.keys(W.SCENARIOS.sources).length}); knowledge base ${Object.keys(K.sources).length} sources, ${shared} of them also in the shared list.`);
+console.log(`check_sources OK: ${Object.keys(all).length} shared IBM pages (planner ${Object.keys(W.UPGRADE.sources).length}, scenarios ${Object.keys(W.SCENARIOS.sources).length}, sandbox ${SANDBOX.sourceKeys.length}); knowledge base ${Object.keys(K.sources).length} sources, ${shared} of them also in the shared list.`);

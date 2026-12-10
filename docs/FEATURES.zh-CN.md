@@ -9,6 +9,7 @@
 - 👋 **选你的角色**，拿到 3–5 步路线 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#start)
 - ⚡ **什么都不会？** 先上 10 分钟速成 → [10 分钟速成](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#crash)
 - 🧱 **学基础**：7 节 2 分钟小课 → [基础 101](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#basics)
+- 🧰 **自己用一套 BPM**：建流程、审批任务、改规则、弄坏一个服务，再到 Monitor 里修好实例；八个任务 → [BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)
 - 🧪 **动手学**：贷款流程模拟器和 30 分钟实验 → [动手实验](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#lab)
 - 🛠️ **排查问题**：16 个可搜索的症状 → [故障排查](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#trouble)
 - 🎲 **不用电脑上课**：打印棋盘和卡片，围着桌子扮演引擎 → [课堂套件](https://xudaniel.github.io/webmethods-bpms-academy/kit.html?lang=zh)
@@ -16,8 +17,9 @@
 - ⏳ **规划升级**：10.15 的支持在 2027 年 10 月 31 日结束；倒计时、准备度自查、IBM 的升级步骤，以及可打印、另存为 PDF 或用邮件发送的准备度报告，只用 IBM 官方来源 → [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)
 
 <details>
-<summary><b>全部功能（23 项）</b></summary>
+<summary><b>全部功能（24 项）</b></summary>
 
+- 🧰 **自己用一套 BPM**：BPM 沙盒有 Request、Designer、My Inbox、Monitor、Rules 和 Server 六个应用标签页，六个可以切换登录的人，八个会自动打勾的任务。它遵循 IBM 公开的 webMethods BPM 12.1 文档，每条行为都标出 IBM 页面，并列出自己做了哪些简化。这是用学院自己的设计做的教学模拟，不是 IBM 软件 → [BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)
 - 👋 **选你的角色**（新手、客户、业务用户、流程开发、业务分析师、运维、讲师），拿到一条会自动打勾的 3–5 步路线 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - 📦 **跟着一个故事学**：Mia 申请一台 1,200 美元的笔记本电脑，这张单子走遍整门课，经理 Sam、业务分析师 Priya、开发 Leo、运维 Omar 依次登场；每个栏目讲下一段故事，并显示单子现在走到哪一步 → [从这里开始](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **什么都不会？先上 10 分钟速成**：5 步、每步 2 分钟（BPMS 是什么、每一步谁来做、IBM webMethods 的几个组件、从画图到运行、为什么对 AI agent 重要），每步一张图，最后 3 道小题 → [10 分钟速成](https://xudaniel.github.io/webmethods-bpms-academy/#crash)

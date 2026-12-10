@@ -3,6 +3,34 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [4.0.0] — 2026-12-10
+
+The BPM Sandbox: a working BPM in the browser. Build a process, approve tasks, change a rule, break a service and repair the instance in Monitor. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- 🧰 **BPM Sandbox** (`sandbox.html`, EN + 中文, phone-first, offline). Seven tabs named after the applications of a real IBM webMethods BPM installation, and six people to sign in as, each with their own roles and privileges:
+  - **Request**: submit a purchase request, which publishes the start document.
+  - **Designer**: select steps on the diagram; add, change and remove steps and transitions; If Condition and Default; task expiry; version, Minimum Logging Level and quality of service; Problems; **Build and upload for execution**; enable the new version.
+  - **My Inbox**: Accept, Release, Delegate, Submit and Complete a task; Data View and Audit View.
+  - **Monitor**: Process Instances with filters; Process Instance Detail with the diagram coloured by status, Step Summary, pipeline and Control Actions; Suspend, Resume, Stop; Resubmit from a step with or without an edited pipeline; Business Processes page to enable or disable a model version and change its logging level.
+  - **Rules**: edit a decision table (conditions, results, In Effect, order), test it, Hot Deploy, discard changes.
+  - **Server**: make a service fail or work again, restart the server, read the server log, reset the sandbox.
+  - **Missions**: eight short jobs whose steps tick themselves from the sandbox state: first process, approve as a person, why did it not start, change the policy without a developer, repair a failed instance, nobody answered, restart the server, how much does Monitor remember.
+- ⚙️ **A process engine that follows IBM's public 12.1 documentation** (`js/sandbox/engine.js`, no DOM, 32 tests in `tests/sandbox_engine.test.mjs`): builds are not enabled automatically and one version is enabled at a time; exclusive and parallel gateways with Default transitions, dead paths and AND joins; a failed step lets other tracks finish and leaves an *Unsatisfied Join*; statuses Started, Completed, Failed, Suspended, Resumed, Stopped; resubmission rules for failed and completed steps; logging levels 1 to 5 and the Minimum Logging Level; task acceptance, delegation, expiry and the task status as an output a transition can test; Hot Deploy without a rebuild; Volatile Tracking and a server restart.
+- 📎 **How the real product does it**: 33 lines across the tabs, each with the IBM page it comes from (43 pages from the shared list) and the knowledge-base fact where one exists. **What this sandbox simplifies**: ten bullets on the page.
+- 🔎 **The documented rules the engine rests on are in the weekly IBM check**: 55 sentences on 27 IBM pages in `tools/verify_official.py` (`--sandbox` checks only these; 45 sentences and 23 pages are new to the check). On 10 Dec 2026: **213 of 213 sentences found on 120 official IBM pages**, 199 facts.
+- 🧪 **Playthrough test** (`tests/sandbox_play.py`): all eight missions in English and Chinese at 360 px, the refusals (missing privilege, logging below the minimum, draft rule not live), Designer changes through versions 2 and 3, reload and reset. Both sandbox tests run in CI.
+- 📄 `docs/PRD-v4.0.0.md` and `docs/RELEASE-NOTES-v4.0.0.md`, each with a Chinese version.
+
+### Changed
+- 🚪 The front door's second product is **Sandbox, quest and lab**; the phone menu links to the sandbox.
+- 📚 `js/ibm-sources.js` holds 81 IBM pages (37 new for the sandbox); `tests/check_sources.mjs` counts the sandbox's keys and forbids URLs in its data file.
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v4.0.0**. The service worker caches the sandbox's files.
+
+### Notes
+- The sandbox uses the product's names, menu paths, statuses and actions from IBM's public documentation. Its visual design is the academy's own; it copies no IBM screen, icon or logo and connects to no server. See `docs/PRD-v4.0.0.md`, section 6.
+- A user task takes no timer boundary event in IBM's table of supported boundary events, so the sandbox models a late approval the documented way: the task expires and a gateway tests the task status.
+
 ## [3.5.0] — 2026-12-06
 
 Learn from real readers: a way to report a wrong fact, and a user test that covers the new work. **Author: Daniel Yuanpeng Xu.**

@@ -50,6 +50,59 @@
 
 </details>
 
+## BPM 沙盒的 IBM 官方来源（v4.0）
+
+[BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)模仿的是 IBM 公开文档里 webMethods BPM 12.1 的行为。页面上每条"真实产品是怎么做的"都对应下面 43 个页面之一，这些页面取自 `js/ibm-sources.js` 这份共享清单。`python3 tools/verify_official.py --sandbox` 会打开引擎规则所依据的 27 个页面，查找 55 句原文；每周检查也会做同样的事。有一个主题（决策表的处理模式）没有 12.1 的页面，所以沙盒引用的是 11.1 的页面，并且写明了这一点。IBM 页面没有说明的地方，沙盒会列在"这个沙盒做了哪些简化"里，而不是当作产品行为来讲。
+
+<details>
+<summary><b>沙盒背后的全部 43 个 IBM 页面</b></summary>
+
+- [Tracking Process Start (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-tracking-process-start)
+- [Enabling and Disabling Process Model Versions (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-process-model-versions)
+- [Toolbar Buttons (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=editor-toolbar-buttons)
+- [About Building and Uploading a Process (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-building-uploading-process)
+- [About the Problems View (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=views-about-problems-view)
+- [About Enabling Processes (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-about-enabling)
+- [Configuring Build and Upload Preferences (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=preferences-configuring-build-upload)
+- [Working with Process Versions (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions)
+- [About Gateway Types (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-gateway-types)
+- [About Transition Types (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-transition-types)
+- [About Step Transition Behavior (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-step-transition-behavior)
+- [Process Expression Evaluation Logic (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-process-expression-evaluation-logic)
+- [About Joins (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-joins)
+- [Quality of service settings (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process)
+- [About Interrupting Behavior for Boundary Intermediate Events (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-interrupting-behavior-boundary-intermediate-events)
+- [Process Implications When Deleting a Task (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=task-process-implications-when-deleting)
+- [About Task Inboxes (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-inboxes)
+- [About My Inbox (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-my-inbox)
+- [Task Status and Life Cycle (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-task-status-life-cycle)
+- [Accepting a Task (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-accepting-task)
+- [About Task Actions (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=inbox-about-task-actions)
+- [Differences in Task Assignment and Delegation (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=assignment-differences-in-task-delegation)
+- [Completing a Task (Task Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=actions-completing-task)
+- [Process Instance Detailed Information (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-process-detailed-information)
+- [About Process Instance Statuses (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses)
+- [About Process Instance Step Statuses (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=step-about-process-instance-statuses)
+- [Stopping, Suspending, or Resuming a Process Instance (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-stopping-suspending-resuming-process-instance)
+- [About Step Failure Behavior (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-step-failure-behavior)
+- [About Resubmitting Process Instances and Process Steps (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps)
+- [Enabling and Disabling a Step for Resubmission (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-step-resubmission)
+- [About process model logging levels (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-about-process-model-levels)
+- [Resubmitting Processes from a Step and Optionally Editing Pipeline Information (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=arpips-resubmitting-processes-from-step-optionally-editing-pipeline-information)
+- [Granting users the ability to perform Monitor actions (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-granting-users-ability-perform-actions)
+- [Using the Business Processes Page (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-using-business-processes-page)
+- [Configuring Logging Settings for a Process Model Version (Monitor 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-configuring-settings-process-model-version)
+- [Rules Development Terminology (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology)
+- [About Condition Operators (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=table-about-condition-operators)
+- [Setting an In Effect Date at Rule Level (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=table-setting-in-effect-date-rule-level)
+- [About Decision Table Processing Modes (Business Rules 11.1; IBM has no 12.1 page for this topic)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=tables-about-decision-table-processing-modes)
+- [Hot Deploying a Rule Project (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-hot-deploying-rule-project)
+- [Hot Deploying Rule Projects to Integration Server (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-hot-deploying-rule-projects-integration-server)
+- [About Task Types (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-task-types)
+- [Tuning Process Engine performance and quality of service (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service)
+
+</details>
+
 ## 落地和迁移：IBM 官方来源（v3.1）
 
 升级规划和下面四个知识主题里的每一条内容，都来自 IBM 自己的公开页面：IBM Documentation（`www.ibm.com/docs`）和 IBM Support（`www.ibm.com/support`）。没有社区帖子、博客或第三方页面。`python3 tools/verify_official.py` 会逐个打开这些页面，确认支撑每条内容的原文还在（87 个页面上的 152 句原文，2026 年 11 月 29 日核对）。

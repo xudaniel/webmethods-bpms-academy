@@ -34,6 +34,7 @@ body:
         - label: "Task 3: found a page to answer the AI question / 找到回答 AI 问题的页面"
         - label: "Task 4: found the 10.15 end-of-support date and opened the readiness report / 找到 10.15 支持结束日期并打开准备度报告"
         - label: "Fact check: found how to report a wrong fact / 找到报告错误事实的方法"
+        - label: "Sandbox: finished mission 1 and mission 5 / 沙盒：完成任务 1 和任务 5"
   - type: input
     id: times
     attributes:

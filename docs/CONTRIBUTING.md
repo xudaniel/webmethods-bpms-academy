@@ -197,6 +197,8 @@ GitHub Actions runs the same checks (`.github/workflows/smoke-test.yml`) on ever
 
 **Before each release:** run `python3 tools/verify_fact_claims.py --stamp`. When every quoted IBM sentence is found, it writes today's date and counts to `js/verified.js`, which the planner, scenarios and knowledge base show. Between releases, `.github/workflows/ibm-check.yml` repeats the check every Monday and opens an issue labelled `ibm-docs-drift` when a sentence is missing (and closes it when the check passes again).
 
+**Done in v4.0.0:** the BPM Sandbox (`sandbox.html`). Its engine is `js/sandbox/engine.js` (no DOM), its data and missions are `js/sandbox/data.js`, its screens are `js/sandbox/app.js`. To change a behaviour: find the IBM sentence first, add it to `SANDBOX_CHECKS` in `tools/verify_official.py`, change the engine, add a test to `tests/sandbox_engine.test.mjs` named after the behaviour, and cite the page in the tab's *How the real product does it* list (`real` in `data.js`, keys from `js/ibm-sources.js`). Where IBM's pages are silent, say so under *What this sandbox simplifies*. Run `node tests/sandbox_engine.test.mjs` and `python3 tests/sandbox_play.py`. Never copy an IBM screen, icon or logo.
+
 **Done in v3.5.0:** each knowledge fact's id opens a prefilled *Report a fact* issue form (`.github/ISSUE_TEMPLATE/fact-report.yml`); the user test is 20 minutes with an upgrade task and a fact-check task; results go in `docs/user-tests/RESULTS.md`.
 
 **Done in v3.4.0:** one list of IBM sources (`js/ibm-sources.js`, `tests/check_sources.mjs`); a weekly IBM docs check; the *Last checked* stamp; the upgrade planner's readiness report (print, PDF, Markdown); content under CC BY 4.0 and code under MIT; scenario steps cite catalog facts by id (#136).

@@ -9,6 +9,7 @@ The short [README](../README.md) links here. Everything below is the previous RE
 - 👋 **Pick your role** and get a 3–5 step path → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **Know nothing yet?** Take the 10-minute course → [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
 - 🧱 **Learn the basics**: seven 2-minute lessons → [Basics 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
+- 🧰 **Use a BPM yourself**: build a process, approve tasks, change a rule, break a service and repair the instance in Monitor; eight missions → [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html)
 - 🧪 **Learn by doing**: a loan simulator and a 30-minute lab → [Lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab)
 - 🛠️ **Fix a problem**: 16 searchable symptoms → [Troubleshooting](https://xudaniel.github.io/webmethods-bpms-academy/#trouble)
 - 🎲 **Teach without laptops**: print a board and cards and play the engine around a table → [Classroom kit](https://xudaniel.github.io/webmethods-bpms-academy/kit.html)
@@ -17,8 +18,9 @@ The short [README](../README.md) links here. Everything below is the previous RE
 - 🌐 **Read it in Chinese** → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 
 <details>
-<summary><b>Everything you can do (23 features)</b></summary>
+<summary><b>Everything you can do (24 features)</b></summary>
 
+- 🧰 **Use a BPM yourself**: the BPM Sandbox has Request, Designer, My Inbox, Monitor, Rules and Server tabs, six people to sign in as and eight self-checking missions. It follows IBM's public webMethods BPM 12.1 documentation, cites the IBM page for each behaviour, and lists what it simplifies. A teaching simulation in the academy's own design, not IBM software → [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html)
 - 👋 **Pick your role** (New here, Customer, Business user, Process developer, Business analyst, Operations, Trainer) and get a 3–5 step path that ticks itself off → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - 📦 **Follow one story**: Mia's $1,200 laptop request travels through the whole course with Sam (manager), Priya (analyst), Leo (developer) and Omar (operations); each section shows the next moment and where her request is now → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **Know nothing? Take the 10-minute course**: five 2-minute steps (what a BPMS is, who does each step, the IBM webMethods parts, drawing to running, why it matters for AI agents), one picture each, then three quick checks → [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
