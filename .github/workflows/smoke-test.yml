@@ -18,7 +18,7 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,11 +30,13 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check JavaScript syntax
         run: |
-          for f in js/*.js js/zh/*.js sw.js; do node --check "$f"; done
+          for f in js/*.js js/zh/*.js js/sandbox/*.js sw.js; do node --check "$f"; done
       - name: Check bilingual knowledge base
         run: node tests/check_bilingual_kb.mjs
       - name: Check bilingual scenario track
         run: node tests/check_bilingual_scenarios.mjs
+      - name: Test the BPM Sandbox engine
+        run: node tests/sandbox_engine.test.mjs
       - name: Check one list of IBM sources
         run: node tests/check_sources.mjs
       - name: Verify fact catalog and official claim probes
@@ -43,3 +45,5 @@ jobs:
         run: python tests/run_for_real_verify.py
       - name: Run the smoke test
         run: python tests/smoke_test.py
+      - name: Play the BPM Sandbox (eight missions, English and Chinese, phone width)
+        run: python tests/sandbox_play.py

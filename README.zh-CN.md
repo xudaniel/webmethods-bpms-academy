@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.5.0"><img alt="Release v3.5.0" src="https://img.shields.io/badge/release-v3.5.0-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0"><img alt="Release v4.0.0" src="https://img.shields.io/badge/release-v4.0.0-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -13,7 +13,7 @@
 
 ### [▶ 打开课程，先选你的身份](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#start)
 
-[v3.0.0 发布说明](docs/RELEASE-NOTES-v3.0.0.md) · [English site](https://xudaniel.github.io/webmethods-bpms-academy/)
+**v4.0.0 新增：**[BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)，浏览器里一套能用的 BPM · [发布说明](docs/RELEASE-NOTES-v4.0.0.zh.md) · [v3.0.0 发布说明](docs/RELEASE-NOTES-v3.0.0.md) · [English site](https://xudaniel.github.io/webmethods-bpms-academy/)
 
 <p>
   <img src="assets/screenshots/role-picker.png" width="31%" alt="选择角色，获得专属学习路线">
@@ -30,7 +30,7 @@
 | # | 产品 | 你得到 | 你需要 |
 | --- | --- | --- | --- |
 | 1 | **浏览器课程** | 身份路线、带出处的知识库、[10 分钟速成](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#crash)、[阅读版](https://xudaniel.github.io/webmethods-bpms-academy/read.html?lang=zh) | 一个浏览器 |
-| 2 | **闯关和实验** | [BPMS 闯关](https://xudaniel.github.io/webmethods-bpms-academy/play.html?lang=zh)、[30 分钟实验](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#lab) | 一个浏览器（还不用引擎） |
+| 2 | **沙盒、闯关和实验** | [BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)（Designer、My Inbox、Monitor、Rules，还有一台可以弄坏的服务器；八个任务）、[BPMS 闯关](https://xudaniel.github.io/webmethods-bpms-academy/play.html?lang=zh)、[30 分钟实验](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#lab) | 一个浏览器（还不用引擎） |
 | 3 | **实战场景** | [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)（10.15 → 12.1，只用 IBM 官方页面，附可打印或邮件发送的准备度报告）· [场景](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html?lang=zh)：没有 MWS、卡住或失败的实例、Process Engine 性能 | 一个浏览器，加上你手上这套系统的实际情况 |
 | 4 | **在真引擎上跑** | [BPM 12.1 Process Engine 路线](https://xudaniel.github.io/webmethods-bpms-academy/run.html?lang=zh) · [文件](examples/run-for-real/README.zh-CN.md) | IBM 授权、许可证、Docker |
 
@@ -50,7 +50,7 @@
 
 ### 如何引用
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.5.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 4.0.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub 的 **Cite this repository**（来自 [`CITATION.cff`](CITATION.cff)）会给出同样的 APA 和 BibTeX。转用或改编时，请署名为 **Daniel Yuanpeng Xu** 并链接到本仓库。
 

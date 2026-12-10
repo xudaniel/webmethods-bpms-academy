@@ -191,6 +191,8 @@ GitHub Actions 会在每个 pull request 上自动运行同一个测试（`.gith
 
 **每次发布前：** 运行 `python3 tools/verify_fact_claims.py --stamp`。引用的 IBM 原文全部找到时，它会把当天日期和数量写进 `js/verified.js`，升级规划、实战场景和知识库会显示出来。两次发布之间，`.github/workflows/ibm-check.yml` 每周一自动复核一次；有原文找不到就开一个带 `ibm-docs-drift` 标签的 issue，复核重新通过后自动关闭。
 
+**v4.0.0 已完成：** BPM 沙盒（`sandbox.html`）。引擎在 `js/sandbox/engine.js`（不依赖 DOM），数据和任务在 `js/sandbox/data.js`，界面在 `js/sandbox/app.js`。要修改某条行为：先找到 IBM 的原文句子，把它加到 `tools/verify_official.py` 的 `SANDBOX_CHECKS` 里，再改引擎，在 `tests/sandbox_engine.test.mjs` 里加一个以这条行为命名的测试，并在对应标签页的"真实产品是怎么做的"列表里标出页面（`data.js` 里的 `real`，键来自 `js/ibm-sources.js`）。IBM 页面没有说明的地方，要在"这个沙盒做了哪些简化"里写明。运行 `node tests/sandbox_engine.test.mjs` 和 `python3 tests/sandbox_play.py`。不要复制任何 IBM 的界面、图标或标志。
+
 **v3.5.0 已完成：** 知识库每条事实的编号都能打开预先填好的「报告一条事实」issue 表单（`.github/ISSUE_TEMPLATE/fact-report.yml`）；用户测试改为 20 分钟，新增升级任务和核对事实任务；结果记在 `docs/user-tests/RESULTS.md`。
 
 **v3.4.0 已完成：** 统一的 IBM 来源清单（`js/ibm-sources.js`、`tests/check_sources.mjs`）；每周 IBM 文档复核；「最近一次核对」日期；升级规划的准备度报告（打印、PDF、Markdown）；内容采用 CC BY 4.0、代码采用 MIT；实战场景的步骤按编号引用事实目录（#136）。

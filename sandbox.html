@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>BPM Sandbox — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="A working BPM in your browser: change a process model, run it, approve a task, change a rule, and find and repair an instance. It behaves as IBM's public webMethods BPM 12.1 documentation describes. A teaching simulation by Daniel Yuanpeng Xu, not IBM software.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/sandbox.css">
+</head>
+<body class="run-page sandbox-page">
+<header>
+  <h1 data-i18n="sb.h1">BPM Sandbox</h1>
+  <p data-i18n="sb.lead">A working BPM in your browser. Change a process, run it, approve a task, change a rule, repair an instance.</p>
+  <p><a href="index.html" style="color:#fff" data-i18n="sb.back">← Back to the course</a></p>
+</header>
+<div class="sb-bar" id="sb-bar" role="region" aria-label="Sandbox controls" data-i18n-attr="aria-label:sb.bar.aria">
+  <label><span data-i18n="sb.user">Signed in as</span> <select id="sb-user"></select></label>
+  <span class="sb-clock" id="sb-clock" title="Sandbox clock"></span>
+  <button class="btn secondary" type="button" id="sb-plus-hour" data-i18n="sb.hour">+1 hour</button>
+  <button class="btn secondary" type="button" id="sb-plus-day" data-i18n="sb.day">+1 day</button>
+</div>
+<nav class="sb-nav" id="sb-nav" aria-label="Sandbox applications" data-i18n-attr="aria-label:sb.nav.aria"></nav>
+<main>
+  <p class="callout sb-notice" id="sb-notice" data-i18n="sb.notice"><strong>A teaching simulation, not IBM software.</strong> It follows IBM's public webMethods BPM 12.1 documentation, in this academy's own design. Everything stays in this browser. <a href="#sb-simplified">What is simplified</a></p>
+  <div id="sb-toast" class="sb-toast" role="status" aria-live="polite" hidden></div>
+  <section class="sb-panel" id="sb-missions"></section>
+  <section class="sb-panel" id="sb-request" hidden></section>
+  <section class="sb-panel" id="sb-designer" hidden></section>
+  <section class="sb-panel" id="sb-inbox" hidden></section>
+  <section class="sb-panel" id="sb-monitor" hidden></section>
+  <section class="sb-panel" id="sb-rules" hidden></section>
+  <section class="sb-panel" id="sb-server" hidden></section>
+
+  <article class="card" id="sb-simplified">
+    <details class="sb-fold" id="sb-simp-details">
+      <summary data-i18n="sb.simp.h">What this sandbox simplifies</summary>
+      <ul id="sb-simp-list"></ul>
+      <p data-i18n="sb.about">This sandbox uses the names, menu paths, statuses and actions that IBM's public webMethods BPM 12.1 documentation describes. The screens are this academy's own design: no IBM screen, icon or logo is copied, and nothing here connects to a real server. Personal project by Daniel Yuanpeng Xu; not affiliated with or endorsed by IBM, Software AG or any IBM competitor.</p>
+    </details>
+    <p class="sources" data-verified="plain"></p>
+  </article>
+  <article class="card" id="sb-sources-card">
+    <details class="sb-fold">
+      <summary data-i18n="sb.src.h">Sources (all IBM, all public)</summary>
+      <ol class="sources" id="sb-sources"></ol>
+    </details>
+    <p class="sources" data-i18n="sb.src.more">Read the facts behind it in the <a href="index.html#knowledge">knowledge base</a>, then <a href="run.html">run a real Process Engine</a>.</p>
+  </article>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0" id="version">v4.0.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=fact-report.yml&amp;topic=BPM%20Sandbox">report a problem</a> · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/sandbox.js"></script>
+<script>I18N.page();</script>
+<script src="js/verified.js"></script>
+<script src="js/ibm-sources.js"></script>
+<script src="js/sandbox/engine.js"></script>
+<script src="js/sandbox/data.js"></script>
+<script src="js/sandbox/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

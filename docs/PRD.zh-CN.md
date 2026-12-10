@@ -5,7 +5,7 @@
 > ### ✍️ 作者和产品负责人：**Daniel Yuanpeng Xu**
 > IBM webMethods BPMS 学院由 Daniel 创建。课程体系、知识库、使用指南、示意图、动手实验、这份 PRD 和每一段「作者观点」，都由他构思、设计、主导、审阅并发布；每一个版本也由他维护。[GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**状态：** 已上线 · **当前版本：** [v3.5.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.5.0)，2026 年 12 月 6 日 · **首个版本：** v1.0.0，2026 年 11 月 15 日
+**状态：** 已上线 · **当前版本：** [v4.0.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0)，2026 年 12 月 10 日 · **首个版本：** v1.0.0，2026 年 11 月 15 日
 **网站：** <https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh> · **更新日志：** [CHANGELOG.md](../CHANGELOG.md)
 
 > 独立学习资料。不是 IBM 官方网站，与 IBM 无关，也未获 IBM 认可。本文只使用公开信息。
@@ -14,7 +14,7 @@
 
 - **是什么：** 一个免费、手机优先的网站，教 IBM webMethods BPMS：它是什么、实际怎么运行、日常怎么用，以及 AI 智能体到来之后流程平台为什么更重要。全站中英双语，可以装到手机上，离线可用，打印效果干净。
 - **给谁用：** 首先是**新手**和**客户**；其次是**每天使用产品的人**（业务用户、流程开发者、业务分析师、运维）；还有讲授它的**讲师和售前**。
-- **现在有什么（v3.5.0）：** 26 个课程栏目；带出处的知识库（25 个主题、199 条事实）；身份路线、使用指南、速查卡和自测；10 分钟速成和 Basics 101；动手实验；模拟器、修图闯关、值班演练和小游戏；面向受监管行业的合规控制和高管简报；23 章的阅读版；优化入门页；不用电脑也能上课的不插电课堂套件；「在真引擎上跑」（自己启动一台有出处的 BPM 12.1 Process Engine）；只用 IBM 官方来源做成的 10.15 → 12.1 升级规划；以及「实战场景」轨（升级、没有 MWS、卡住/失败的实例、Process Engine 性能）。身份选择是正门。README 收成一屏。
+- **现在有什么（v4.0.0）：** BPM 沙盒，读者通过八个任务亲手使用 Designer、My Inbox、Monitor、Rules 和一台服务器（[PRD-v4.0.0.zh.md](PRD-v4.0.0.zh.md)）；26 个课程栏目；带出处的知识库（25 个主题、199 条事实）；身份路线、使用指南、速查卡和自测；10 分钟速成和 Basics 101；动手实验；模拟器、修图闯关、值班演练和小游戏；面向受监管行业的合规控制和高管简报；23 章的阅读版；优化入门页；不用电脑也能上课的不插电课堂套件；「在真引擎上跑」（自己启动一台有出处的 BPM 12.1 Process Engine）；只用 IBM 官方来源做成的 10.15 → 12.1 升级规划；以及「实战场景」轨（升级、没有 MWS、卡住/失败的实例、Process Engine 性能）。身份选择是正门。README 收成一屏。
 
 ## 2. 要解决的问题
 
@@ -74,7 +74,7 @@
 
 ## 6. 范围和验收标准
 
-### 6.1 产品现在包含的内容（v3.5.0）
+### 6.1 产品现在包含的内容（v4.0.0）
 
 下面每一项都由冒烟测试在每个拉取请求上检查：手机宽度（390 × 844），不能有 JavaScript 错误。
 
@@ -90,6 +90,7 @@
 | 巩固 | 术语表（50 个）、测验（41 题）、间隔复习的复习本 | 答错的题会再次出现 |
 | 教学 | 3 小时工作坊方案；不插电课堂套件：棋盘、12 张申请卡、规则卡和控制卡、8 张事件卡、审计日志表和参考答案 | 套件中英文都能正常显示、手机上不横向滚动；开课教学链接到它 |
 | 阅读和打印 | 阅读版（23 章，含插图和答案）；优化入门页 | 两种语言都能打开 |
+| BPM 沙盒 | `sandbox.html`：Request、Designer、My Inbox、Monitor、Rules、Server 和八个任务；引擎遵循 IBM 公开的 12.1 文档；33 条带出处的"真实产品是怎么做的"；一份简化清单 | `tests/sandbox_engine.test.mjs`（32 个测试）和 `tests/sandbox_play.py`（八个任务、中英文、360 像素）通过 |
 | 在真引擎上跑 | `run.html` 和 `examples/run-for-real/`：实验之后一台有出处的 BPM 12.1 Process Engine | 两种语言都能打开，引用 helm 示例，360 px 不横向滚动 |
 | 升级规划 | `upgrade.html`：到 2027 年 10 月 31 日的倒计时、12 项准备度自查（勾选后生成带出处的计划）、按 IBM 12.1 指南顺序排列的 15 个升级步骤，以及 IBM 页面没写的问题；**准备度报告**（回答、带出处的待办、步骤进度、要问 IBM 的问题和来源），可打印、另存为 PDF 或下载为 Markdown；`tools/verify_official.py` 逐页复核每个官方页面上的原文 | 两种语言都能打开；正文里所有链接都指向 www.ibm.com；勾选一项就加一条带出处的待办；报告列出勾选的待办和它的 IBM 来源；360 px 不横向滚动 |
 | 可信度 | 升级规划和实战场景共用一份 IBM 来源清单（`js/ibm-sources.js`，由 `tests/check_sources.mjs` 把关）；GitHub Actions 每周复核每一句引用的 IBM 原文，页面有变就开 issue；升级规划、实战场景和知识库显示「最近一次对照 IBM 官方页面核对」日期 | 三个页面两种语言都显示核对日期；来源检查通过 |
@@ -170,12 +171,13 @@ v1.0.0 包括：「从这里开始」讲解、IBM webMethods 品牌、7 个主�
 **Daniel Yuanpeng Xu** 是作者和产品负责人，在多伦多从事业务流程和决策自动化方向的产品管理工作。他确定产品方向、定义用户和范围、挑选并核实公开来源、撰写「作者观点」框架、主导并审阅每一处改动，并决定每一次发布。本学院是他的独立作品，与 IBM 无关，也未获 IBM 认可。
 
 - **联系：** [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
-- **引用：** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.5.0). https://github.com/xudaniel/webmethods-bpms-academy
+- **引用：** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v4.0.0). https://github.com/xudaniel/webmethods-bpms-academy
 
 ## 14. 版本历史
 
 | 版本 | 日期 | 发布内容 |
 | --- | --- | --- |
+| 4.0.0 | 2026-12-10 | BPM 沙盒：浏览器里一套能用的 BPM（Request、Designer、My Inbox、Monitor、Rules、Server，八个任务），遵循 IBM 公开的 12.1 文档，每条行为都有出处，并由 32 个引擎测试和一套中英文通关测试保护。[PRD-v4.0.0.zh.md](PRD-v4.0.0.zh.md) |
 | 3.5.0 | 2026-12-06 | 向真实读者学习：知识库每条事实的编号都能打开预先填好的 GitHub「报告一条事实」表单；用户测试延长到 20 分钟，新增升级任务和核对事实任务；新增结果记录（`docs/user-tests/RESULTS.md`）。 |
 | 3.4.0 | 2026-12-06 | 可信与复用：升级规划和实战场景共用一份 IBM 来源清单，并在 CI 里检查；每周 IBM 文档复核，发现变化就开 issue；「最近一次对照 IBM 官方页面核对」日期；升级规划的准备度报告（打印、PDF、Markdown）；内容采用 CC BY 4.0、代码采用 MIT；实战场景的步骤按编号引用事实目录（#136）。 |
 | 3.3.1 | 2026-11-30 | 所有页面的声明统一为「个人项目」，并写明与 IBM、Software AG 及 IBM 竞争对手均无关（#131），实战场景页也一并统一；链接审计里两条断掉的备注补全；手机指南的二维码图片加入离线缓存（#126）。 |

@@ -7,6 +7,7 @@ every sentence is still there. Run it before a release:
 
     python3 tools/verify_official.py            # all checks
     python3 tools/verify_official.py --list     # print the pages it reads
+    python3 tools/verify_official.py --sandbox  # only the pages behind the BPM Sandbox
 
 Exit code 0 means every sentence was found. Needs network access to www.ibm.com and curl.
 """
@@ -14,6 +15,7 @@ import html
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 I = "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic="
 
@@ -397,6 +399,129 @@ CHECKS = [
     ]),
 ]
 
+# ---------------- BPM Sandbox (v4.0): the documented behaviour that sandbox.html imitates ----------------
+# Each sentence is a rule the simulator follows (js/sandbox/engine.js). If IBM changes one, the weekly
+# check fails and the sandbox must be looked at again.
+_MON = "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic="
+_PE = "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic="
+_TE = "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic="
+_BR = "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic="
+SANDBOX_CHECKS = [
+    # versions and "enabled for execution"
+    (_PE + "processes-about-enabling", [
+        "Processes that you build and upload for execution are not automatically enabled.",
+    ]),
+    (_MON + "models-enabling-disabling-process-model-versions", [
+        "Only one version of a process model can be enabled at any time.",
+        "If no versions of a process model are enabled, the Process Engine will not start any process instances of the process model.",
+        "When a model version is disabled, Process Engine will not use the model version for new process instances.",
+    ]),
+    (_PE + "processes-working-process-versions", [
+        "Upon initial creation, the process version is 1.",
+    ]),
+    # gateways, transitions, joins, failure
+    (_PE + "steps-about-gateway-types", [
+        "Diverging behavior: Only one of the available output transition paths can be taken.",
+        "The default transition path (optional) is taken if none of the conditions on the other transition paths are true.",
+        "If no transition path is true and a default path is not available, a run-time exception occurs.",
+        "Converging behavior: All input transition paths are merged in an AND join (waits for all inbound paths).",
+    ]),
+    (_PE + "processing-process-expression-evaluation-logic", [
+        'If an expression has a field reference and that field does not exist in the pipeline, the expression is evaluated as "false".',
+    ]),
+    (_PE + "processing-about-joins", [
+        "The step processes the incoming data only when all incoming transitions are satisfied (that is, provide data).",
+        "The step processes the incoming data when any incoming transition is satisfied (that is, provides data).",
+    ]),
+    (_PE + "processing-about-step-failure-behavior", [
+        "even though a step in one track fails, the remaining tracks continue executing to a logical conclusion",
+    ]),
+    (_PE + "steps-about-boundary-intermediate-events", [
+        "You cannot configure interrupting boundary event behavior for call activities, rule tasks, or user tasks.",
+    ]),
+    (_PE + "steps-about-task-types", [
+        "Tasks are one type of activity.",
+    ]),
+    # logging levels and quality of service
+    (_MON + "logging-about-process-model-levels", [
+        "5 - Process and all events, activities, and looped activities",
+        "4 - Process and start events",
+        "3 - Process only",
+        "2 - Errors only",
+    ]),
+    (_MON + "logging-configuring-settings-process-model-version", [
+        "A Minimum Logging Level setting is specified in Designer for each process model version.",
+    ]),
+    (_PE + "service-setting-quality-process", [
+        "At generation time, the Minimum Logging Level is set in IBM webMethods Monitor based on this value.",
+        "Select Volatile Tracking to specify that the Process Engine stores process status in memory.",
+    ]),
+    # Monitor: statuses and actions
+    (_MON + "instance-about-process-statuses", [
+        "Execution of the process instance was suspended, but has now been resumed.",
+        "The process has started, but not all steps have completed.",
+    ]),
+    (_MON + "step-about-process-instance-statuses", [
+        "A join definition for the step has not been satisfied.",
+        "Step is waiting for an event to occur (for example, the step might be waiting for a document to arrive).",
+    ]),
+    (_MON + "monitoring-stopping-suspending-resuming-process-instance", [
+        "You can stop any process instance except those with the status, Completed, Failed, Failed (Escalated), or Stopped.",
+        "You can pause any process instance except those with the status, Completed, Failed, Failed (Escalated), or Suspended.",
+        "Resume a currently suspended process instance (that is, any process with the status, Suspended).",
+    ]),
+    (_MON + "monitoring-about-resubmitting-process-instances-process-steps", [
+        "A failed step is automatically enabled for resubmission, and the pipeline at the point of failure is automatically logged by the Process Engine and made available to Monitor.",
+    ]),
+    (_MON + "models-enabling-disabling-step-resubmission", [
+        "provided you have first enabled the step for resubmission before the process instance began executing",
+        "you must set the process model logging level to a level that will log the input pipelines for those steps",
+    ]),
+    # Task Engine
+    (_TE + "webmethods-about-my-inbox", [
+        "displays all of the tasks that have been assigned to you, either directly to your user account, or indirectly, through a role or group that you are a member of",
+    ]),
+    (_TE + "overview-task-status-life-cycle", [
+        "Only Active tasks appear in the user inboxes.",
+        "The task has expired as a result of a manual action by a user or as a result of a task event evaluation.",
+    ]),
+    (_TE + "webmethods-accepting-task", [
+        "By default, a task can be accepted by only one user at a time",
+    ]),
+    (_TE + "assignment-differences-in-task-delegation", [
+        "tasks can be delegated only to individual users",
+    ]),
+    (_TE + "actions-completing-task", [
+        "If the task is part of an automated process, the process receives the task completion information and continues on to the next step.",
+    ]),
+    (_TE + "task-process-implications-when-deleting", [
+        "When a task is Completed, Cancelled, or Expired, the task business data is delivered to the process and the process will continue its execution.",
+        "Therefore, it is possible to implement transition logic based on a status value of Completed, Cancelled, or Expired.",
+    ]),
+    # Business Rules
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=tables-about-decision-table-processing-modes", [
+        "The order of rules in a decision table does not imply order of execution.",
+        "The rules are evaluated and executed from top to bottom.",
+    ]),
+    (_BR + "table-setting-in-effect-date-rule-level", [
+        "As a default, the rules of a decision table are always in effect.",
+    ]),
+    (_BR + "server-hot-deploying-rule-project", [
+        "You cannot hot deploy a decision entity that contains unsaved changes or errors.",
+    ]),
+    (_BR + "webmethods-hot-deploying-rule-projects-integration-server", [
+        "Rules Engine exists on Integration Server as part of the WmBusinessRules package.",
+    ]),
+]
+# One entry per page: a sandbox sentence about a page that is already listed joins that page's list.
+_by_url = {u: lst for u, lst in CHECKS}
+for _u, _lst in SANDBOX_CHECKS:
+    if _u in _by_url:
+        _by_url[_u].extend(x for x in _lst if x not in _by_url[_u])
+    else:
+        CHECKS.append((_u, list(_lst)))
+        _by_url[_u] = CHECKS[-1][1]
+
 
 def norm(s):
     s = html.unescape(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace(" ", " ")
@@ -413,14 +538,22 @@ def page_text(url):
 
 def main():
     extra = [a for a in sys.argv[1:] if a.startswith("--")]
+    checks = CHECKS
+    if "--sandbox" in extra:  # only the pages behind sandbox.html
+        urls = {u for u, _ in SANDBOX_CHECKS}
+        checks = [(u, lst) for u, lst in CHECKS if u in urls]
     if "--list" in extra:
-        for url, _ in CHECKS:
+        for url, _ in checks:
             print(url)
         return 0
     missing = 0
     total = 0
-    for url, sentences in CHECKS:
-        text = page_text(url)
+    # Read the pages a few at a time: one after another, 120 pages take about ten minutes.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        texts = list(pool.map(page_text, [u for u, _ in checks]))
+    for (url, sentences), text in zip(checks, texts):
+        if len(text) < 200:
+            text = page_text(url)  # one more try, alone
         if len(text) < 200:
             print(f"UNREACHABLE  {url}")
             missing += len(sentences)
@@ -431,7 +564,7 @@ def main():
             if norm(s) not in text:
                 missing += 1
                 print(f"NOT FOUND    {s!r}\n             on {url}")
-    print(f"{total - missing}/{total} sentences found on {len(CHECKS)} official IBM pages")
+    print(f"{total - missing}/{total} sentences found on {len(checks)} official IBM pages")
     return 1 if missing else 0
 
 

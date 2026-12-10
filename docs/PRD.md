@@ -5,7 +5,7 @@
 > ### ✍️ Author and product owner: **Daniel Yuanpeng Xu**
 > Daniel created the IBM webMethods BPMS Academy. He conceived, designed, directed, reviewed and published the curriculum, the knowledge base, the guides, the diagrams, the lab, this PRD and every *Author's view*, and he maintains every release. [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**Status:** live · **Current release:** [v3.5.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.5.0), 6 Dec 2026 · **First release:** v1.0.0, 15 Nov 2026
+**Status:** live · **Current release:** [v4.0.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0), 10 Dec 2026 · **First release:** v1.0.0, 15 Nov 2026
 **Live site:** <https://xudaniel.github.io/webmethods-bpms-academy/> · **Changelog:** [CHANGELOG.md](../CHANGELOG.md)
 
 > Independent learning resource. Not an official IBM site, and not affiliated with or endorsed by IBM. This document uses public information only.
@@ -14,7 +14,7 @@
 
 - **What:** A free, phone-first website that teaches IBM webMethods BPMS: what it is, how it behaves, how to use it day to day, and why process platforms matter now that AI agents are arriving. Fully bilingual (English and Simplified Chinese), installable, works offline and prints cleanly.
 - **For whom:** First for **beginners** and **customers**. Then for the **people who use the product every day** (business users, process developers, business analysts, operations) and the **trainers and presenters** who teach it.
-- **What it includes today (v3.5.0):** 26 course sections; a cited knowledge base of 25 topics and 199 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; a Run it for real track (a cited BPM 12.1 Process Engine you start yourself); an upgrade planner for 10.15 → 12.1 built from official IBM sources only; and a scenario track (*Solve real problems*) for upgrade, living without MWS, stuck/failed instances and Process Engine performance. The role picker is the front door. The README is one screen.
+- **What it includes today (v4.0.0):** a BPM Sandbox where the reader uses Designer, My Inbox, Monitor, Rules and a server through eight missions ([PRD-v4.0.0.md](PRD-v4.0.0.md)); 26 course sections; a cited knowledge base of 25 topics and 199 facts; role paths, how-to guides, cheat sheets and self-checks; a 10-minute course and Basics 101; a hands-on lab; simulators, puzzles, drills and games; controls for regulated industries with executive briefs; a reading version of 23 chapters; an optimization primer; an unplugged classroom kit; a Run it for real track (a cited BPM 12.1 Process Engine you start yourself); an upgrade planner for 10.15 → 12.1 built from official IBM sources only; and a scenario track (*Solve real problems*) for upgrade, living without MWS, stuck/failed instances and Process Engine performance. The role picker is the front door. The README is one screen.
 
 ## 2. Problem
 
@@ -74,7 +74,7 @@
 
 ## 6. Scope and acceptance criteria
 
-### 6.1 What the product includes (v3.5.0)
+### 6.1 What the product includes (v4.0.0)
 
 Every item below is checked by the smoke test on each pull request, at phone width (390 × 844), with no JavaScript errors.
 
@@ -90,6 +90,7 @@ Every item below is checked by the smoke test on each pull request, at phone wid
 | Remember | Glossary (50 terms), quiz (41 questions), review book with spaced review | Wrong answers reappear |
 | Teach | 3-hour workshop plan; unplugged classroom kit with board, 12 request cards, rule and control cards, 8 event cards, audit log sheet and answer key | Kit renders in both languages without sideways scrolling; Teach links to it |
 | Read and print | Reading version (23 chapters, figures, answer keys); optimization primer page | Pages load in both languages |
+| BPM Sandbox | `sandbox.html`: Request, Designer, My Inbox, Monitor, Rules, Server and eight missions; an engine that follows IBM's public 12.1 documentation; 33 cited *How the real product does it* lines; a list of what it simplifies | `tests/sandbox_engine.test.mjs` (32 tests) and `tests/sandbox_play.py` (eight missions, both languages, 360 px) pass |
 | Run it for real | `run.html` and `examples/run-for-real/`: a cited BPM 12.1 Process Engine after the lab | Page loads in both languages, cites the helm example, no sideways scroll at 360 px |
 | Upgrade planner | `upgrade.html`: countdown to 31 Oct 2027, a 12-item readiness check that builds a cited plan, 15 upgrade steps in the order of IBM's 12.1 guide, and what IBM's pages do not say; a **readiness report** (answers, cited to-dos, step progress, questions for IBM and sources) to print, save as PDF or download as Markdown; `tools/verify_official.py` re-checks a sentence on every official page | Page loads in both languages; every link in the page body goes to www.ibm.com; ticking a check adds a cited item; the report lists the ticked to-do and its IBM sources; no sideways scroll at 360 px |
 | Trust | One list of IBM sources for the planner and scenarios (`js/ibm-sources.js`, guarded by `tests/check_sources.mjs`); a weekly GitHub Actions check of every quoted IBM sentence that opens an issue when a page changes; a *Last checked against IBM's pages* stamp on the planner, scenarios and knowledge base | The stamp shows on all three pages in both languages; the source check passes |
@@ -170,12 +171,13 @@ Because the site collects no analytics by design, success is measured from outsi
 **Daniel Yuanpeng Xu** is the author and product owner. He is a product manager in business process and decision automation, based in Toronto. He set the product direction, defined the audiences and scope, chose and verified the public sources, wrote the *Author's view* frameworks, directed and reviewed every change, and decides each release. The academy is his independent work and is not affiliated with or endorsed by IBM.
 
 - **Contact:** [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
-- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v3.5.0). https://github.com/xudaniel/webmethods-bpms-academy
+- **Cite as:** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v4.0.0). https://github.com/xudaniel/webmethods-bpms-academy
 
 ## 14. Release history
 
 | Version | Date | What shipped |
 | --- | --- | --- |
+| 4.0.0 | 2026-12-10 | The BPM Sandbox: a working BPM in the browser (Request, Designer, My Inbox, Monitor, Rules, Server, eight missions) that follows IBM's public 12.1 documentation, cites each behaviour, and is tested by 32 engine tests and a bilingual playthrough. [PRD-v4.0.0.md](PRD-v4.0.0.md) |
 | 3.5.0 | 2026-12-06 | Learn from real readers: each knowledge fact's id opens a prefilled GitHub *Report a fact* form; the user test grows to 20 minutes with an upgrade task and a fact-check task; a results log (`docs/user-tests/RESULTS.md`). |
 | 3.4.0 | 2026-12-06 | Trust and reuse: one list of IBM sources for the planner and scenarios, checked in CI; a weekly IBM docs check that opens an issue on drift; a *Last checked against IBM's pages* stamp; the upgrade planner's readiness report (print, PDF, Markdown); content under CC BY 4.0 and code under MIT; scenario steps cite catalog facts by id (#136). |
 | 3.3.1 | 2026-11-30 | Every page notice says "personal project" and names IBM, Software AG and IBM competitors (#131), including the scenarios page; two cut-off notes in the link audit restored; the phone-guide QR image is cached offline (#126). |

@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v3.5.0"><img alt="Release v3.5.0" src="https://img.shields.io/badge/release-v3.5.0-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0"><img alt="Release v4.0.0" src="https://img.shields.io/badge/release-v4.0.0-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -13,7 +13,7 @@
 
 ### [▶ Open the course and pick your role](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 
-[Release notes v3.0.0](docs/RELEASE-NOTES-v3.0.0.md) · [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
+**New in v4.0.0:** the [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html), a working BPM in the browser · [release notes](docs/RELEASE-NOTES-v4.0.0.md) · [v3.0.0 notes](docs/RELEASE-NOTES-v3.0.0.md) · [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 
 <p>
   <img src="assets/screenshots/role-picker.png" width="31%" alt="Who are you? Pick a role and get a personal path">
@@ -30,7 +30,7 @@
 | # | Product | You get | You need |
 | --- | --- | --- | --- |
 | 1 | **Browser course** | Role path, cited knowledge base, [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash), [reading version](https://xudaniel.github.io/webmethods-bpms-academy/read.html) | A browser |
-| 2 | **Quest and lab** | [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html), [30-minute lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab) | A browser (no engine) |
+| 2 | **Sandbox, quest and lab** | [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html) (Designer, My Inbox, Monitor, Rules and a server you can break; eight missions), [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html), [30-minute lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab) | A browser (no engine) |
 | 3 | **Solve real problems** | [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html) (10.15 → 12.1, official IBM pages only, with a readiness report to print or email) · [Scenarios](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html): without MWS, stuck or failed instances, Process Engine performance | A browser, and the facts of your own system |
 | 4 | **Run it for real** | [BPM 12.1 Process Engine track](https://xudaniel.github.io/webmethods-bpms-academy/run.html) · [files](examples/run-for-real/README.md) | IBM entitlement, license, Docker |
 
@@ -50,7 +50,7 @@ He set the product direction, defined the audiences and scope, chose and checked
 
 ### How to cite
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 3.5.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 4.0.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) gives the same citation in APA and BibTeX. If you reuse or adapt any material, please credit **Daniel Yuanpeng Xu** and link to this repository.
 

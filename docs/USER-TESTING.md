@@ -36,6 +36,16 @@ Three people, one from each group. The fourth task suits the customer-facing and
    4. What is missing?
    5. From 0 to 10, how likely are you to share it with a colleague? Who?
 
+## Add-on: the BPM Sandbox (10 minutes, since v4.0)
+
+Run it after the script above or as its own session. Open the [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html) and say only: "This is a practice BPM system. Do mission 1, then mission 5." Do not explain the tabs.
+
+- **Mission 1** (run your first process). Success: they submit a request and open the Completed instance in Monitor without help.
+- **Mission 5** (repair a failed instance). Success: they find the failed step, make the service work again and resubmit. Note whether they notice the *Switch to …* button when a person lacks the privilege.
+- Then ask: "Is this IBM's software?" Success: they say no, it is a simulation. If they are unsure, the notice at the top is not doing its job.
+
+Record the minutes per mission, where they got stuck and one quote, in the same feedback form.
+
 ## What to record
 
 For each task: time taken, whether they succeeded, where they got stuck and one short quote. Then file the session with the [feedback form](https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=feedback.yml), without names, and add one row to the [results log](user-tests/RESULTS.md).
@@ -63,6 +73,8 @@ Fix anything that stopped two or more people. Fix wrong facts at once and cite t
 5. **任务 4，升级（4 分钟）：** "客户在用 webMethods BPM 10.15，而且还有正在运行的流程实例。查出支持什么时候结束、运行中的实例要怎么处理，再给他一份可以带回团队的材料。" 完成标准：找到升级规划，读出 10.15 支持结束日期（2027 年 10 月 31 日），勾选「升级时仍有流程实例在运行」，并打开准备度报告（打印或下载算加分）。这一项最适合面对客户和做运维的测试者，但每个人都做。
 6. **核对事实（1 分钟）：** "如果你觉得这里某条事实不对，你会怎么告诉作者？" 完成标准：找到知识库里事实编号旁边的 ⚑，或页面底部的 *report a problem* 链接。不要让对方真的提交测试报告。
 7. **五个问题（4 分钟）：** 哪里让你困惑或变慢？哪些内容你工作中会用？有没有看起来错误或过时的地方？缺什么？0 到 10 分，你多愿意推荐给同事？推荐给谁？
+
+**加测：BPM 沙盒（10 分钟，v4.0 起）：** 可以接在上面的流程之后，也可以单独做一次。打开 [BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)，只说一句："这是一套用来练习的 BPM 系统。先做任务 1，再做任务 5。"不要解释各个标签页。任务 1 的完成标准：不用帮忙就提交申请，并在 Monitor 里打开 Completed 的实例。任务 5 的完成标准：找到失败的步骤，让服务恢复，再重新提交；留意对方有没有注意到权限不够时出现的"切换到…"按钮。最后问一句："这是 IBM 的软件吗？"完成标准：对方回答不是，是模拟。如果对方不确定，说明页面顶部的提示没起作用。每个任务的用时、卡在哪里、一句原话，记在同一张反馈表里。
 
 **记录：** 每个任务的用时、是否完成、卡在哪里、一句原话。之后用[反馈表](https://github.com/Xudaniel/webmethods-bpms-academy/issues/new?template=feedback.yml)提交，不写姓名，并在[结果记录](user-tests/RESULTS.md)里加一行。
 
