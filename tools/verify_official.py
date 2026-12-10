@@ -15,6 +15,7 @@ import html
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 I = "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic="
 
@@ -547,8 +548,12 @@ def main():
         return 0
     missing = 0
     total = 0
-    for url, sentences in checks:
-        text = page_text(url)
+    # Read the pages a few at a time: one after another, 120 pages take about ten minutes.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        texts = list(pool.map(page_text, [u for u, _ in checks]))
+    for (url, sentences), text in zip(checks, texts):
+        if len(text) < 200:
+            text = page_text(url)  # one more try, alone
         if len(text) < 200:
             print(f"UNREACHABLE  {url}")
             missing += len(sentences)
