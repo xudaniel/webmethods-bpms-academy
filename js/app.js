@@ -7,11 +7,18 @@
   // ---------- navigation (hash-aware so sections can be linked) ----------
   const navBtns = document.querySelectorAll("nav button[data-section]");
   function show(id) {
+    let topic = null;
+    const el = $(id);
+    if (el && /^kb-/.test(id) && !el.classList.contains("section") && el.closest(".section")) {
+      topic = el;
+      id = el.closest(".section").id;
+    }
     if (!$(id) || !$(id).classList.contains("section")) id = "start";
     navBtns.forEach((b) => b.classList.toggle("active", b.dataset.section === id));
     document.querySelectorAll(".section").forEach((s) => s.classList.toggle("active", s.id === id));
-    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
-    window.scrollTo(0, 0);
+    const hash = topic ? topic.id : id;
+    if (location.hash !== "#" + hash) history.replaceState(null, "", "#" + hash);
+    if (topic) topic.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
   }
   navBtns.forEach((b) => b.addEventListener("click", () => show(b.dataset.section)));
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -247,7 +254,15 @@
     box.dataset.done = 1; answered++;
     box.querySelectorAll("button")[q.c].classList.add("correct");
     if (j === q.c) correct++; else { b.classList.add("wrong"); window.REVIEW && window.REVIEW.miss("quiz", box.dataset.i); }
-    box.querySelector(".explain").textContent = q.e;
+    const ex = box.querySelector(".explain");
+    ex.textContent = q.e;
+    if (q.fact) {
+      const a = document.createElement("a");
+      a.className = "quiz-fact kb-fact-id";
+      a.href = "#kb-" + q.fact.replace(/\.\d+$/, "");
+      a.textContent = q.fact;
+      ex.append(" ", T("Fact ", "事实 "), a);
+    }
     $("quiz-score").textContent = T(`Score: ${correct} / ${answered}`, `得分：${correct} / ${answered}`) + (answered === A.quiz.length ? T(" — done!", "：全部完成！") : "");
   });
 
