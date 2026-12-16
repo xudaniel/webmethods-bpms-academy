@@ -2,7 +2,7 @@
 // after every quoted sentence was found; do not edit the VERIFIED line by hand.
 // Fills every element with a data-verified attribute (planner, scenarios, knowledge base).
 // A weekly GitHub Actions job (.github/workflows/ibm-check.yml) repeats the check and opens an issue if a page changed.
-window.VERIFIED = {"date": "2026-12-10", "sentences": 213, "pages": 120, "facts": 199};
+window.VERIFIED = {"date": "2026-12-16", "sentences": 331, "pages": 138, "facts": 240};
 (function () {
   const V = window.VERIFIED;
   if (!V || !V.date) return;

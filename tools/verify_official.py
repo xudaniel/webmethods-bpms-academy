@@ -513,9 +513,194 @@ SANDBOX_CHECKS = [
         "Rules Engine exists on Integration Server as part of the WmBusinessRules package.",
     ]),
 ]
+
+# Sentences behind the troubleshooting, repair, post-upgrade and Process Engine operations topics (added with those topics).
+TOPIC_CHECKS = [
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses", [
+        "Process instance stopped because one or more steps executed with errors, or the process instance is no longer being tracked and is missing information.",
+        "You cannot resubmit a process instance with this status because the parent process is no longer waiting for a response.",
+        "or the process completed but one or more steps executed with errors",
+        "Indicates that a running process instance has been updated to a new process model version during execution.",
+        "When a process version is updated, the status of the running process instance is automatically changed to Revised regardless of its previous status.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-updating-process-instance-new-model-version", [
+        "When you update a running instance, the instance begins to use the newer version with the next step that is executed.",
+        "If the new version is incompatible with the one the instance was originally using, the process instance will fail.",
+        "the instance might fail if the new instance no longer contains the next step that the instance was to execute",
+        "A single instance. Do this by clicking the Update button on the Process Instance Detail page",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=step-about-process-instance-statuses", [
+        "Waiting Step is waiting for an event to occur (for example, the step might be waiting for a document to arrive).",
+        "Unsatisfied Join A join definition for the step has not been satisfied. That is, some incoming transitions have not arrived.",
+        "The time specified for the step in the process model for an event to occur expired before the event was satisfied.",
+        "Retries Exceeded An attempt was made to execute the step more times than is specified.",
+        "Interrupted Step has been interrupted by an interrupting boundary event.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-about-process-model-levels", [
+        "Nothing (that is, disable process logging) No No No 1 - None",
+        "At failed step No At failed step 2 - Errors only",
+        "Yes No At failed step 3 - Process only",
+        "Yes For start step At start or failed step 4 - Process and start events",
+        "Yes For all steps At any step that has logged input pipeline 5 - Process and all events, activities, and looped activities",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-enabling-disabling-process-instance-diagnostic", [
+        "Log messages from individual process instances are always sent to the Integration Server server.log file.",
+        "Enabling this option increases the processing overhead for all instances of this process model, which may have an impact on performance.",
+        "You are advised to disable this option as soon as you have completed your diagnostic activities.",
+        "Select the Diagnostic Logging Enabled check box to enable process instance logging.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-viewing-process-instance-diagnostic-file", [
+        "with a file name of processInstanceID.log",
+        "a diagnostic log file is created on each server that runs the process",
+        "you must view all of the instance logs to get a complete picture of the instance activity",
+        "All messages that are not pertinent to the process instance (for example, correlation of an incoming document) are sent to the server.log file.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-improving-process-performance", [
+        "Choose 2 - Errors only, 3 - Process only, or 4 - Process and start steps as your logging level.",
+        "Choose 5 - Process and all steps only when you need ultimate quality of service.",
+        "It is usually sufficient to store pipelines for failed steps only.",
+        "Remove all unnecessary data from pipelines to minimize the volume of data to store.",
+        "Coordinate your logging for these services to avoid logging the same information twice.",
+        "that service is actually called by a wrapper service, making it a nested service",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-requirements-submitting-process-instances", [
+        "Only webMethods-executed processes can be resubmitted.",
+        "The logging level for the process model from which the instance was started must be set to a level that will log the input pipelines for those steps",
+        "You must have privileges to resubmit process instances and any referenced processes that it may call.",
+        "An Integration Server must be available. The resubmit buttons and their associated table check boxes are displayed only when this is the case.",
+        "Monitor resubmits the process instances to its host",
+        "select the ACL created in the previous step from the Execute ACL list, and create a remote server alias",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-enabling-your-system-resubmit-processes", [
+        "is not connected to any messaging product and has no process model fragments",
+        "Clear the Resubmit to local IS check box, click Submit, and then reload the package.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-step-resubmission", [
+        "This setting has no effect on process instances that are currently running or that have already stopped running.",
+        "you can also enable steps for resubmission in IBM webMethods Designer",
+        "When a step is enabled for resubmission, the pipeline data for that step is saved.",
+        "Extensive use of resubmittal enablement (for example, enabling all steps for all process models for resubmittal) may result in a reduction in performance.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-resubmittal-behavior-in-run-time", [
+        "Executes that step with the pipeline that is passed in from Monitor.",
+        "Leaves the instance iteration of the process instance unchanged.",
+        "Increments the step iteration of the resubmitted step from its previous iteration.",
+        "Creates a completely new iteration of the process instance.",
+        "Increments the process instance iteration.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-unhandled-exception", [
+        "the pipeline for the failed step is saved at the point of failure",
+        "until the instance reaches a logical stopping point",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-handled-exceptions", [
+        "This is considered a handled exception.",
+        "However, this is not a common pattern",
+        "you are advised to modify your exception handling logic to correctly process the source of the failure",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-steps-enabled-resubmission", [
+        "Monitor supports this only if the completed step you want to resubmit was previously enabled for resubmission.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps", [
+        "resumes from the point at which it was suspended if you click either the Resubmit Closest, Resubmit Earliest, or Restart buttons",
+        "Process does not contain a resubmit-enabled step cannot be resubmitted.",
+        "Process contains a resubmit-enabled step but the step was not executed during the original run cannot be resubmitted.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup", [
+        "Read the readme information from your old product release+1 up to and including the new product release.",
+        "Changes to product behavior, services, parameters, properties, and APIs.",
+        "you might need to modify product files or assets after migration to accommodate product changes",
+        "Update host names in the new product and in the product database tables.",
+        "Make sure any absolute paths in the new configuration files point to valid locations",
+        "If the machine has a different operating system or hardware, make sure your JVM settings are correct.",
+        "to avoid automatically starting both old and new products",
+        "After you have thoroughly tested your new environment, you can reclaim disk space.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-initialize-my-webmethods-server-instance", [
+        "(in rare cases, an hour or more)",
+        "The new components are deployed, and then the instance shuts down automatically.",
+        "-s instance_name init",
+        "If the host name is not correct in the Host and MWS Front End URL field, update the host name.",
+        "Go to the Cluster Status and Control page and restart the instance.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-complete-business-rules-upgrade", [
+        "are migrated when you first start a server instance.",
+        "In a cluster, the first cluster node to start up migrates all rule projects.",
+        "During this migration, all rule projects deployed on IBM My webMethods Server are unavailable.",
+        "check the validity of the file system location used by Deployer for Business Rules asset deployment",
+        "If you use business verification or data providers",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=cmwsu-switch-from-clone-migrated-database-live-migrated-database", [
+        "you must run the IBM My webMethods Server migration utility again to make the switch.",
+        "choose the live database.",
+        "choose to delete the migrated instances.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-check-java-service-wrapper-include-directives", [
+        "The migration utility migrates #include directives to the end of the new custom_wrapper.conf file; check them and adjust as necessary.",
+        "manually copy values for properties you modified in the old wrapper.conf file to the corresponding properties in the new custom_wrapper.conf file",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=mmws-limitations-when-upgrading-my-webmethods-server-version-121", [
+        "Deploying legacy custom applications to IBM My webMethods Server version 12.1 without transforming and validating the applications is not supported.",
+        "Custom assets are not migrated as part of the product upgrade because they are not transformed by the migration utility automatically.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=mmws-instances-configurations-data-assets-that-can-be-migrated", [
+        "no longer offers an embedded database",
+        "will not migrate instances that used an embedded database",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-cluster-upgrade-guidelines", [
+        "Install Universal Messaging before installing IBM My webMethods Server.",
+        "Instead Universal Messaging is required for synchronization among the cluster nodes.",
+        "When you shut down the old products, shut down all cluster nodes.",
+        "you can migrate the installations in parallel",
+        "You do not need to upgrade the IBM webMethods Infrastructure",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-about-process-engine-storage-cleaner", [
+        "The Storage Cleaner runs periodically and removes older process instance data from the Process Engine database, thus preventing the database from growing too large.",
+        "Failed Process Expiration. Default = 600 seconds.",
+        "This mechanism is totally separate from the Storage Cleaner.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings", [
+        "Specifies how many times the Process Engine attempts to retry a failed database operation that could succeed in a subsequent attempt.",
+        "The default interval is 1 second.",
+        "Specify a value that will clean the database often enough to keep data from straining the database size limit, but not so often as to degrade performance.",
+        "To disable the Storage Cleaner, set the value to 0 (zero) and reload the WmPRT package.",
+        "Failed Process Expiration Specifies the period of time that must elapse before Failed process instance data becomes eligible for deletion by the Storage Cleaner. See Cleanup Service Execution Interval, above. The default value is 3600 seconds.",
+        "the Process Engine empties the cache and publishes a single bulk control event to notify other Process Engine nodes in the environment that instances have completed",
+        "Duplication can occur when the Integration Server is stopped abruptly after starting a process, but before acknowledging the input document.",
+        "The default is to disable duplicate event detection.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-disablingenabling-process-storage-cleaner", [
+        "To disable the Storage Cleaner, type 0 (zero) in the Cleanup Service Execution Interval field.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-viewing-process-dashboard", [
+        "A required component that is either not configured, has been configured but is not currently running, or is configured incorrectly.",
+        "If you encounter yellow or red status icons, refer to the other available page links to look for more information, such as Startup Messages, Settings, and Environment.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-additional-information-about-dashboard-status", [
+        "No check is made of the actual database structure or contents.",
+        "The presence of unlogged process audit records in the cache will cause a red status icon to appear.",
+        "The status check does not verify the presence of any particular business calendar.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-requirements-using-duplicate-event-detection-feature", [
+        "Set the Exactly Once/Detect Duplicates property to true.",
+        "Set the Exactly Once/Document Resolver Service property to wm.prt.duplicate:checkDuplicates, located in the WmPRT package.",
+        "The process must have volatile tracking disabled and volatile transition documents disabled.",
+        "If you want to be able to resubmit a failed process, the model must log all steps and enable each step for resubmission.",
+        "When a process has the Optimize Locally option enabled, duplicate event detection is limited to the last unacknowledged document.",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-how-duplicate-detection-works", [
+        "the service returns the NEW status",
+        "the service returns the DUPLICATE status",
+        "the service returns the IN DOUBT status",
+        "to write an entry to the WMDOCUMENT table of the Process Audit database component",
+    ]),
+    ("https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=services-pubprtaudittruncateprocessatrest", [
+        "Truncates the Process Audit table WMPROCESSATREST.",
+        "If you are not using database partitioning for Process Audit Archive, this service is not relevant as the table will contain 0 entries by definition.",
+    ]),
+]
 # One entry per page: a sandbox sentence about a page that is already listed joins that page's list.
 _by_url = {u: lst for u, lst in CHECKS}
-for _u, _lst in SANDBOX_CHECKS:
+for _u, _lst in SANDBOX_CHECKS + TOPIC_CHECKS:
     if _u in _by_url:
         _by_url[_u].extend(x for x in _lst if x not in _by_url[_u])
     else:
