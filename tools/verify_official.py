@@ -12,6 +12,8 @@ every sentence is still there. Run it before a release:
 Exit code 0 means every sentence was found. Needs network access to www.ibm.com and curl.
 """
 import html
+import json
+import os
 import re
 import subprocess
 import sys
@@ -439,8 +441,8 @@ SANDBOX_CHECKS = [
     (_PE + "steps-about-boundary-intermediate-events", [
         "You cannot configure interrupting boundary event behavior for call activities, rule tasks, or user tasks.",
     ]),
-    (_PE + "steps-about-task-types", [
-        "Tasks are one type of activity.",
+    (_PE + "steps-configuring-rule-tasks", [
+        "You must be working in Process Developer mode to view and work with advanced properties.",
     ]),
     # logging levels and quality of service
     (_MON + "logging-about-process-model-levels", [
@@ -700,7 +702,12 @@ TOPIC_CHECKS = [
 ]
 # One entry per page: a sandbox sentence about a page that is already listed joins that page's list.
 _by_url = {u: lst for u, lst in CHECKS}
-for _u, _lst in SANDBOX_CHECKS + TOPIC_CHECKS:
+# One or more sentences per fact, kept in tools/fact_probes.json (fact id -> [[page, sentence], ...]).
+# tests/check_bilingual_kb.mjs makes sure every fact of a listed topic has some and that each sits on a page the fact cites.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "fact_probes.json"), encoding="utf-8") as _f:
+    FACT_PROBES = json.load(_f)["probes"]
+FACT_CHECKS = [(_page, [_s]) for _probes in FACT_PROBES.values() for _page, _s in _probes]
+for _u, _lst in SANDBOX_CHECKS + TOPIC_CHECKS + FACT_CHECKS:
     if _u in _by_url:
         _by_url[_u].extend(x for x in _lst if x not in _by_url[_u])
     else:
