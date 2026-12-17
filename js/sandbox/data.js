@@ -311,8 +311,8 @@
           "决策表有处理模式：Inferential（默认，规则的顺序不代表执行顺序）、Sequential All 或 Sequential First。IBM 在 11.1 的 Rules Development 帮助里说明了这些模式。沙盒的做法类似 Sequential All，所以写规则时不要让它们互相矛盾。"), src: ["modes"] },
       { text: B("Hot deploy sends the whole rule project to the Rules Engine, which is part of the WmBusinessRules package on Integration Server, where several business processes can use the rules. You cannot hot deploy while there are unsaved changes or errors.",
           "Hot deploy 把整个规则项目发到 Rules Engine，它是 Integration Server 上 WmBusinessRules 包的一部分，多个业务流程都能使用这些规则。有未保存的修改或错误时不能 hot deploy。"), src: ["hotdeploy", "hotdeployis"], facts: ["rules-config.07"] },
-      { text: B("In a process, a Rule Task maps process data to the rule's inputs and the outputs back; a following exclusive gateway usually reads them.",
-          "在流程里，Rule Task 把流程数据映射到规则的输入，再把输出映射回来；后面通常接一个排他网关来读取这些输出。"), src: ["tasktypes"], facts: ["rules-config.03"] }
+      { text: B("To use a business rule in a process you create a rule task on the process editor's canvas in Designer and configure it with a webMethods Business Rule. Its advanced properties show only in Process Developer mode.",
+          "要在流程里使用业务规则，先在 Designer 的流程编辑器画布上创建一个规则任务，再把它配置成使用某条 webMethods Business Rule。它的高级属性只有在流程开发者模式下才能看到。"), src: ["ruletask"], facts: ["rules-config.03"] }
     ],
     server: [
       { text: B("With Volatile Tracking the Process Engine stores process status in memory, and if a server fails while running a step, process status is lost. With the check box cleared, which is the default, process status is stored in the Process Engine database component. In a cluster the setting is ignored.",

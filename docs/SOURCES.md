@@ -101,7 +101,7 @@ The [BPM Sandbox](../sandbox.html) imitates behaviour that IBM documents publicl
 - [About Decision Table Processing Modes (Business Rules 11.1; IBM has no 12.1 page for this topic)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=tables-about-decision-table-processing-modes)
 - [Hot Deploying a Rule Project (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-hot-deploying-rule-project)
 - [Hot Deploying Rule Projects to Integration Server (Business Rules 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-hot-deploying-rule-projects-integration-server)
-- [About Task Types (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-about-task-types)
+- [Configuring Rule Tasks (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-configuring-rule-tasks)
 - [Tuning Process Engine performance and quality of service (Process Engine 12.1)](https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service)
 
 </details>
