@@ -66,7 +66,7 @@
     peenable: ["About Enabling Processes (Process Engine 12.1)", PE + "processes-about-enabling"],
     buildpref: ["Configuring Build and Upload Preferences (Process Engine 12.1)", PE + "preferences-configuring-build-upload"],
     versions: ["Working with Process Versions (Process Engine 12.1)", PE + "processes-working-process-versions"],
-    tasktypes: ["About Task Types (Process Engine 12.1)", PE + "steps-about-task-types"],
+    ruletask: ["Configuring Rule Tasks (Process Engine 12.1)", PE + "steps-configuring-rule-tasks"],
     gateways: ["About Gateway Types (Process Engine 12.1)", PE + "steps-about-gateway-types"],
     transitions: ["About Transition Types (Process Engine 12.1)", PE + "processing-about-transition-types"],
     stepbeh: ["About Step Transition Behavior (Process Engine 12.1)", PE + "processing-about-step-transition-behavior"],

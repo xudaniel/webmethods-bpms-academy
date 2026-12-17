@@ -1,0 +1,1170 @@
+{
+ "topics": [
+  "correlation",
+  "audit-retention",
+  "tasks",
+  "task-rules",
+  "process-design",
+  "rules",
+  "rules-config",
+  "rules-in-practice",
+  "engine",
+  "cluster",
+  "monitor",
+  "deploy",
+  "diagnose",
+  "repair",
+  "post-upgrade",
+  "engine-ops"
+ ],
+ "probes": {
+  "correlation.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation",
+    "In a typical run-time environment, instances of many different process models can be running simultaneously."
+   ]
+  ],
+  "correlation.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation",
+    "Catching message intermediate events, Catching signal intermediate events, and receive tasks NOT designated Allow this receive task to start new process instance also use correlations."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-specifying-correlations",
+    "Receive tasks NOT designated Allow this receive task to start new process instance, catching message intermediate events, and catching signal intermediate events should look up a correlation key or service."
+   ]
+  ],
+  "correlation.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation",
+    "Catching message intermediate events, Catching signal intermediate events, and receive tasks NOT designated Allow this receive task to start new process instance also use correlations."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation",
+    "A message start event, a signal start event, or a receive task designated Allow this receive task to start new process instance can start a new process instance."
+   ]
+  ],
+  "correlation.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation",
+    "By specifying a field in an incoming document to serve as a correlation field when configuring a receive step."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation",
+    "By creating a correlation service the flow service editor in Designer and associating it with a receive step."
+   ]
+  ],
+  "correlation.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pep-tracking-correlation-ids-process-engine-database-component-volatile-tracking-disabled",
+    "stores the process instance ID and the correlation ID in the WMPRTXREF table, and starts a new process."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-tracking-correlation-ids-volatile-tracking",
+    "stores the process instance ID and the correlation ID in server memory, and starts a new process."
+   ]
+  ],
+  "correlation.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-tracking-correlation-ids-volatile-tracking",
+    "If the ID does not match an ID for a running process, the Process Engine creates a process instance ID, stores the process instance ID and the correlation ID in server memory, and starts a new process."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pep-tracking-correlation-ids-process-engine-database-component-volatile-tracking-disabled",
+    "If the ID does not match an ID for a running process, the Process Engine creates a process instance ID, stores the process instance ID and the correlation ID in the WMPRTXREF table, and starts a new process."
+   ]
+  ],
+  "correlation.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-correlation-services",
+    "Sets up a correlation between a correlation ID and a process ID or between a conversation ID (for a Trading Networks document) and a process ID."
+   ]
+  ],
+  "correlation.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-document-correlation",
+    "Note: For intermediate receive steps, correlation retry behavior is defined in the subscription trigger."
+   ]
+  ],
+  "correlation.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions",
+    "Doing so will prevent correlation with any existing (already running) instances, resulting in a \"No trigger available for incoming document\" error."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions",
+    "In addition, you cannot modify the IS document type between versions."
+   ]
+  ],
+  "audit-retention.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-overview-archiving-deleting-data-in-archive",
+    "IBM recommends that you remove audit data from the IS Core Audit Log and the Process Audit Log databases regularly to keep your logging at peak performance."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-audit-data-archiving-deletion-in",
+    "In this configuration, you must regularly schedule archiving or delete audit data from IS Core Audit and Process Audit Log tables to maintain peak logging performance."
+   ]
+  ],
+  "audit-retention.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-overview-archiving-deleting-data-in-archive",
+    "Moves audit data to the Archive database and then removes it from the source database."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-overview-archiving-deleting-data-in-archive",
+    "After you archive or delete audit data, you can no longer view it in My webMethods."
+   ]
+  ],
+  "audit-retention.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-audit-data-archiving-deletion-in",
+    "Store audit data for documents, processes, services and Integration Server data."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-archiving-deleting-audit-data-using-stored-procedures",
+    "from the PRA_PROCESS_ACTION table."
+   ]
+  ],
+  "audit-retention.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-audit-data-archiving-deletion-in",
+    "To archive IS Core Audit Log data, you must configure an Archive database."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-audit-data-archiving-deletion-in",
+    "Database partitions of Process Audit Log data."
+   ]
+  ],
+  "audit-retention.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=addiad-archiving-deleting-audit-data-using-monitor-user-interface",
+    "Navigate > Applications > Administration > Business > Data Management > Archive Audit Data."
+   ]
+  ],
+  "audit-retention.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-archiving-deleting-audit-data-using-stored-procedures",
+    "The stored procedures for archiving data to the Archive database from the IS Core Audit Log database, the Process Audit Log database, or both are listed in the following table."
+   ]
+  ],
+  "audit-retention.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=database-archiving-deleting-audit-data-using-stored-procedures",
+    "Supply either p_retaindays or p_retaindate."
+   ]
+  ],
+  "audit-retention.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=management-archiving-data",
+    "You must carefully choose the Retention time period, as archiving too much data at once might have negative effects on the database, such as an increased time of the archive operation, locking issues, a large increase of the database size, an increase of the transaction log, and an increase of the temp table size."
+   ]
+  ],
+  "tasks.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle",
+    "Only Active tasks appear in the user inboxes."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-gettaskaudit",
+    "Returns the audit log of all of the operations performed on a task."
+   ]
+  ],
+  "tasks.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-gettaskaudit",
+    "Returns the audit log of all of the operations performed on a task."
+   ]
+  ],
+  "tasks.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-task-archiving",
+    "Task Engine uses the production database to store operational task data, and a separate data source for archiving the data for long periods of time."
+   ]
+  ],
+  "tasks.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle",
+    "A suspended task is no longer available to users and can be viewed only on the Task List Management page in My webMethods, and no events or assignments are evaluated for a suspended task."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle",
+    "Only Active tasks appear in the user inboxes."
+   ]
+  ],
+  "tasks.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle",
+    "After a task is started, it remains in the system (regardless of its state) until it is deleted manually or by a service."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle",
+    "You create and modify scheduled tasks in IBM webMethods Business Console, or using the Task Engine built-in and RESTful services."
+   ]
+  ],
+  "tasks.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle",
+    "This rule deletes any task in Completed, Canceled, Expired, or Error status after the task has been in that state for a specified period of time (set to seven days by default)."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-task-status-life-cycle",
+    "My webMethods is installed with a global Delete Task schedule rule."
+   ]
+  ],
+  "tasks.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-taskinfo",
+    "When expireDate is reached, the Task Engine switches the status value for the task to \"expired.\""
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=api-taskinfo",
+    "Values are case-sensitive."
+   ]
+  ],
+  "tasks.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=overview-about-task-voting",
+    "Task voting provides an additional collaborative task workflow which allows multiple users to work on a task and modify the task status through a collective decision."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=tasks-about-task-voting-strategies",
+    "Task Engine rounds the calculation to a minimum of 16 user votes"
+   ]
+  ],
+  "tasks.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=assignment-configuring-task-decision-table",
+    "Any changes to the rule logic in the decision table will automatically be propagated to all of the tasks that use the decision table."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/10.15.0?topic=assignment-configuring-task-decision-table",
+    "you must export the rule project that contains the selected decision table to the target run-time environment"
+   ]
+  ],
+  "task-rules.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=types-about-task-type-rules-events",
+    "Task type rules fall into the following types: Assignments"
+   ]
+  ],
+  "task-rules.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-task-assignments-events-rules",
+    "For example, when a task is marked for escalation, assign the task to a manager; or, assign the task to a specific user, group, or role when the task is activated."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=types-about-task-type-rules-events",
+    "For example, when a task's status is marked for escalation, assign the task to a manager; or, assign the task to a specific user or role when the task is activated."
+   ]
+  ],
+  "task-rules.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-task-assignments-events-rules",
+    "Events trigger a defined action at a designated point in a task's life cycle (such as Accepted, Assigned, Canceled, Suspended)."
+   ]
+  ],
+  "task-rules.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-task-assignments-events-rules",
+    "Change rules apply an action when a specified change occurs in the task's status or business data; for example, if the task status changes to Expired, delete the task."
+   ]
+  ],
+  "task-rules.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=overview-task-assignments-events-rules",
+    "These rules are used to apply some time-based conditions to the task; for example, send a task e-mail notification if a loan application has not been accepted for processing within a certain period of time."
+   ]
+  ],
+  "task-rules.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=types-administering-task-datetime-events",
+    "Event triggering times are defined as fixed dates or time intervals, and the time intervals can be calculated using a business calendar, or the output of a IBM webMethods Integration Server service."
+   ]
+  ],
+  "task-rules.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=types-administering-task-datetime-events",
+    "When a task type with a date/time event is published to IBM My webMethods Server, Task Engine stores precalculated values for the triggering time of the event in the database."
+   ]
+  ],
+  "task-rules.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=types-about-task-type-rules-events",
+    "You cannot edit task type rules in My webMethods, however, you can view existing rules for a task type on the Task Engine Administration page, or change the order in which those rules are evaluated."
+   ]
+  ],
+  "process-design.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-joins",
+    "This is the default behavior for Process Engine version 8.0 and later."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-joins",
+    "An unsynchronized OR, provided for compatibility with Process Engine version 7.x."
+   ]
+  ],
+  "process-design.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-how-incomplete-transitions-affect-join-steps-gateways",
+    "For example, an AND join step with two incoming transitions can never be satisfied if one of the two transitions is incomplete."
+   ]
+  ],
+  "process-design.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-how-incomplete-transitions-affect-join-steps-gateways",
+    "Note: The process debugger does not support unsatisfied AND joins."
+   ]
+  ],
+  "process-design.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-process-step-timeouts",
+    "If you have not created a timeout handler step in the process, the process error handler task is invoked."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-process-step-timeouts",
+    "If no error handler task is present, the process instance fails."
+   ]
+  ],
+  "process-design.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-process-step-timeouts",
+    "With version 8.2 and later, timeout transitions are no longer available and are replaced with the BPMN 2.0 interrupting or non-interrupting boundary intermediate timer events when an 8.1 or earlier process is imported."
+   ]
+  ],
+  "process-design.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-transition-types",
+    "Step Iterations Exceeded This transition is taken when a step is invoked more times than the limit specified by the Maximum Iterations for <Step Name> step property."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-transition-types",
+    "Unsatisfied Join This transition is taken when the corresponding has a join expression and that expression has failed at run time (that is, the join conditions of the step are not satisfied)."
+   ]
+  ],
+  "process-design.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-basic-event-properties",
+    "Allow [event type] to interrupt step Intermediate boundary timer, message, and signal events only."
+   ]
+  ],
+  "process-design.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-call-activity-concepts",
+    "In this case, the call activity step passes the entire pipeline to the none start event in the callable process, and the callable process automatically returns its resulting pipeline to the parent."
+   ]
+  ],
+  "process-design.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-subprocess-types",
+    "The pipeline output from the subprocess is from the last completed track only."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-subprocess-types",
+    "When you add a subprocess to a process model, it is added as a BPMN subprocess."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-about-subprocess-types",
+    "these containers are referred to as webMethods subprocesses."
+   ]
+  ],
+  "rules.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology",
+    "Rule Project A rule project is used as a container for different rule sets and other elements, such as data models, decision entities, actions, etc."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-webmethods-bpm-business",
+    "Specifically, those components are decision tables, rule sets, event rules, and rule actions."
+   ]
+  ],
+  "rules.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology",
+    "Rule Set A rule set is a grouping of logically related decision entities."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology",
+    "Decision tables, decision trees, and event rules are different decision entities, even though they can contain the very same rule."
+   ]
+  ],
+  "rules.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology",
+    "Each row in a decision table represents one individual rule."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-rules-development-terminology",
+    "In the decision table, the conditions and corresponding results are sorted into rows and columns."
+   ]
+  ],
+  "rules.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-webmethods-bpm-business",
+    "Decision table: a decision table can contain rule actions (Data, Service, and Process)."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-webmethods-bpm-business",
+    "Rule action: there are three types: Data actions, Service actions, and Process actions."
+   ]
+  ],
+  "rules.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-rules-development-overview",
+    "The rule project is then exported and deployed to the Integration Server that is used as runtime environment."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-rules-development-overview",
+    "You can also exchange the rule project with a IBM My webMethods Server repository, where it can be accessed and modified by business analysts."
+   ]
+  ],
+  "rules-config.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-configuring-remote-integration-server",
+    "On Microservices Runtime, you can configure the remote Rules Engine using configuration variables templates."
+   ]
+  ],
+  "rules-config.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-rule-task-properties",
+    "Select either Rule Set or Decision Entity."
+   ]
+  ],
+  "rules-config.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-using-webmethods-bpm-business-in-processes",
+    "To use a webMethods Business Rule in a process Procedure In Designer, create a rule task on the process editor's canvas."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-configuring-rule-tasks",
+    "You must be working in Process Developer mode to view and work with advanced properties."
+   ]
+  ],
+  "rules-config.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-decision-tables",
+    "The task's Inputs/Outputs must match the decision table's Inputs/Outputs."
+   ]
+  ],
+  "rules-config.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=rules-about-rule-actions",
+    "Important: In order to use a rule action in a process, you need to configure your Minimum Logging Level for the process to 5 - Process and all steps."
+   ]
+  ],
+  "rules-config.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-configuring-rule-tasks",
+    "If you use an event rule in a rule task, there must be a JMS trigger on the corresponding Integration Server."
+   ]
+  ],
+  "rules-config.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-configuring-integration-connection",
+    "To configure an Integration Server connection: Procedure On the Navigate tab, click Administration > My webMethods > System Settings > Business Rules Settings."
+   ]
+  ],
+  "rules-config.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-rule-task-properties",
+    "Allow Parallel Execution Lock the step at run-time to allow it to be executed by multiple threads."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-rule-task-properties",
+    "Compensating Places a BPMN compensation marker on the step"
+   ]
+  ],
+  "rules-in-practice.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-working-data-models-parameters",
+    "Before you can actually create and modify rules, you must map the IS document type to a data model, which is then stored in your workspace as part of the rule project."
+   ]
+  ],
+  "rules-in-practice.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=parameters-synchronizing-data-model-underlying-is-document-type",
+    "To synchronize a data model with the underlying IS document type: Procedure In the Rules Explorer view, right-click the data model."
+   ]
+  ],
+  "rules-in-practice.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-working-event-rules",
+    "Important: To work properly, event rules must be part of a rule set."
+   ]
+  ],
+  "rules-in-practice.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/11.1.0?topic=help-local-rule-testing-overview",
+    "Rules are tested on the basis of test input values that you can specify for each decision entity."
+   ]
+  ],
+  "rules-in-practice.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=reference-technical-details-preconfigured-data-provider-services",
+    "If the user edits a cell with data provider service configuration, a background REST service call retrieves values and descriptions for a drop-down box."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=reference-technical-details-preconfigured-data-provider-services",
+    "The user can define one data provider REST service per column."
+   ]
+  ],
+  "rules-in-practice.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=reference-technical-details-preconfigured-verification-services",
+    "Required Output JSON describing errors and warnings"
+   ]
+  ],
+  "rules-in-practice.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-using-csv-import",
+    "The content in the CSV file does not override the content of the existing decision table but the input from the CSV file is appended after the last rule of the decision table."
+   ]
+  ],
+  "rules-in-practice.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=server-post-hostportrestv2pubbusinessrulesrestapiapibusinessrulesprojectsinvoke",
+    "Set to: true if missing inputs should be created. false if missing inputs should not be created."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=services-pubbusinessrulesclientinvoke",
+    "Create Missing Inputs Boolean Optional."
+   ]
+  ],
+  "rules-in-practice.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=auditing-writing-business-rules-information-database",
+    "To write auditing information to the database: Procedure Do one of the following: On Integration Server, locate install_folder /IntegrationServer/instances/ instance_name /configuration/custom_wrapper.conf and add the parameter wrapper.java.additional.112=-DRulesAuditingDBOnOff=On."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=auditing-writing-business-rules-information-database",
+    "Add the following entry to the java system properties: RulesAuditingDBOnOff=On."
+   ]
+  ],
+  "engine.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service",
+    "In general, you achieve high quality of service by persisting data as a process executes."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service",
+    "Quality of service is a measure of reliability, visibility, and control."
+   ]
+  ],
+  "engine.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service",
+    "In a maximum quality of service/minimum performance environment, processes are guaranteed; that is, a process automatically recovers at the appropriate step in case of system failure, and the process is guaranteed to run to completion."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service",
+    "However, processes are not guaranteed and might not automatically recover in case of server failure; that is, if a server fails, the process might not run to completion."
+   ]
+  ],
+  "engine.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service",
+    "In addition, there is no visibility or control through IBM webMethods Monitor."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service",
+    "processes are not guaranteed and might not automatically recover in case of server failure"
+   ]
+  ],
+  "engine.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-tuning-process-engine-performance-quality-service",
+    "The Process Engine quality of service and performance settings are highly configurable and can be set on a process model by process model basis; you can tune your environment to a quality of service or performance extreme or anywhere in between."
+   ]
+  ],
+  "engine.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process",
+    "Execute adjacent steps on the same Integration Server without publishing transition documents."
+   ]
+  ],
+  "engine.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process",
+    "Enabling Volatile Transition Documents can significantly improve performance when documents are large (2 MB or larger)."
+   ]
+  ],
+  "engine.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process",
+    "However, if you use volatile tracking and a server fails while running a step, process status will be lost."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=service-setting-quality-process",
+    "the step iteration count will be inaccurate in IBM webMethods Monitor"
+   ]
+  ],
+  "engine.08": [
+   [
+    "https://www.ibm.com/docs/en/SSLMF12_11.1/ta-configuring_monitoring_configuring_settings.html",
+    "To specify a webMethods Universal Messaging server, type the URL for that server."
+   ]
+  ],
+  "cluster.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-about-process-engine-clustered-operation",
+    "For process model development and testing purposes, or for very small process solutions, a single Process Engine, Integration Server, and IBM webMethods Broker (deprecated) is adequate."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-integration-server-cluster",
+    "When two or more Process Engine s are running in an Integration Server cluster, all of the Process Engine s share a single Process Engine database."
+   ]
+  ],
+  "cluster.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-integration-server-cluster",
+    "IBM does not provide support for Process Engine s to access or share more than one database."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-integration-server-cluster",
+    "When two or more Process Engine s are running in an Integration Server cluster, all of the Process Engine s share a single Process Engine database."
+   ]
+  ],
+  "cluster.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-integration-server-cluster",
+    "Within the cluster, all steps of a generated and uploaded process model exist on all Integration Server nodes."
+   ]
+  ],
+  "cluster.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-operating-process-engine-in-external-cluster",
+    "This ensures that each Process Engine executes processes in compliance with cluster requirements (locking step context, for example)."
+   ]
+  ],
+  "cluster.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-about-process-engine-clustered-operation",
+    "All Integration Server nodes have their own IBM webMethods Broker (deprecated) client connection but the process model is designed so that only specific parts of the process run on any one Integration Server node."
+   ]
+  ],
+  "cluster.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-running-task-engine-in-clustered",
+    "If you are working in a clustered IBM My webMethods Server environment, you must apply the Task Engine server role to each server node in the cluster, as described in Administering IBM My webMethods Server."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-running-task-engine-in-clustered",
+    "In this case you can connect from Task Engine on IBM My webMethods Server to any Integration Server / Process Engine in the cluster."
+   ]
+  ],
+  "cluster.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-running-task-engine-in-clustered",
+    "Task Engine registers as a IBM My webMethods Server cluster node and requires Universal Messaging for JMS communication and event synchronization."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-running-task-engine-in-clustered",
+    "For Task Engine on Integration Server: When Task Engine is running on Integration Server, you use a separate IBM My webMethods Server node to administer tasks and provide task user interfaces."
+   ]
+  ],
+  "cluster.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=environment-running-task-engine-in-clustered",
+    "For Task Engine on IBM My webMethods Server: If you are working in a clustered Integration Server environment, all Process Engine s in the cluster typically share a single instance of IBM webMethods Broker (deprecated) or Universal Messaging, a Process Engine database component, or both."
+   ]
+  ],
+  "monitor.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps",
+    "You can resubmit one or more process instances from the Navigate > Applications > Monitoring > Business > Process Instances page."
+   ]
+  ],
+  "monitor.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps",
+    "The resubmittal procedure varies depending on the status of the steps within the process: A process instance with a \"Completed\" status may be resubmitted from any step in the instance, provided you have first enabled the step for resubmission before the process instance began executing."
+   ]
+  ],
+  "monitor.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps",
+    "Note that only webMethods -executed processes can be resubmitted."
+   ]
+  ],
+  "monitor.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps",
+    "Failed step is not resubmit-enabled, the process instance begins executing the closest step to the failed step that is resubmit-enabled that has been executed previously."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-about-resubmitting-process-instances-process-steps",
+    "The Resubmit Earliest button executes the remainder of the process instance from the first step that is resubmit-enabled."
+   ]
+  ],
+  "monitor.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-granting-users-ability-perform-actions",
+    "Business Monitoring > Modify and Resubmit Resubmit services."
+   ]
+  ],
+  "monitor.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=administrators-configuring-kpis",
+    "You also can define KPIs that combine business data with process and step metrics, such as Process Cycle Time by Customer."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/10.15.0?topic=help-kpis",
+    "Designer includes the following pre-defined process-level KPIs on the Auto Generated tab of the KPIs page in the Properties view of a process: Volume Cycle Time Error Count For each of these, Name is automatically populated and read-only."
+   ]
+  ],
+  "monitor.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wm-optimize/12.1.0?topic=analytics-overview",
+    "helps Optimize for Process users to analyze business process activity over the current or previous day using a variety of techniques."
+   ]
+  ],
+  "deploy.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions",
+    "When you create a new version of a process, you can then upload it to the Process Audit Database for analysis or build it and upload it to Integration Server for execution."
+   ]
+  ],
+  "deploy.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions",
+    "Both uploads (for analysis, and for execution) insert information about the process into the Process Audit metadata tables, for viewing in IBM My webMethods Server."
+   ]
+  ],
+  "deploy.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=dafswr-adding-assets-broker-processmodel-my-webmethods-server-optimize-deployment-sets",
+    "When deploying BPM process models, Deployer copies the generation receipt from the source environment to the target environment."
+   ]
+  ],
+  "deploy.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=items-upgrading-process-model-versions",
+    "You can then build and upload the new version, and then enable it for use."
+   ]
+  ],
+  "deploy.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-working-process-versions",
+    "Important: You cannot delete a process model on IBM My webMethods Server if an instance of that process has ever been executed."
+   ]
+  ],
+  "deploy.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=dafswr-adding-assets-broker-processmodel-my-webmethods-server-optimize-deployment-sets",
+    "If you deploy multiple versions of the same process model in a single deployment set and configure the deployment set to enable both processes on the target, the version that is deployed to the target last is the one that is enabled."
+   ]
+  ],
+  "deploy.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=repository-about-based-deployment",
+    "The Asset Build Environment supplies the scripts necessary to build assets into composites that Deployer then deploys to target servers and groups."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=runtimes-about-runtime-based-deployment",
+    "You should use the Asset Build Environment and repository-based deployment instead."
+   ]
+  ],
+  "deploy.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=runtimes-about-runtime-based-deployment",
+    "Process Engine (BPM) runtimes (an Integration Server that hosts the IBM webMethods BPM Process Engine and executes business processes) Optimize runtimes (an Integration Server that hosts the Optimize Analytic Engine)."
+   ]
+  ],
+  "deploy.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=repository-about-based-deployment",
+    "For daily or continuous builds, you should install the Asset Build Environment on a separate build machine that you use to build the assets into composite files that Deployer can deploy to target servers."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=repository-about-based-deployment",
+    "For testing purposes, you can install the Asset Build Environment on the machine that you use to create assets in the development environment."
+   ]
+  ],
+  "deploy.10": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=deployment-bpm-process-development",
+    "Before you attempt to deploy a business process model, ensure that you have all process elements and dependent assets checked into your repository, including: Note: Deployer cannot determine dependencies for dynamically referenced processes."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-deployer/12.1.0?topic=deployment-bpm-process-development",
+    "Deployer cannot determine dependencies for dynamically referenced"
+   ]
+  ],
+  "engine-ops.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-about-process-engine-storage-cleaner",
+    "The Storage Cleaner runs periodically and removes older process instance data from the Process Engine database, thus preventing the database from growing too large."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings",
+    "Cleanup Service Execution Interval Specifies how many seconds the Process Engine pauses between executions of the Storage Cleaner utility that removes data for completed and failed processes from the Process Engine database component."
+   ]
+  ],
+  "engine-ops.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-about-process-engine-storage-cleaner",
+    "Failed Process Expiration. Default = 600 seconds."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings",
+    "The default value is 3600 seconds."
+   ]
+  ],
+  "engine-ops.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings",
+    "Specify a value that will clean the database often enough to keep data from straining the database size limit, but not so often as to degrade performance."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings",
+    "To disable the Storage Cleaner, set the value to 0 (zero) and reload the WmPRT package."
+   ]
+  ],
+  "engine-ops.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings",
+    "When the Cache Cleanup Interval elapses, or the maximum number of events is reached, as specified by the Maximum Cache Buffer Size setting, the Process Engine empties the cache and publishes a single bulk control event to notify other Process Engine nodes in the environment that instances have completed."
+   ]
+  ],
+  "engine-ops.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings",
+    "For example, a database operation to secure a step lock for a join step might fail if another Process Engine thread has already locked this same step."
+   ]
+  ],
+  "engine-ops.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-viewing-process-dashboard",
+    "If you encounter yellow or red status icons, refer to the other available page links to look for more information, such as Startup Messages, Settings, and Environment."
+   ]
+  ],
+  "engine-ops.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-additional-information-about-dashboard-status",
+    "No check is made of the actual database structure or contents."
+   ]
+  ],
+  "engine-ops.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-configuring-process-settings",
+    "Duplication can occur when the Integration Server is stopped abruptly after starting a process, but before acknowledging the input document."
+   ]
+  ],
+  "engine-ops.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-requirements-using-duplicate-event-detection-feature",
+    "Note: When a process has the Optimize Locally option enabled, duplicate event detection is limited to the last unacknowledged document."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-requirements-using-duplicate-event-detection-feature",
+    "If you want to be able to resubmit a failed process, the model must log all steps and enable each step for resubmission."
+   ]
+  ],
+  "engine-ops.10": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-how-duplicate-detection-works",
+    "Process Engine has previously received the document and the Process Engine has already completed processing the document —the service returns the DUPLICATE status, which in turn, causes the Integration Server to dispose of the duplicate document."
+   ]
+  ],
+  "engine-ops.11": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=services-pubprtaudittruncateprocessatrest",
+    "Truncates the Process Audit table WMPROCESSATREST."
+   ]
+  ],
+  "diagnose.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses",
+    "Failed Process instance stopped because one or more steps executed with errors, or the process instance is no longer being tracked and is missing information."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses",
+    "You cannot resubmit a process instance with this status because the parent process is no longer waiting for a response."
+   ]
+  ],
+  "diagnose.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses",
+    "Process Status Meaning Completed Either the process completed successfully () or the process completed but one or more steps executed with errors ()."
+   ]
+  ],
+  "diagnose.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses",
+    "When a process version is updated, the status of the running process instance is automatically changed to Revised regardless of its previous status."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses",
+    "Revised Indicates that a running process instance has been updated to a new process model version during execution."
+   ]
+  ],
+  "diagnose.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-updating-process-instance-new-model-version",
+    "Important: If the new version is incompatible with the one the instance was originally using, the process instance will fail."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-updating-process-instance-new-model-version",
+    "For example, the instance might fail if the new instance no longer contains the next step that the instance was to execute."
+   ]
+  ],
+  "diagnose.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=step-about-process-instance-statuses",
+    "Unsatisfied Join A join definition for the step has not been satisfied."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=step-about-process-instance-statuses",
+    "Retries Exceeded An attempt was made to execute the step more times than is specified."
+   ]
+  ],
+  "diagnose.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-about-process-model-levels",
+    "Process status when steps fail Input pipelines for failed steps Run-time values for document fields At failed step No At failed step 2 - Errors only"
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-about-process-model-levels",
+    "Process status and start step status Input pipelines for start steps and failed steps Run-time values for document fields Optionally, transitions Yes For start step At start or failed step 4 - Process and start events"
+   ]
+  ],
+  "diagnose.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-enabling-disabling-process-instance-diagnostic",
+    "When you enable process instance diagnostic logging for a process model, the process instance log messages are sent to both the server.log file and to a separate process instance log file."
+   ]
+  ],
+  "diagnose.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-viewing-process-instance-diagnostic-file",
+    "If the process is running on multiple servers (for example, in a distributed environment), a diagnostic log file is created on each server that runs the process."
+   ]
+  ],
+  "diagnose.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-improving-process-performance",
+    "Choose 5 - Process and all steps only when you need ultimate quality of service."
+   ]
+  ],
+  "diagnose.10": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-improving-process-performance",
+    "For process steps that run services, there are two areas in which you could inadvertently log the same information twice: Process Engine s can write start and successful completion or failure log entries for process steps that run services."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-improving-process-performance",
+    "Process Engine s can store input pipelines for services that are run by process steps."
+   ]
+  ],
+  "repair.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-requirements-submitting-process-instances",
+    "You must have privileges to resubmit process instances and any referenced processes that it may call."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-requirements-submitting-process-instances",
+    "The resubmit buttons and their associated table check boxes are displayed only when this is the case."
+   ]
+  ],
+  "repair.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-requirements-submitting-process-instances",
+    "When the Integration Server s are clustered, Monitor resubmits the process instances to its host Integration Server."
+   ]
+  ],
+  "repair.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-enabling-your-system-resubmit-processes",
+    "Clear the Resubmit to local IS check box, click Submit, and then reload the package."
+   ]
+  ],
+  "repair.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-step-resubmission",
+    "This setting has no effect on process instances that are currently running or that have already stopped running."
+   ]
+  ],
+  "repair.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-step-resubmission",
+    "Extensive use of resubmittal enablement (for example, enabling all steps for all process models for resubmittal) may result in a reduction in performance."
+   ]
+  ],
+  "repair.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-resubmittal-behavior-in-run-time",
+    "For a process instance in \"Completed\" status, resubmitting a step in the instance: Creates a completely new iteration of the process instance."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-resubmittal-behavior-in-run-time",
+    "For a process instance in \"Failed\" status, resubmitting a failed step in the instance: Marks the process instance as \"Resubmitted\" Executes that step with the pipeline that is passed in from Monitor."
+   ]
+  ],
+  "repair.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-unhandled-exception",
+    "If an unhandled exception occurs, both the step and process instance are marked as \"Failed\" in Monitor and the pipeline for the failed step is saved at the point of failure."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-unhandled-exception",
+    "The process instance continues to execute if there other tracks in the process that were executing prior to the failure, until the instance reaches a logical stopping point."
+   ]
+  ],
+  "repair.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-handled-exceptions",
+    "For example, you can model a boundary error event that transitions to an error handler sequence flow in the event of step failure at run-time."
+   ]
+  ],
+  "repair.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-steps-enabled-resubmission",
+    "Monitor supports this only if the completed step you want to resubmit was previously enabled for resubmission."
+   ]
+  ],
+  "post-upgrade.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup",
+    "For example, if your old product release is 9.9, read the product readme information for product releases 9.10 through 10.15."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup",
+    "Read the readme information from your old product release+1 up to and including the new product release."
+   ]
+  ],
+  "post-upgrade.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup",
+    "If the machine has a different operating system or hardware, make sure your JVM settings are correct."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup",
+    "If you installed the new product on a different machine than the old product: Update host names in the new product and in the product database tables."
+   ]
+  ],
+  "post-upgrade.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup",
+    "When your new environment is ready, after you stop running the old product and when you want to start running the new one, you can reset the Windows services to Automatic, and re-enable the UNIX scripts."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup",
+    "After installation, you might have set Windows services for the product to Manual, and disabled scripts that start UNIX daemons, to avoid automatically starting both old and new products."
+   ]
+  ],
+  "post-upgrade.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-initialize-my-webmethods-server-instance",
+    "Procedure Initialize the new IBM My webMethods Server server instance by going to the new_IBMwebMethods_directory /MWS/bin directory and running this command: mws.{bat|sh} -s instance_name init The new components are deployed, and then the instance shuts down automatically."
+   ]
+  ],
+  "post-upgrade.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-initialize-my-webmethods-server-instance",
+    "If the host name is not correct in the Host and MWS Front End URL field, update the host name."
+   ]
+  ],
+  "post-upgrade.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-complete-business-rules-upgrade",
+    "During this migration, all rule projects deployed on IBM My webMethods Server are unavailable."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-complete-business-rules-upgrade",
+    "In a cluster, the first cluster node to start up migrates all rule projects."
+   ]
+  ],
+  "post-upgrade.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-complete-business-rules-upgrade",
+    "Procedure If the new installation directory has a different name than the old installation directory, check the validity of the file system location used by Deployer for Business Rules asset deployment, and restart IBM My webMethods Server if updates are necessary."
+   ]
+  ],
+  "post-upgrade.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=cmwsu-switch-from-clone-migrated-database-live-migrated-database",
+    "When the migration utility asks whether to delete or keep the migrated instances in the new installation, choose to delete the migrated instances."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=cmwsu-switch-from-clone-migrated-database-live-migrated-database",
+    "The utility synchronizes the IBM My webMethods Server installation directory with the database."
+   ]
+  ],
+  "post-upgrade.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-check-java-service-wrapper-include-directives",
+    "If you did so, however, manually copy values for properties you modified in the old wrapper.conf file to the corresponding properties in the new custom_wrapper.conf file."
+   ]
+  ],
+  "post-upgrade.10": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=mmws-limitations-when-upgrading-my-webmethods-server-version-121",
+    "User-defined assets are not transformed by the IBM My webMethods Server migration utility or database migrator."
+   ]
+  ],
+  "post-upgrade.11": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-cluster-upgrade-guidelines",
+    "When you migrate server instances from old IBM My webMethods Server installations to new IBM My webMethods Server installations, you can migrate the installations in parallel."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-cluster-upgrade-guidelines",
+    "When you install the fixes on the new IBM My webMethods Server installations, you can install the fixes in parallel."
+   ]
+  ],
+  "rules.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=table-setting-in-effect-date-decision-level",
+    "As a default, the rules of a decision table are always in effect."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=table-setting-in-effect-date-decision-level",
+    "If you set an in effect date at decision table level, it applies to all rules of this decision table."
+   ]
+  ],
+  "rules.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=tree-setting-default-value-condition-node",
+    "Null resolves to false. (Default.)"
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=tree-setting-default-value-condition-node",
+    "If a referenced parameter element is missing, the decision tree is not executed."
+   ]
+  ],
+  "rules.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=overview-about-automatic-verification",
+    "Automatic verification is performed on decision entities when they are opened or saved after modification."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=overview-about-verification-categories",
+    "A gap warning is reported if a value or a range of values for one condition is not explicitly tested in a decision entity or a rule set."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=overview-about-verification-categories",
+    "An overlap warning is reported if the same value or range of values for one condition is tested multiple times in a decision entity or a rule set."
+   ]
+  ],
+  "rules.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=overview-about-constants",
+    "There are two types of predefined constants: EMPTY_STRING. NULL."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=overview-about-constants",
+    "If EMPTY_STRING is assigned to a parameter element in a condition value of a decision table or a decision tree, the condition is fulfilled if the parameter element contains an empty string as a value in a parameter instance at runtime."
+   ]
+  ],
+  "rules.10": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-global-functions-overview",
+    "Important: You must lock the decision entity before you can modify it."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-global-functions-overview",
+    "The Business Rules User Interface in My webMethods supports the following functions that apply to all decision entities:"
+   ]
+  ]
+ }
+}

@@ -109,9 +109,33 @@ if (!raw) {
     facts += t.facts.length;
   });
   if (raw.topics.length !== 29) fail(`expected 29 topics, got ${raw.topics.length}`);
-  if (facts !== 240) fail(`expected 240 facts, got ${facts}`);
+  if (facts !== 245) fail(`expected 245 facts, got ${facts}`);
   const official = raw.topics.filter((t) => t.official);
-  if (official.length !== 8) fail(`expected 8 official topics, got ${official.length}`);
+  if (official.length !== 20) fail(`expected 20 official topics, got ${official.length}`);
+
+  // Fact-level provenance: every fact of a probed topic has at least one sentence that the weekly
+  // check looks for, and each of those sentences sits on a page that the fact itself cites.
+  const fp = JSON.parse(fs.readFileSync(path.join(root, "tools/fact_probes.json"), "utf8"));
+  fp.topics.forEach((tid) => {
+    const t = raw.topics.find((x) => x.id === tid);
+    if (!t) return fail(`fact_probes.json lists unknown topic ${tid}`);
+    if (!t.official) fail(`${tid}: has fact-level probes but is not marked official`);
+    t.facts.forEach((f) => {
+      const ps = fp.probes[f.id];
+      if (!ps || !ps.length) return fail(`${f.id}: no probe sentence in tools/fact_probes.json`);
+      const cited = new Set(f.sources.map((n) => raw.sources[n][1]));
+      ps.forEach(([url, sentence]) => {
+        if (!cited.has(url)) fail(`${f.id}: probe page is not one of the fact's sources: ${url}`);
+        if (!sentence || sentence.length < 25) fail(`${f.id}: probe sentence too short`);
+      });
+    });
+  });
+  Object.keys(fp.probes).forEach((id) => {
+    if (!factIds.has(id)) fail(`fact_probes.json has probes for unknown fact ${id}`);
+  });
+  raw.topics.filter((t) => t.official && !fp.topics.includes(t.id)).forEach((t) => {
+    console.log(`note: official topic ${t.id} still has page-level checks only (no fact-level probes)`);
+  });
 
   const zhQuiz = fs.readFileSync(path.join(root, "js/zh/explore.js"), "utf8");
   const quizTopics = new Set();
