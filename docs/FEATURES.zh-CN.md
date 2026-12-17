@@ -98,10 +98,11 @@
 - **六个动手小步骤**，面向大众：有无 BPMS 的对比、每项工作该由谁负责、用规则手册管住 AI agent（见下方「从这里开始：面向大众的互动讲解」）。
 
 ### 学：附出处的知识库和示意图
-共 **25 个主题、199 条事实**，每条都链接到 IBM 的公开文档，每个主题后附一段实践建议：
+共 **29 个主题、240 条事实**，每条都链接到 IBM 的公开文档，每个主题后附一段实践建议：
 
 - **版本与生命周期**：10.15（2022 年 10 月正式发布；2027 年 10 月 31 日结束支持，可付费延长支持到 2028 年 10 月和 2030 年 10 月；AIX 和 z/Linux 请对照目标版本的系统要求）、11.1（2024 年 9 月）、12.1（Java 21、Jakarta EE 10、FIPS 140-3、容器化）
 - **Process Engine 运行与服务质量（QoS）**：转移文档；速度与可靠性的取舍；**Optimize Locally**（默认开）、**Volatile Transition Documents**（默认开）、**Volatile Tracking**（默认关）；Universal Messaging 作为 JMS 提供方；Broker 已弃用
+- **运行 Process Engine：设置、Storage Cleaner、仪表盘和重复事件检测** ✅ *只用 IBM 官方来源*：Storage Cleaner 删什么、三个设置（以及 IBM 两个页面在默认值上的不一致）、内存里的「实例完成事件」缓存、数据库重试设置、仪表盘每个灯检查什么和不检查什么、重复事件检测需要什么和要付出什么，以及清空 `WMPROCESSATREST`。
 - **让 Process Engine 跑在多台服务器上**：共用一个 Process Engine 数据库；Integration Server 集群、外部集群（External Cluster 设置）和分布式模式；集群里 My webMethods Server 上和 Integration Server 上的 Task Engine 怎么放；10.4、10.5 指南里留待核对的 Universal Messaging 和 12.1 部分
 - **关联：消息怎样找到它的流程实例**：关联字段与关联服务、哪些步骤用关联、关联 ID 存在哪里（`WMPRTXREF` 或内存）、匹配和不匹配时会怎样，以及订阅过滤器为什么不能在版本之间改
 - **执行历史与审计**：Process Engine 数据库与 Process Audit 数据库（`PRA_*` 表）、日志级别、10.15 中人工任务历史存在哪里
@@ -115,8 +116,11 @@
 - **Business Rules 实战**：数据模型和 Sync Data Model、事件规则要放进规则集、用 Run As 本地测试、数据提供服务和校验服务、CSV 导入、Integration Server 的 REST invoke 服务（缺输入的默认处理和流服务不同），以及把审计写进数据库
 - **在 IBM Cloud 上部署决策服务**：Code Engine 函数（120 秒）、应用（600 秒）、作业（24 小时）的上限和作业重试、修订版和端点可见性；ODM 容器支持哪些平台（认证的 Kubernetes，OpenShift 上支持最全）；watsonx.ai 里的 Decision Optimization 部署（S 到 XL）；CPLEX 社区版 1,000 个变量和 1,000 个约束的上限。
 - **Monitor、重新提交与 Optimize**：Monitor 在哪里、如何重新提交失败或已完成的实例（Resubmit Closest / Earliest、修改 pipeline）、需要哪些权限、Optimize 的 KPI 与流程分析
+- **读懂卡住或失败的实例：状态、日志级别和诊断日志** ✅ *只用 IBM 官方来源*：Failed、Failed (Escalated)、带错误完成的 Completed 和 Revised；Waiting、Unsatisfied Join、Expired、Retries Exceeded 等步骤状态；每个日志级别让 Monitor 能显示和重新提交什么；按模型开启的诊断日志及其日志文件；日志性能建议。
+- **修复实例：重新提交需要什么、会做什么** ✅ *只用 IBM 官方来源*：前提条件（由 webMethods 执行的流程、记录了输入 pipeline、权限、可用的 Integration Server，远程服务器要 ACL 和别名）、提前启用步骤及其代价、重新提交失败实例与已完成实例各改变什么、已处理和未处理的异常、已挂起的实例。
 - **流程模型的构建、版本和部署**：版本和一次上传会写入的元数据表、生成回执、用 Asset Build Environment 和 Deployer 做基于仓库的部署、composite，以及要预先规划的限制
 - **从 10.15 升级**：新旧版本并行安装：Database Component Configurator、迁移工具或 Command Central、保留进行中的实例、模型升版本号、升级后检查；12.1 升级前分析工具覆盖和不覆盖什么；升级后的许可证密钥与计量
+- **升级之后：首次启动、检查和收尾** ✅ *只用 IBM 官方来源*：要读的 readme、新机器上的主机名和路径、自动启动和磁盘清理、初始化 My webMethods Server 实例、首次启动时的 Business Rules 迁移、从克隆数据库切到正式数据库、wrapper 的 `#include` 指令、哪些东西不会被迁移，以及集群的顺序。
 - **从 10.15 到 12.1，BPM 改了什么**：Java 路线（11、17、21）、Jakarta EE 10、11.1 里 My webMethods Server 和 Task Engine 的变化、Business Rules 的移除项和日期格式、已弃用的 Broker 和 webMethods 子流程、要打的安全补丁，以及 12.1 公开资料还没写的部分
 - **让 12.1 保持最新补丁** ✅ *只用 IBM 官方来源*：Update Manager 12.0、用 IBMid 和授权密钥连接 Passport Advantage Online、从测试过的环境做补丁镜像、靠补丁备份回退，以及过了支持期后安全公告会列出什么
 - **BPM 的用户、角色和登录** ✅ *只用 IBM 官方来源*：My webMethods Server 的目录（系统目录、LDAP、ADSI、ADAM、数据库）、WEBM_CLUSTERUSER、SAML 和 Kerberos 登录、TOTP、访问权限和功能权限、Monitor 的数据级安全和 ACL、WmTaskClient 的 ACL、Integration Server 的 FIPS 140-3 模式
@@ -199,7 +203,7 @@
 - **4. **概览**（Overview）** · 阅读 + 产品家族表\
   核心理念，以及 IBM webMethods 一览（9 个组件）
 - **5. **知识库**（Knowledge base）** · 附出处的参考 + 互动图\
-  25 个主题、199 条事实，讲清产品实际怎么运作
+  29 个主题、240 条事实，讲清产品实际怎么运作
 - **6. **合规控制**（Controls）** · 控制对照表 + 法规说明\
   面向银行和保险：七项控制、对应的监管框架（SR 26-2、OSFI E-23、欧盟 AI 法案、GDPR 第 22 条、NAIC、DORA）以及 BPMS 能提供的证据
 - **7. **如何使用**（How to use）** · 角色教程、速查卡、自测、演示脚本\
@@ -238,7 +242,7 @@
   市场规模、分析机构观点、竞争信号、监管日期
 - **24. **术语表**（Glossary）** · 可搜索\
   50 个术语；全站带下划线的术语都能点开看大白话解释
-- **25. **测验**（Quiz）** · 41 道题\
+- **25. **测验**（Quiz）** · 57 道题\
   即时反馈并计分
 - **26. **复习本**（Review book）** · 间隔复习\
   答错的题 1 天后、3 天后再考（又错了就 7 天后再考一次），直到记住

@@ -108,10 +108,22 @@ if (!raw) {
     });
     facts += t.facts.length;
   });
-  if (raw.topics.length !== 25) fail(`expected 25 topics, got ${raw.topics.length}`);
-  if (facts !== 199) fail(`expected 199 facts, got ${facts}`);
+  if (raw.topics.length !== 29) fail(`expected 29 topics, got ${raw.topics.length}`);
+  if (facts !== 240) fail(`expected 240 facts, got ${facts}`);
   const official = raw.topics.filter((t) => t.official);
-  if (official.length !== 4) fail(`expected 4 official topics, got ${official.length}`);
+  if (official.length !== 8) fail(`expected 8 official topics, got ${official.length}`);
+
+  const zhQuiz = fs.readFileSync(path.join(root, "js/zh/explore.js"), "utf8");
+  const quizTopics = new Set();
+  (raw.quiz || []).forEach((q, i) => {
+    if (!q.fact) fail(`quiz[${i}] "${q.q.slice(0, 50)}": add a "fact" id so the answer links to the catalog`);
+    else if (!factIds.has(q.fact)) fail(`quiz[${i}]: unknown fact id ${q.fact}`);
+    else quizTopics.add(q.fact.replace(/\.\d+$/, ""));
+    if (!zhQuiz.includes(JSON.stringify(q.q) + ": {")) fail(`quiz[${i}]: no 中文 overlay in js/zh/explore.js for "${q.q.slice(0, 50)}"`);
+  });
+  ["diagnose", "repair", "post-upgrade", "engine-ops"].forEach((id) => {
+    if (!quizTopics.has(id)) fail(`no quiz question references topic ${id}`);
+  });
 
   const guides = fs.readFileSync(path.join(root, "js/zh/guides.js"), "utf8");
   if (/Z\.knowledge\s*=/.test(guides)) {

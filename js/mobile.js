@@ -126,8 +126,11 @@ window.PHONE = {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   // The browser jumps to the element named in the hash after load; undo that once so the header shows.
   if (isCourse) {
-    const top = () => window.scrollTo(0, 0);
-    window.addEventListener("load", () => { top(); requestAnimationFrame(top); setTimeout(top, 60); });
+    const top = () => {
+      const t = /^#kb-/.test(location.hash) && document.getElementById(location.hash.slice(1));
+      if (t) t.scrollIntoView({ block: "start" }); else window.scrollTo(0, 0);
+    };
+    window.addEventListener("load", () => { top(); requestAnimationFrame(top); setTimeout(top, 60); setTimeout(top, 400); });
   }
 
   // --- Offline support (network first, so updates always show when online) ---

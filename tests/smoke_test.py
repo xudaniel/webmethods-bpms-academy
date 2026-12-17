@@ -32,6 +32,19 @@ async def home_kb_check(browser):
     links = await pg.eval_on_selector_all("#kb-topics li[data-fact-id] a.kb-fact-id",
         "els => els.filter(a => a.href.includes('template=fact-report.yml') && a.href.includes('fact-id=' + a.closest('li').dataset.factId)).length")
     ok = ok and facts >= 190 and links == facts and await pg.locator("#kb-report-hint").count() == 1
+    # quiz answers end with the id of the fact they test, linked to its topic
+    await pg.goto("http://127.0.0.1:8765/index.html#quiz")
+    idx = await pg.evaluate("ACADEMY.quiz.findIndex(q => q.fact === 'diagnose.06')")
+    ok = ok and idx >= 0
+    await pg.locator(f"#quiz-list .quiz-q[data-i='{idx}'] button").first.click()
+    ok = ok and await pg.get_attribute(f"#quiz-list .quiz-q[data-i='{idx}'] a.quiz-fact", "href") == "#kb-diagnose"
+    # #kb-<topic> opens the knowledge base, not Start here
+    pg2 = await browser.new_page(viewport={"width": 390, "height": 844})
+    await pg2.goto("http://127.0.0.1:8765/index.html#kb-post-upgrade")
+    await pg2.wait_for_timeout(600)
+    ok = ok and await pg2.eval_on_selector(".section.active", "e => e.id") == "knowledge"
+    ok = ok and await pg2.evaluate("location.hash") == "#kb-post-upgrade"
+    await pg2.close()
     await pg.close()
     return ok
 

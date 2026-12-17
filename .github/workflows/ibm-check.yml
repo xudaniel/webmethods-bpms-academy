@@ -33,6 +33,8 @@ jobs:
         run: |
           set -o pipefail
           python tools/verify_fact_claims.py 2>&1 | tee verify.log
+      - name: Warn about facts not re-read in 90 days
+        run: node tests/check_fact_age.mjs
       - name: Open or update the drift issue
         uses: actions/github-script@v7
         env:

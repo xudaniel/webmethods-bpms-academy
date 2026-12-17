@@ -3,6 +3,26 @@
 All notable changes to the IBM webMethods BPMS Academy. Author: **Daniel Yuanpeng Xu**.
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Richer knowledge: four new cited topics for the two jobs that come after go-live (a stuck or failed instance, and the weeks after an upgrade), quiz questions that point at the facts they test, and a warning when a fact has not been re-read for 90 days.
+
+### Added
+- 📚 **Four new knowledge-base topics, EN + 中文, each marked "Official IBM sources only"** (29 topics, 240 facts, 8 of them official):
+  - **Read a failed or stuck instance** (`diagnose`, 10 facts): instance and step statuses, why Completed is not always clean, Revised, the logging levels and what each lets Monitor show and resubmit, diagnostic logging and its per-instance file, and how to keep logging fast.
+  - **Repair and resubmit** (`repair`, 9 facts): what resubmit needs, resubmitting to a remote Integration Server, enabling steps and the performance cost, what resubmit does to iterations, unhandled and handled exceptions, suspended and completed instances.
+  - **After the upgrade** (`post-upgrade`, 11 facts): readmes, host names, auto-start, initialising My webMethods Server, Business Rules migration at first start, switching from a clone to the live database, the wrapper `#include` directives, what is not migrated, cluster order.
+  - **Running the Process Engine** (`engine-ops`, 11 facts): the Storage Cleaner and its three settings, IBM's two pages that disagree on the Failed Process Expiration default, the event cache, database retries, Dashboard lights, duplicate event detection, `truncateProcessAtRest`.
+  - 119 exact sentences from 31 IBM pages are added to the weekly check in `tools/verify_official.py`, so IBM rewording any of them opens a drift issue.
+- 🧠 **16 new quiz questions** on those topics, each with a 中文 version (quiz 57 questions). Every quiz question in the knowledge base now carries a `fact` id: after you answer, the explanation ends with "Fact diagnose.06" and links to its topic. `tests/check_bilingual_kb.mjs` fails if a question has no fact id, an unknown one or no 中文 text.
+- ⏳ **Review-age warning** (`tests/check_fact_age.mjs`): lists every fact and topic whose `reviewed` date is older than 90 days (`--days N` to change, `--strict` to fail). It runs in the smoke-test workflow and the weekly IBM check and only warns, so a stale date nudges a person without blocking a merge.
+
+### Changed
+- Scenario *A process instance is stuck or failed* now takes its status and logging-level wording from the catalog facts (`diagnose.01`, `diagnose.05`, `diagnose.06`) instead of repeating it, and the upgrade, stuck-instance and performance scenarios list the new topics under "Related knowledge topics".
+
+### Fixed
+- Links of the form `index.html#kb-<topic>` (used by the scenarios page) landed on Start here. They now open the knowledge base and scroll to the topic.
+
 ## [4.0.0] — 2026-12-10
 
 The BPM Sandbox: a working BPM in the browser. Build a process, approve tasks, change a rule, break a service and repair the instance in Monitor. **Author: Daniel Yuanpeng Xu.**

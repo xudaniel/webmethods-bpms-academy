@@ -118,7 +118,7 @@
             zh: "那套栈里没有：迁移线上 10.15 数据库、My webMethods Server、Task Engine、Business Rules 或 Command Central。"
           }
         },
-        kb: ["upgrade", "bpm-1015-to-121"]
+        kb: ["upgrade", "post-upgrade", "bpm-1015-to-121"]
       },
 
       {
@@ -259,9 +259,10 @@
           {
             title: { en: "Read the status", zh: "读状态" },
             body: {
-              en: "Failed: stopped with errors or missing tracking information. Failed (Escalated): the parent took control — you cannot resubmit because the parent is no longer waiting. Suspended: can be resumed; resubmitting a step resumes then resubmits.",
-              zh: "Failed：因错误停止或缺少跟踪信息。Failed (Escalated)：父流程已接管——不能重新提交，因为父流程不再等待。Suspended：可恢复；对步骤重新提交会先恢复再提交。"
+              en: "Read the instance status first, then the step statuses. A Suspended instance can be resumed; resubmitting one of its steps resumes it and then resubmits.",
+              zh: "先读实例状态，再读步骤状态。Suspended 的实例可以恢复；对它的某个步骤重新提交，会先恢复再提交。"
             },
+            facts: ["diagnose.01", "diagnose.05"],
             src: ["statuses", "resub"]
           },
           {
@@ -275,9 +276,10 @@
           {
             title: { en: "Check privileges and logging", zh: "核对权限与日志级别" },
             body: {
-              en: "Resubmit needs functional privileges (for example Business Monitoring > Resubmit, or Modify and Resubmit). What Monitor shows also depends on the process logging level — at 1 - None there is no process status.",
-              zh: "重新提交需要功能权限（例如 Business Monitoring > Resubmit，或 Modify and Resubmit）。Monitor 能显示什么还取决于流程日志级别——设为 1 - None 时没有流程状态。"
+              en: "Resubmit needs functional privileges (for example Business Monitoring > Resubmit, or Modify and Resubmit). What Monitor shows and can resubmit also depends on the process logging level.",
+              zh: "重新提交需要功能权限（例如 Business Monitoring > Resubmit，或 Modify and Resubmit）。Monitor 能显示什么、能重新提交什么，还取决于流程日志级别。"
             },
+            facts: ["diagnose.06"],
             src: ["priv", "loglvl"],
             links: [
               { href: "index.html#kb-monitor", en: "KB: Monitor, resubmit and Optimize", zh: "知识库：Monitor、重新提交和 Optimize" },
@@ -338,7 +340,7 @@
             zh: "需要 My webMethods Server、Monitor 界面和重新提交权限。Failed (Escalated) 行为还需要父子流程设计。"
           }
         },
-        kb: ["monitor", "history", "engine"]
+        kb: ["monitor", "diagnose", "repair", "history", "engine"]
       },
 
       {
@@ -444,7 +446,7 @@
             zh: "12.1 各集群页面上，Universal Messaging 如何精确替换 Broker 表述的投递语义。"
           }
         ],
-        kb: ["engine", "cluster", "ha-backup"]
+        kb: ["engine", "engine-ops", "cluster", "ha-backup"]
       }
     ]
   };

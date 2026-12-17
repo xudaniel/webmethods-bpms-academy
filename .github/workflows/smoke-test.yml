@@ -33,6 +33,8 @@ jobs:
           for f in js/*.js js/zh/*.js js/sandbox/*.js sw.js; do node --check "$f"; done
       - name: Check bilingual knowledge base
         run: node tests/check_bilingual_kb.mjs
+      - name: Warn about facts not reviewed in 90 days
+        run: node tests/check_fact_age.mjs
       - name: Check bilingual scenario track
         run: node tests/check_bilingual_scenarios.mjs
       - name: Test the BPM Sandbox engine

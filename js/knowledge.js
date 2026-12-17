@@ -46,6 +46,25 @@ window.KNOWLEDGE = {
       sources: [7,8,9,140]
     },
     {
+      id: "engine-ops", reviewed: "2026-12-15", official: true, title: { en: "Running the Process Engine: settings, Storage Cleaner, Dashboard and duplicate detection", zh: "运行 Process Engine：设置、Storage Cleaner、仪表盘和重复事件检测" },
+      summary: { en: "The Process Engine has a Settings page, a Dashboard and a built-in cleaner. Knowing what each does tells you where its database grows, what a red light means and what duplicate detection costs.", zh: "Process Engine 有设置页、仪表盘和一个内置的清理工具。知道它们各自做什么，你就知道数据库会在哪里增长、红灯是什么意思，以及重复事件检测要付出什么代价。" },
+      facts: [
+        { id: "engine-ops.01", en: "The Storage Cleaner runs periodically and removes older process instance data from the Process Engine database so it does not grow too large. Three settings control it: Cleanup Service Execution Interval (default 600 seconds), Completed Process Expiration (default 60 seconds) and Failed Process Expiration.", zh: "Storage Cleaner 定期运行，把较旧的流程实例数据从 Process Engine 数据库里删掉，防止它长得太大。有三个设置控制它：Cleanup Service Execution Interval（默认 600 秒）、Completed Process Expiration（默认 60 秒）和 Failed Process Expiration。", sources: [221,190], reviewed: "2026-12-15" },
+        { id: "engine-ops.02", en: "IBM's two pages disagree on the default of Failed Process Expiration: the Settings page says 3600 seconds, the Storage Cleaner overview says 600 seconds. Read the value on your own Settings page rather than trusting either default.", zh: "对 Failed Process Expiration 的默认值，IBM 的两个页面说法不一致：Settings 页面写 3600 秒，Storage Cleaner 概述写 600 秒。请直接看你自己环境里 Settings 页面上的值，不要相信其中任何一个默认值。", sources: [221,190], reviewed: "2026-12-15" },
+        { id: "engine-ops.03", en: "Choose a cleanup interval that cleans often enough to keep data from straining the database size limit, but not so often that it slows things down. To disable the Storage Cleaner, set Cleanup Service Execution Interval to 0 and reload the WmPRT package.", zh: "清理间隔要选得合适：既要常到能让数据不撑爆数据库容量上限，又不能频繁到拖慢性能。要停用 Storage Cleaner，把 Cleanup Service Execution Interval 设为 0，然后重新加载 WmPRT 包。", sources: [190,222], reviewed: "2026-12-15" },
+        { id: "engine-ops.04", en: "Cache Cleanup Interval (default 60 seconds) and Maximum Cache Buffer Size (default 1000) control an in-memory cache of instance-complete events. When either limit is reached, the Process Engine empties the cache and publishes one bulk control event to tell the other Process Engine nodes that those instances have completed. IBM says this is separate from the Storage Cleaner.", zh: "Cache Cleanup Interval（默认 60 秒）和 Maximum Cache Buffer Size（默认 1000）控制一个内存里的「实例完成事件」缓存。任何一个上限到了，Process Engine 就清空缓存，并发布一个批量控制事件，通知其他 Process Engine 节点这些实例已经完成。IBM 说这与 Storage Cleaner 是各自独立的。", sources: [190,221], reviewed: "2026-12-15" },
+        { id: "engine-ops.05", en: "Database Operation Retry Limit (default 360) and Retry Interval (default 1 second) set how often a failed database operation that could succeed later is retried. An example is a join step's lock held by another Process Engine thread, which is normally released after a short time.", zh: "Database Operation Retry Limit（默认 360）和 Retry Interval（默认 1 秒）决定一个以后可能成功的数据库操作失败后，重试多少次、隔多久。例子是 join 步骤的锁被另一个 Process Engine 线程占着，这个锁通常很快就会释放。", sources: [190], reviewed: "2026-12-15" },
+        { id: "engine-ops.06", en: "The Dashboard shows basic status for Process Engine subsystems with three statuses: running normally; an optional component that is not configured; or a required component that is not configured, not running or configured incorrectly. For yellow or red icons, look at the Message column and the Startup Messages, Settings and Environment pages.", zh: "仪表盘显示 Process Engine 各子系统的基本状态，一共三种：正常运行；可选组件没有配置；必需组件没有配置、没有运行或配置错误。看到黄色或红色图标时，去看 Message 列，以及 Startup Messages、Settings 和 Environment 页面。", sources: [223], reviewed: "2026-12-15" },
+        { id: "engine-ops.07", en: "A green Process Engine Database or Process Auditing light means the database is connected and has the correct schema version; IBM says no check is made of the actual structure or contents. A red Process Auditing light can mean audit records that could not be written are sitting in the Failed Process Audit cache. A green Business Calendars light does not verify that any particular calendar exists.", zh: "Process Engine Database 或 Process Auditing 是绿灯，表示数据库已连接且 schema 版本正确；IBM 说明并不会检查实际的结构或内容。Process Auditing 出现红灯，可能是因为写不进去的审计记录留在了 Failed Process Audit 缓存里。Business Calendars 是绿灯，也不代表某个具体的日历一定存在。", sources: [224], reviewed: "2026-12-15" },
+        { id: "engine-ops.08", en: "Duplicate Event Detection is off by default. Duplicates can occur when the Integration Server stops abruptly after starting a process but before acknowledging the input document, with guaranteed input documents and no volatile transition documents. To use it you also set Exactly Once/Detect Duplicates to true on the model's generated trigger, set the Document Resolver Service to wm.prt.duplicate:checkDuplicates, and reload WmPRT.", zh: "Duplicate Event Detection 默认是关闭的。重复可能出现在这种情况：Integration Server 在启动流程之后、确认输入文档之前被突然停掉，并且用的是有保证的输入文档、没有用易失的转移文档。要使用它，还要在模型生成的触发器上把 Exactly Once/Detect Duplicates 设为 true，把 Document Resolver Service 设为 wm.prt.duplicate:checkDuplicates，并重新加载 WmPRT。", sources: [190,225], reviewed: "2026-12-15" },
+        { id: "engine-ops.09", en: "Duplicate detection needs a UUID in the published document, only non-volatile publishable documents, and a process with volatile tracking and volatile transition documents disabled. To resubmit failed processes, the model must also log all steps and enable each for resubmission. With Optimize Locally on, detection is limited to the last unacknowledged document.", zh: "重复事件检测要求：发布的文档里有 UUID，所有可发布的文档都是非易失的，流程要关闭 volatile tracking 和 volatile transition documents。要能重新提交失败的流程，模型还必须记录所有步骤，并把每个步骤都设为可重新提交。开着 Optimize Locally 时，检测只限于最后一个还没确认的文档。", sources: [225], reviewed: "2026-12-15" },
+        { id: "engine-ops.10", en: "The checkDuplicates service returns NEW when the Process Engine has not received the document, so it is delivered as usual; DUPLICATE when it was already completed, so it is discarded; and IN DOUBT when processing started but is not complete, which writes an entry to the WMDOCUMENT table of Process Audit for a Monitor user to decide. IBM's page describes this with Broker (deprecated); check it against your messaging setup.", zh: "checkDuplicates 服务在 Process Engine 还没收到这份文档时返回 NEW，文档照常投递；已经处理完时返回 DUPLICATE，文档被丢弃；已经开始处理但还没完成时返回 IN DOUBT，会在 Process Audit 的 WMDOCUMENT 表里写一条记录，由 Monitor 用户决定怎么处理。IBM 的这个页面是用 Broker（已弃用）来描述的；要对照你自己的消息层设置来核实。", sources: [226], reviewed: "2026-12-15" },
+        { id: "engine-ops.11", en: "pub.prt.audit.truncateProcessAtRest truncates the Process Audit table WMPROCESSATREST and can be scheduled in the Integration Server Scheduler. It matters only if you use the optional database partitioning scripts for Process Audit archiving; without them the table has no entries.", zh: "pub.prt.audit.truncateProcessAtRest 会清空 Process Audit 表 WMPROCESSATREST，可以在 Integration Server Scheduler 里定时运行。只有在你使用了可选的数据库分区脚本来归档 Process Audit 数据时才有意义；没有用的话，这张表里没有记录。", sources: [227], reviewed: "2026-12-15" },
+      ],
+      practice: { en: "Keep the Dashboard in your daily checks and treat a red Process Auditing light as urgent, because audit records are piling up in a cache. Write down your own Storage Cleaner values from the Settings page, and enable duplicate detection only for models that really need exactly-once behaviour, since it removes volatile options.", zh: "每天的巡检里要包含仪表盘，Process Auditing 红灯要当成紧急情况，因为审计记录正在缓存里堆积。把你自己环境里 Settings 页面上的 Storage Cleaner 值记下来；重复事件检测只给真正需要「恰好一次」行为的模型启用，因为它会去掉易失选项。" },
+      sources: [221,190,222,223,224,225,226,227]
+    },
+    {
       id: "cluster", reviewed: "2026-11-29", title: { en: "Running the Process Engine on several servers", zh: "让 Process Engine 跑在多台服务器上" },
       summary: { en: "One Process Engine on one Integration Server is enough for development; production usually runs several. The public guides describe three layouts, and what the servers share decides how they behave.", zh: "开发用一台 Integration Server 上的一个 Process Engine 就够了；生产环境通常有好几台。公开的指南描述了三种布局，服务器之间共享什么，决定了它们怎么表现。" },
       facts: [
@@ -253,6 +272,41 @@ window.KNOWLEDGE = {
       sources: [30,31,32,33,34,35,36]
     },
     {
+      id: "diagnose", reviewed: "2026-12-15", official: true, title: { en: "Reading a stuck or failed instance: statuses, logging levels and diagnostic logs", zh: "读懂卡住或失败的实例：状态、日志级别和诊断日志" },
+      summary: { en: "Before you repair an instance, read what Monitor says about it: the instance status, the step statuses, and how much the model was set to log.", zh: "修实例之前，先读懂 Monitor 告诉你的信息：实例状态、步骤状态，以及这个模型被设成记录多少数据。" },
+      facts: [
+        { id: "diagnose.01", en: "A process instance is Failed when one or more steps executed with errors, or when it is no longer tracked and is missing information. Failed (Escalated) means the parent process took control of the failed instance and carried on; it cannot be resubmitted, because the parent is no longer waiting for a response.", zh: "流程实例在这两种情况下是 Failed：一个或多个步骤执行出错，或者它已不再被跟踪、缺少信息。Failed (Escalated) 表示父流程接管了这个失败的实例并继续往下走；它不能重新提交，因为父流程已经不再等待响应。", sources: [200], reviewed: "2026-12-15" },
+        { id: "diagnose.02", en: "Completed does not always mean clean. The status covers an instance that finished successfully and one that finished although one or more of its steps executed with errors, so check the step statuses as well.", zh: "Completed 不一定代表干净。这个状态既包括顺利结束的实例，也包括虽然结束、但有一个或多个步骤执行出错的实例，所以还要看步骤状态。", sources: [200], reviewed: "2026-12-15" },
+        { id: "diagnose.03", en: "Revised means a running instance was updated to a new version of its process model. The status changes to Revised automatically, whatever it was before, and the instance uses the new version from the next step it executes.", zh: "Revised 表示一个运行中的实例被更新到了流程模型的新版本。不论原来是什么状态，都会自动变成 Revised，实例从下一个要执行的步骤起使用新版本。", sources: [200,201], reviewed: "2026-12-15" },
+        { id: "diagnose.04", en: "If the new model version is incompatible with the one the instance was using, the instance fails; for example, when the next step it should run is no longer in the new version. You can update all running instances when you enable the new version, or one instance with Update on its Process Instance Detail page.", zh: "如果新版本和实例原来用的版本不兼容，实例就会失败；比如它接下来要执行的步骤在新版本里已经没有了。你可以在启用新版本时更新所有运行中的实例，也可以在单个实例的 Process Instance Detail 页面上点 Update 只更新这一个。", sources: [201], reviewed: "2026-12-15" },
+        { id: "diagnose.05", en: "Step statuses tell you why an instance is not moving. Waiting: the step waits for an event, such as a document to arrive. Unsatisfied Join: some incoming transitions have not arrived. Expired: the time set for an event ran out before it happened, for example a join timeout. Retries Exceeded: the step was attempted more times than specified. Interrupted: an interrupting boundary event stopped it.", zh: "步骤状态能告诉你实例为什么不动了。Waiting：步骤在等某个事件，比如一份文档到达。Unsatisfied Join：有些进入的转移还没到。Expired：为某个事件设的时间在它发生之前就到了，比如 join 超时。Retries Exceeded：步骤被尝试的次数超过了设定。Interrupted：被一个中断型边界事件打断了。", sources: [202], reviewed: "2026-12-15" },
+        { id: "diagnose.06", en: "The logging level set on the model decides what Monitor can show and resubmit. At 1 - None nothing is logged. At 2 - Errors only you see process status only for failed steps and can resubmit at the failed step. From 3 - Process only you always see process status. At 4 - Process and start events you also see the start step's status and can resubmit at a start or failed step. At 5 you see every step and can resubmit at any step that has a logged input pipeline.", zh: "模型上设的日志级别，决定了 Monitor 能显示什么、能重新提交什么。1 - None 什么都不记。2 - Errors only：只在步骤失败时能看到流程状态，只能在失败的步骤重新提交。从 3 - Process only 起，始终能看到流程状态。4 - Process and start events：还能看到开始步骤的状态，可以在开始步骤或失败的步骤重新提交。5：能看到每一个步骤，可以在任何记录了输入 pipeline 的步骤重新提交。", sources: [140], reviewed: "2026-12-15" },
+        { id: "diagnose.07", en: "Messages from every process instance always go to the Integration Server server.log, mixed with Process Engine messages and other instances. Turn on Diagnostic Logging Enabled for a process model (Administration > Business > Business Processes > Edit) and its instances also write to a separate log file. IBM warns that this adds overhead for all instances of the model, so switch it off when you are done.", zh: "每个流程实例的日志消息始终都会进 Integration Server 的 server.log，和 Process Engine 的消息、其他实例的消息混在一起。给某个流程模型勾选 Diagnostic Logging Enabled（Administration > Business > Business Processes > Edit），它的实例还会另外写一个单独的日志文件。IBM 提醒这会给该模型的所有实例增加开销，所以用完就关掉。", sources: [203], reviewed: "2026-12-15" },
+        { id: "diagnose.08", en: "With diagnostic logging on, each instance gets its own file named processInstanceID.log in the log folder of the WmPRT package. If the process runs on several servers, such as in a distributed environment, each server writes its own file with the same name, so you have to read all of them to see the whole instance. Messages that are not about the instance, such as correlating an incoming document, stay in server.log.", zh: "开启诊断日志后，每个实例会在 WmPRT 包的 log 目录里得到一个名为 processInstanceID.log 的文件。如果流程在多台服务器上运行，比如分布式环境，每台服务器都会写一个同名的文件，所以要把它们都看完才能看到实例的全貌。与实例无关的消息，比如接收文档时的关联，仍然留在 server.log。", sources: [204], reviewed: "2026-12-15" },
+        { id: "diagnose.09", en: "To keep logging fast, IBM's advice is to choose level 2, 3 or 4, and level 5 only when you need ultimate quality of service. Store input pipelines only where you must, because it is usually enough to store them for failed steps, and remove data you do not need from pipelines to cut what is stored.", zh: "为了让日志写得快，IBM 的建议是选 2、3 或 4 级，只有在需要最高服务质量时才选 5 级。输入 pipeline 只在必须的地方存，因为通常只存失败步骤的就够了；还要把 pipeline 里不需要的数据删掉，减少存储量。", sources: [205], reviewed: "2026-12-15" },
+        { id: "diagnose.10", en: "Do not log the same thing twice. For steps that run services, the Process Engine can write start, completion and failure entries and store input pipelines, and the services can do the same. A service run by a process step is called through a wrapper service, so it counts as a nested service, not a top-level one; coordinate the two kinds of logging.", zh: "不要把同样的信息记两遍。对运行服务的步骤，Process Engine 可以写开始、成功完成或失败的记录并存输入 pipeline，服务自己也可以这么做。由流程步骤运行的服务，其实是通过一个包装服务调用的，所以它算嵌套服务，而不是顶层服务；要协调好这两种日志。", sources: [205], reviewed: "2026-12-15" },
+      ],
+      practice: { en: "Before an incident, decide per model how much it logs: level 2 to 4 for most, 5 only where you need every step, and a short list of steps whose input pipelines you may need to resubmit. During an incident, read the instance status, then the step statuses, and switch diagnostic logging on for one model only while you look.", zh: "出事之前，就要为每个模型决定记录多少：大多数用 2 到 4 级，只有确实需要每个步骤时才用 5 级，再列出一份可能要重新提交、因此需要保存输入 pipeline 的步骤清单。出事时，先看实例状态，再看步骤状态，并且只在看的这段时间里给一个模型打开诊断日志。" },
+      sources: [200,201,202,140,203,204,205]
+    },
+    {
+      id: "repair", reviewed: "2026-12-15", official: true, title: { en: "Repairing instances: what resubmit needs and what it does", zh: "修复实例：重新提交需要什么、会做什么" },
+      summary: { en: "Resubmit re-runs part of an instance, with its pipeline edited if you like. It only works when the model, the logging level, your privileges and the servers are ready for it.", zh: "重新提交会重跑实例的一部分，必要时还可以先改 pipeline。只有在模型、日志级别、你的权限和服务器都准备好的情况下，它才管用。" },
+      facts: [
+        { id: "repair.01", en: "To resubmit you need all of these: a process executed by webMethods; a logging level that records the input pipelines of the steps you want to resubmit; privileges to resubmit the instance and any process it calls; and an available Integration Server, because the resubmit buttons appear only when there is one.", zh: "要重新提交，下面几条缺一不可：流程由 webMethods 执行；日志级别能记录你想重新提交的那些步骤的输入 pipeline；你有权限重新提交这个实例以及它调用的所有流程；还有一台可用的 Integration Server，因为只有它在时，重新提交按钮才会出现。", sources: [206], reviewed: "2026-12-15" },
+        { id: "repair.02", en: "In a clustered Integration Server environment Monitor resubmits to its own host Integration Server. In a non-clustered environment, to resubmit to a remote Integration Server, create an access control list in Integration Server Administrator and a remote server alias that uses it as its Execute ACL.", zh: "在 Integration Server 集群环境里，Monitor 把实例重新提交到它所在的那台 Integration Server。在非集群环境里，要重新提交到远程 Integration Server，需要在 Integration Server Administrator 里建一个访问控制列表（ACL），再建一个远程服务器别名，把这个 ACL 设为它的 Execute ACL。", sources: [206], reviewed: "2026-12-15" },
+        { id: "repair.03", en: "If the Integration Server that hosts Monitor is not connected to any messaging product and has no process model fragments, resubmission needs one more setting. In Integration Server Administrator open Package > Management, clear Resubmit to local IS for the WmMonitor package, submit, and reload the package.", zh: "如果托管 Monitor 的 Integration Server 没有连接任何消息产品，也没有流程模型片段，重新提交还需要多做一项设置。在 Integration Server Administrator 里打开 Package > Management，对 WmMonitor 包清除 Resubmit to local IS 复选框，提交，然后重新加载这个包。", sources: [207], reviewed: "2026-12-15" },
+        { id: "repair.04", en: "A completed instance can be resubmitted only from steps that were enabled for resubmission before the instance began executing. The setting has no effect on instances that are already running or have stopped. You can enable steps in Monitor (Edit > Step Settings) or in Designer.", zh: "已完成的实例，只能从实例开始执行之前就已设为可重新提交的步骤重新提交。这个设置对已经在运行或已经停止的实例没有影响。你可以在 Monitor（Edit > Step Settings）或 Designer 里设置。", sources: [208], reviewed: "2026-12-15" },
+        { id: "repair.05", en: "Enabling a step for resubmission saves that step's pipeline data. IBM warns that enabling all steps of all process models may reduce performance, so enable only the steps you may really need to re-run.", zh: "把一个步骤设为可重新提交，会保存这个步骤的 pipeline 数据。IBM 提醒，把所有流程模型的所有步骤都设为可重新提交，可能会降低性能，所以只启用你真正可能需要重跑的步骤。", sources: [208], reviewed: "2026-12-15" },
+        { id: "repair.06", en: "Resubmitting a failed instance marks it Resubmitted, runs the step with the pipeline passed in from Monitor, keeps the instance iteration and raises the step iteration, then runs the rest of the instance from that point. Resubmitting a completed instance creates a completely new iteration of the instance and raises the instance iteration.", zh: "重新提交失败的实例：把它标为 Resubmitted，用从 Monitor 传入的 pipeline 执行那一步，实例迭代号不变、步骤迭代号加一，然后从这一点起执行实例的其余部分。重新提交已完成的实例：创建一个全新的实例迭代，实例迭代号加一。", sources: [209], reviewed: "2026-12-15" },
+        { id: "repair.07", en: "With an unhandled exception, the failing step has no exception handler: the step and the instance are marked Failed and the step's pipeline is saved at the point of failure. Other tracks that were already running continue until the instance reaches a logical stopping point. You then find the failed step, edit the pipeline and resubmit, and the instance continues to its logical conclusion with the changed values.", zh: "未处理的异常：失败的步骤没有异常处理器，步骤和实例都被标为 Failed，步骤的 pipeline 在失败那一刻被保存。失败前已经在跑的其他分支会继续跑，直到实例到达一个逻辑上的停止点。然后你找到失败的步骤，修改 pipeline 并重新提交，实例就用修改后的值继续运行到它逻辑上的结束。", sources: [210], reviewed: "2026-12-15" },
+        { id: "repair.08", en: "A handled exception is one where the model has an exception handler, for example a boundary error event that leads to an error-handling flow. Resubmit still works for the failed step, but IBM says this is not a common pattern: a working handler should prevent the failure, so if you keep resubmitting, fix the exception handling logic instead.", zh: "已处理的异常，是指模型里有异常处理器，比如一个边界错误事件通向错误处理流程。失败的步骤仍然可以重新提交，但 IBM 说这不是常见做法：处理器正常工作就应该避免失败，所以如果你总要重新提交，就应该去修改异常处理逻辑。", sources: [211], reviewed: "2026-12-15" },
+        { id: "repair.09", en: "You can repair a failed instance by resubmitting an earlier step that completed fine and editing its pipeline, but Monitor supports this only if that step was enabled for resubmission before the instance ran. A suspended instance resumes from where it was suspended when you click Resubmit Closest, Resubmit Earliest or Restart. A completed instance with no resubmit-enabled step, or whose enabled step never ran, cannot be resubmitted.", zh: "你可以重新提交一个更早、已经正常完成的步骤并修改它的 pipeline，来修复失败的实例，但只有在这个步骤于实例运行之前就已设为可重新提交时，Monitor 才支持这样做。已挂起（Suspended）的实例，在你点 Resubmit Closest、Resubmit Earliest 或 Restart 时，会从挂起的地方继续。已完成的实例如果没有设为可重新提交的步骤，或者设了但那个步骤没有执行过，就不能重新提交。", sources: [212,32], reviewed: "2026-12-15" },
+      ],
+      practice: { en: "Treat resubmit as a designed feature, not a rescue: before go-live pick the steps you may need to re-run, enable them, set a logging level that stores their input pipelines, and rehearse one resubmit on a test server. If you find yourself resubmitting the same failure, change the model or its exception handler instead.", zh: "把重新提交当成设计出来的功能，而不是临时抢救：上线之前选好可能需要重跑的步骤，启用它们，把日志级别设到能保存它们输入 pipeline 的水平，并在测试服务器上演练一次重新提交。如果你发现总在重新提交同一种失败，就应该去改模型或它的异常处理器。" },
+      sources: [206,207,208,209,210,211,212,32]
+    },
+    {
       id: "deploy", reviewed: "2026-11-29", title: { en: "Building, versioning and deploying process models", zh: "流程模型的构建、版本和部署" },
       summary: { en: "A process model reaches a running server as a numbered version, and moves between environments as a composite built by the Asset Build Environment and deployed with Deployer.", zh: "流程模型以带编号的版本进入运行中的服务器；在不同环境之间，则以 Asset Build Environment 构建的 composite 为单位，用 Deployer 部署。" },
       facts: [
@@ -285,6 +339,25 @@ window.KNOWLEDGE = {
       ],
       practice: { en: "Rehearse on a copy of production first. Inventory in-flight instances and decide which must finish on the old release; plan rule projects, task applications and Monitor privileges together with the process models. The public analyzer only sizes the Integration Server part, so estimate the BPM part (process models, running instances, task applications, My webMethods pages) yourself, and confirm with IBM what your contract type means after the move.", zh: "先在生产环境的副本上演练。盘点正在进行中的实例，决定哪些必须在旧版本上跑完；规则项目、任务应用和 Monitor 权限要和流程模型一起规划。公开的分析工具只能估 Integration Server 那部分，BPM 那部分（流程模型、运行中的实例、任务应用、My webMethods 页面）要自己估；升级后合同类型意味着什么，要找 IBM 确认。" },
       sources: [37,199,38,39,40,3,46,47,48]
+    },
+    {
+      id: "post-upgrade", reviewed: "2026-12-15", official: true, title: { en: "After the upgrade: first start, checks and clean-up", zh: "升级之后：首次启动、检查和收尾" },
+      summary: { en: "Installing and migrating are only part of an upgrade. IBM's guide also lists what to read, check and change before you switch the old system off.", zh: "安装和迁移只是升级的一部分。IBM 的指南还列出了在关掉旧系统之前要读什么、查什么、改什么。" },
+      facts: [
+        { id: "post-upgrade.01", en: "Read the readme information for every release after your old one, up to and including the new one; for 9.9 that is 9.10 through 10.15. Read the matching IBM webMethods Infrastructure readmes too. They list known and resolved issues and changes to behaviour, services, parameters, properties and APIs, which can mean changing product files or assets after migration.", zh: "把你旧版本之后、直到新版本为止的每个版本的 readme 都读一遍；比如旧版本是 9.9，就读 9.10 到 10.15。对应版本的 IBM webMethods Infrastructure readme 也要读。它们列出已知和已解决的问题，以及行为、服务、参数、属性和 API 的变化，迁移之后你可能需要改产品文件或资产。", sources: [213], reviewed: "2026-12-15" },
+        { id: "post-upgrade.02", en: "If the new product is on a different machine, update host names in the new product and in the product database tables, make sure absolute paths in configuration files are valid on the new machine, and, if the operating system or hardware differs, check the JVM settings.", zh: "如果新产品装在另一台机器上，要更新新产品里和产品数据库表里的主机名，确保配置文件里的绝对路径在新机器上有效；操作系统或硬件不同的话，还要检查 JVM 设置。", sources: [213], reviewed: "2026-12-15" },
+        { id: "post-upgrade.03", en: "To avoid starting the old and the new product at once, you may have set Windows services to Manual and disabled the UNIX start-up scripts. When you stop the old product and start the new one, set them back to Automatic and re-enable the scripts. Reclaim disk space only after the new environment has been thoroughly tested, with the old product's Uninstaller or Command Central.", zh: "为了避免新旧产品同时启动，你可能把 Windows 服务设成了 Manual，并停用了 UNIX 的启动脚本。等你停掉旧产品、开始运行新产品时，再把它们改回 Automatic，并重新启用脚本。只有在新环境充分测试之后才回收磁盘空间，可以用旧产品的 Uninstaller 或 Command Central。", sources: [213], reviewed: "2026-12-15" },
+        { id: "post-upgrade.04", en: "Initialize each new My webMethods Server instance by running mws.{bat|sh} -s instance_name init in the new MWS/bin directory. The components are deployed and the instance shuts itself down, and you restart it. The first start can take a long time, in rare cases an hour or more.", zh: "在新安装的 MWS/bin 目录里运行 mws.{bat|sh} -s instance_name init，初始化每一个新的 My webMethods Server 实例。组件部署完后，实例会自动关闭，然后你再重新启动它。第一次启动可能要很久，少数情况下超过一小时。", sources: [214], reviewed: "2026-12-15" },
+        { id: "post-upgrade.05", en: "If the old and new My webMethods Server are on different machines, log on as Administrator and check the host name on Administration > My webMethods > Cluster Settings > Advanced Web and Cluster Configuration for MWS (the Host and MWS Front End URL field). Correct it if needed, and restart the instance from the Cluster Status and Control page.", zh: "如果新旧 My webMethods Server 在不同的机器上，用 Administrator 登录，检查 Administration > My webMethods > Cluster Settings > Advanced Web and Cluster Configuration for MWS 页面上的主机名（Host and MWS Front End URL 字段）。需要的话改正它，然后在 Cluster Status and Control 页面重启实例。", sources: [214], reviewed: "2026-12-15" },
+        { id: "post-upgrade.06", en: "Business Rules projects deployed on My webMethods Server are migrated the first time a server instance starts; in a cluster the first node to start migrates all of them. While this runs, all rule projects on My webMethods Server are unavailable. The My webMethods Server log has the details, by default under MWS/server/instance_name/logs.", zh: "部署在 My webMethods Server 上的 Business Rules 项目，会在服务器实例第一次启动时迁移；在集群里，第一个启动的节点会迁移所有项目。迁移期间，My webMethods Server 上所有规则项目都不可用。详情在 My webMethods Server 的日志里，默认位于 MWS/server/instance_name/logs。", sources: [215], reviewed: "2026-12-15" },
+        { id: "post-upgrade.07", en: "After the Business Rules migration, if the new installation directory has a different name, check the file-system location that Deployer uses for Business Rules asset deployment and restart My webMethods Server if you change it. If you use business verification or data providers, update their settings on the webMethods Business Rules Settings page (Administration > My webMethods > System Settings) and save.", zh: "Business Rules 迁移之后，如果新安装目录和旧的名字不同，要检查 Deployer 部署 Business Rules 资产所用的文件系统位置，改了的话要重启 My webMethods Server。如果你用了业务验证（business verification）或数据提供者（data provider），要在 webMethods Business Rules Settings 页面（Administration > My webMethods > System Settings）更新它们的设置并保存。", sources: [215], reviewed: "2026-12-15" },
+        { id: "post-upgrade.08", en: "If you tested the new installation against a clone of the migrated database, which IBM recommends, switching to the live migrated database means running the My webMethods Server migration utility again for each server instance: choose the live database when asked, and choose to delete the migrated instances in the new installation.", zh: "如果你用迁移后数据库的克隆测试过新安装（IBM 推荐这样做），要切换到正式的迁移后数据库，就要对每个服务器实例再运行一次 My webMethods Server 迁移工具：被问到用哪个数据库时选正式数据库，被问到是删除还是保留新安装里已迁移的实例时，选择删除。", sources: [216], reviewed: "2026-12-15" },
+        { id: "post-upgrade.09", en: "The migration utility moves #include directives from the old Java Service Wrapper configuration to the end of the new custom_wrapper.conf, so check them. If you edited wrapper.conf itself, which IBM says you should not do unless told to, copy those property values by hand into custom_wrapper.conf.", zh: "迁移工具会把旧的 Java Service Wrapper 配置里的 #include 指令移到新 custom_wrapper.conf 的末尾，所以要检查它们。如果你直接改过 wrapper.conf（IBM 说除非被告知，否则不应该改），就要手工把那些属性值复制到 custom_wrapper.conf 里。", sources: [217], reviewed: "2026-12-15" },
+        { id: "post-upgrade.10", en: "Two things are not migrated for you. Custom assets and legacy custom applications are not transformed by the migration utility; deploying legacy custom applications to 12.1 without transforming and validating them is not supported. And since My webMethods Server 10.3 has no embedded database, instances that used one are not migrated; create a new instance and move content with Deployer or content import and export.", zh: "有两类东西不会替你迁移。自定义资产和旧的自定义应用不会被迁移工具转换；没有转换和验证就把旧的自定义应用部署到 12.1，是不被支持的。另外，从 My webMethods Server 10.3 起不再有内置数据库，用过内置数据库的实例不会被迁移；要新建一个实例，再用 Deployer 或内容导入导出把内容搬过去。", sources: [218,219], reviewed: "2026-12-15" },
+        { id: "post-upgrade.11", en: "For a My webMethods Server cluster, install Universal Messaging first, because since 10.0 the cluster no longer uses the database to exchange JMS events and needs Universal Messaging to stay in sync. Build a set of new installations that matches the old cluster and shut down all old nodes; you can then install fixes, migrate instances and initialize them in parallel. You do not need to upgrade IBM webMethods Infrastructure.", zh: "对 My webMethods Server 集群，要先装 Universal Messaging：从 10.0 起，集群不再用数据库交换 JMS 事件，而是需要 Universal Messaging 来保持各节点同步。建一组和旧集群一一对应的新安装，关掉所有旧节点，然后可以并行安装补丁、迁移实例、初始化实例。你不需要升级 IBM webMethods Infrastructure。", sources: [220], reviewed: "2026-12-15" },
+      ],
+      practice: { en: "Turn these facts into a cut-over checklist and rehearse it on a clone: readmes read, host names and paths changed, first start done and timed, rule projects migrated, custom applications transformed, auto-start re-enabled. Remove the old installation only after the new one has been thoroughly tested.", zh: "把这些事实做成一份切换清单，并在克隆环境里演练一遍：readme 读完了，主机名和路径改好了，首次启动做完并记下了时间，规则项目迁移完了，自定义应用转换好了，自动启动重新启用了。只有在新安装经过充分测试之后，才删除旧安装。" },
+      sources: [213,214,215,216,217,218,219,220]
     },
     {
       id: "bpm-1015-to-121", reviewed: "2026-11-29", title: { en: "What changes for BPM from 10.15 to 12.1", zh: "从 10.15 到 12.1，BPM 改了什么" },
@@ -533,6 +606,7 @@ window.KNOWLEDGE = {
   quiz: [
     {
       "q": "Which Process Engine setting keeps process status in memory only?",
+      "fact": "engine.07",
       "a": [
         "Optimize Locally",
         "Volatile Tracking",
@@ -544,6 +618,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "What does 'Optimize Locally' do?",
+      "fact": "engine.05",
       "a": [
         "Caches rule results",
         "Runs adjacent steps on the same Integration Server without publishing transition documents",
@@ -555,6 +630,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "In a webMethods decision table, what does each row represent?",
+      "fact": "rules.03",
       "a": [
         "A rule set",
         "One individual rule",
@@ -566,6 +642,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "Which runtime platform change arrives with IBM webMethods 12.1?",
+      "fact": "releases.04",
       "a": [
         "Java 8 only",
         "Java 21 and Jakarta EE 10",
@@ -577,6 +654,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "What is required for a decision table that contains a manual decision (Task Action)?",
+      "fact": "rules-config.04",
       "a": [
         "It must be marked Process Aware and map TaskData / ProcessData",
         "It must run only on MWS",
@@ -588,6 +666,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "How do you update rules without redeploying the process?",
+      "fact": "rules-config.07",
       "a": [
         "Edit the BPMN gateway condition",
         "Hot Deploy the rule project to Integration Server",
@@ -599,6 +678,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A completed instance must be re-run from step 3, but the button does nothing. Most likely?",
+      "fact": "repair.04",
       "a": [
         "Monitor is offline",
         "Step 3 was not enabled for resubmission before the instance began",
@@ -610,6 +690,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "When upgrading, you enable the new version of a model that has running instances and are asked to upgrade running processes. What does the upgrade guide say?",
+      "fact": "deploy.04",
       "a": [
         "Answer Yes",
         "Answer No",
@@ -621,6 +702,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A webMethods rule set left at its default processing mode is moved to ODM. Which ODM execution mode supports the same kind of inference?",
+      "fact": "rules-to-odm.03",
       "a": [
         "Fastpath",
         "Sequential",
@@ -632,6 +714,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "How can you load the rows of an existing webMethods decision table into ODM without retyping them?",
+      "fact": "rules-to-odm.06",
       "a": [
         "Hot Deploy the rule project to Rule Execution Server",
         "Get the table as JSON from My webMethods Server, turn it into an Excel file, and import it into an ODM decision table that already has the same columns",
@@ -643,6 +726,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "Which Java version do all webMethods BPM runtimes support in release 11.1?",
+      "fact": "bpm-1015-to-121.02",
       "a": [
         "Java 8",
         "Java 11",
@@ -654,6 +738,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A 10.15 rule project still uses external event rules. What happens?",
+      "fact": "bpm-1015-to-121.05",
       "a": [
         "They run unchanged",
         "They were removed; the Event-Driven Architecture behind them has been deprecated since April 2018",
@@ -665,6 +750,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A document arrives for a process, but its correlation ID matches no running instance. What do the Process Engine tracking pages say happens?",
+      "fact": "correlation.06",
       "a": [
         "It is discarded",
         "The engine creates a new process instance ID and starts a new process",
@@ -676,6 +762,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "Between two versions of a model that has running instances, someone changes the subscription filter. What is the risk?",
+      "fact": "deploy.05",
       "a": [
         "None, filters are read only at start",
         "Correlation with the running instances stops and documents may find no trigger",
@@ -687,6 +774,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "Which audit data can use database partitions instead of an Archive database?",
+      "fact": "audit-retention.04",
       "a": [
         "IS Core Audit Log data",
         "Process Audit Log data",
@@ -698,6 +786,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "Which Process Engine setting makes a node that is not in an Integration Server cluster follow cluster rules, such as locking the step context?",
+      "fact": "cluster.04",
       "a": [
         "Optimize Locally",
         "External Cluster",
@@ -709,6 +798,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "Why does Deployer copy the generation receipt to the target environment?",
+      "fact": "deploy.03",
       "a": [
         "To license the process",
         "So regeneration can remove the old process assets, such as triggers and services, from the previous logical server",
@@ -720,6 +810,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A task type with date/time events was published months ago. What should an administrator do so reminders fire on the right dates?",
+      "fact": "task-rules.07",
       "a": [
         "Nothing, the dates are live",
         "Recalculate the date/time events",
@@ -731,6 +822,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A flow calls a rule set with pub.businessrules.client:invoke and another system calls it through the Integration Server REST invoke service. What is the default for creating missing inputs?",
+      "fact": "rules-in-practice.08",
       "a": [
         "True for both",
         "False for both",
@@ -742,6 +834,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A business user imports a CSV file of 20 rules into a decision table that has 4 rules. How many rules does the table have afterwards?",
+      "fact": "rules-in-practice.07",
       "a": [
         "20",
         "24",
@@ -753,6 +846,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "An AND join has two incoming transitions. The step on one of them fails. What happens at the join?",
+      "fact": "process-design.02",
       "a": [
         "It runs once the other path finishes",
         "It can never be satisfied",
@@ -764,6 +858,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A votable task has 30 assignees and the default 51% threshold. How many matching votes change its status?",
+      "fact": "tasks.08",
       "a": [
         "15",
         "16",
@@ -775,6 +870,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A task was completed on Monday. Under My webMethods' default Delete Task rule, when is it deleted?",
+      "fact": "tasks.06",
       "a": [
         "Immediately",
         "After 24 hours",
@@ -786,6 +882,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "An optimisation solve takes about 40 minutes. Which IBM Cloud Code Engine workload can run it?",
+      "fact": "cloud-deploy.01",
       "a": [
         "A function",
         "An application",
@@ -797,6 +894,7 @@ window.KNOWLEDGE = {
     },
     {
       "q": "A weekly roster has 60 nurses × 7 days × 3 shifts, one yes/no variable each. Can the CPLEX Community Edition solve it?",
+      "fact": "cloud-deploy.08",
       "a": [
         "Yes",
         "No: 1,260 variables is over the 1,000 limit",
@@ -805,6 +903,198 @@ window.KNOWLEDGE = {
       ],
       "c": 1,
       "e": "60 × 7 × 3 = 1,260 variables, above the Community Edition limit of 1,000 variables and 1,000 constraints. Use a runtime or licence with the full commercial edition."
+    },
+    {
+      "q": "An instance shows Failed (Escalated) in Monitor. Can you resubmit it?",
+      "fact": "diagnose.01",
+      "a": [
+        "Yes, from the failed step",
+        "Yes, but only with Resubmit Earliest",
+        "No: the parent process took control and is no longer waiting",
+        "Only after raising the logging level to 5"
+      ],
+      "c": 2,
+      "e": "Failed (Escalated) means the parent process took control of the failed instance and carried on, so it cannot be resubmitted."
+    },
+    {
+      "q": "An instance is Completed, but the customer says the work was not done. What should you check?",
+      "fact": "diagnose.02",
+      "a": [
+        "Nothing: Completed always means every step succeeded",
+        "The step statuses: Completed also covers instances that finished although a step had errors",
+        "Only server.log",
+        "Delete the instance and start it again"
+      ],
+      "c": 1,
+      "e": "Completed covers an instance that finished successfully and one that finished although one or more steps executed with errors, so check the step statuses as well."
+    },
+    {
+      "q": "A step in a stuck instance shows Unsatisfied Join. What does that mean?",
+      "fact": "diagnose.05",
+      "a": [
+        "Some of the join's incoming transitions have not arrived",
+        "The time set for an event ran out",
+        "The step was attempted more often than specified",
+        "An interrupting boundary event stopped the step"
+      ],
+      "c": 0,
+      "e": "Unsatisfied Join: some incoming transitions have not arrived. Expired is a timeout, Retries Exceeded is too many attempts, and Interrupted is an interrupting boundary event."
+    },
+    {
+      "q": "At which logging level do you see process status only for failed steps, and can resubmit only at the failed step?",
+      "fact": "diagnose.06",
+      "a": [
+        "1 - None",
+        "2 - Errors only",
+        "3 - Process only",
+        "5 - All"
+      ],
+      "c": 1,
+      "e": "At 2 - Errors only you see process status only for failed steps and can resubmit at the failed step. At 1 nothing is logged; from 3 you always see process status; at 5 you can resubmit at any step with a logged input pipeline."
+    },
+    {
+      "q": "Diagnostic Logging is on for a model. Where do you read the messages of one instance?",
+      "fact": "diagnose.08",
+      "a": [
+        "Only in the Integration Server server.log",
+        "In processInstanceID.log in the log folder of the WmPRT package, one file per server",
+        "In the WMDOCUMENT table of Process Audit",
+        "In the My webMethods Server logs folder"
+      ],
+      "c": 1,
+      "e": "Each instance gets processInstanceID.log in the WmPRT log folder. On several servers each server writes its own file with the same name; messages not about the instance, such as correlating an incoming document, stay in server.log."
+    },
+    {
+      "q": "In a non-clustered environment, Monitor must resubmit to a remote Integration Server. What do you set up?",
+      "fact": "repair.02",
+      "a": [
+        "A new model version",
+        "An access control list in Integration Server Administrator and a remote server alias that uses it as its Execute ACL",
+        "A JMS alias on Universal Messaging",
+        "A Deployer candidate"
+      ],
+      "c": 1,
+      "e": "Clustered: Monitor resubmits to its own host Integration Server. Non-clustered with a remote target: create an ACL in Integration Server Administrator and a remote server alias with that ACL as its Execute ACL."
+    },
+    {
+      "q": "Why should you not enable every step of every model for resubmission?",
+      "fact": "repair.05",
+      "a": [
+        "Only one step per model can be enabled",
+        "Enabling a step saves its pipeline data, and enabling all steps may reduce performance",
+        "It deletes the audit log",
+        "It switches off Optimize Locally"
+      ],
+      "c": 1,
+      "e": "Enabling a step for resubmission saves its pipeline data. IBM warns that enabling all steps of all models may reduce performance, so enable only steps you may really re-run."
+    },
+    {
+      "q": "A model has a working boundary error handler, yet you keep resubmitting the same failed step. What does IBM advise?",
+      "fact": "repair.08",
+      "a": [
+        "Raise the logging level to 5",
+        "Fix the exception handling logic, because a working handler should prevent the failure",
+        "Switch on Volatile Tracking",
+        "Stop using resubmit"
+      ],
+      "c": 1,
+      "e": "Resubmit still works with a handled exception, but IBM says this is not a common pattern: if you keep resubmitting, fix the exception handling logic instead."
+    },
+    {
+      "q": "You installed a new My webMethods Server instance as part of an upgrade. How do you initialize it?",
+      "fact": "post-upgrade.04",
+      "a": [
+        "Run mws.{bat|sh} -s instance_name init in the new MWS/bin directory, then restart it",
+        "Copy the old instance folder over the new one",
+        "Run a Deployer project",
+        "Edit wrapper.conf and start it"
+      ],
+      "c": 0,
+      "e": "The init command deploys the components and the instance shuts itself down; you then start it. The first start can take a long time, in rare cases an hour or more."
+    },
+    {
+      "q": "When does My webMethods Server migrate Business Rules projects after an upgrade, and what is the impact?",
+      "fact": "post-upgrade.06",
+      "a": [
+        "The first time a server instance starts; all rule projects on My webMethods Server are unavailable meanwhile",
+        "Only when you click Migrate in the Business Rules UI; nothing is unavailable",
+        "Every night; rule projects stay available",
+        "Never; each project must be re-imported by hand"
+      ],
+      "c": 0,
+      "e": "Projects are migrated the first time an instance starts; in a cluster the first node to start migrates all of them. The My webMethods Server log has the details."
+    },
+    {
+      "q": "You edited wrapper.conf in the old installation. What happens to those values in the new one?",
+      "fact": "post-upgrade.09",
+      "a": [
+        "The migration utility only moves #include directives into custom_wrapper.conf; you copy edited property values by hand",
+        "The migration utility copies every edited property automatically",
+        "They are read from server.log",
+        "They are ignored on purpose and need no action"
+      ],
+      "c": 0,
+      "e": "The utility moves #include directives to the end of the new custom_wrapper.conf. IBM says not to edit wrapper.conf unless told to; if you did, copy those values into custom_wrapper.conf yourself."
+    },
+    {
+      "q": "What do IBM's Process Engine pages say about the default of Failed Process Expiration?",
+      "fact": "engine-ops.02",
+      "a": [
+        "It is always 60 seconds",
+        "The Settings page says 3600 seconds and the Storage Cleaner overview says 600: read the value on your own Settings page",
+        "It is 0, which means failed processes are never removed",
+        "It is one day on every page"
+      ],
+      "c": 1,
+      "e": "IBM's two pages disagree, so trust the value shown on your own Settings page rather than either published default."
+    },
+    {
+      "q": "How do you disable the Storage Cleaner?",
+      "fact": "engine-ops.03",
+      "a": [
+        "Set Cleanup Service Execution Interval to 0 and reload the WmPRT package",
+        "Set Completed Process Expiration to 0 and restart the server",
+        "Drop the Process Engine tables",
+        "Switch off Volatile Tracking"
+      ],
+      "c": 0,
+      "e": "Setting the interval to 0 and reloading WmPRT disables it. Otherwise choose an interval that cleans often enough to protect the database size limit but not so often that it slows things down."
+    },
+    {
+      "q": "Which two settings control the in-memory cache of instance-complete events, separate from the Storage Cleaner?",
+      "fact": "engine-ops.04",
+      "a": [
+        "Cache Cleanup Interval and Maximum Cache Buffer Size",
+        "Cleanup Service Execution Interval and Failed Process Expiration",
+        "Database Operation Retry Limit and Retry Interval",
+        "Duplicate Event Detection and Document Resolver Service"
+      ],
+      "c": 0,
+      "e": "When either limit is reached the Process Engine empties the cache and publishes one bulk control event so other nodes learn those instances have completed."
+    },
+    {
+      "q": "The checkDuplicates service returns IN DOUBT. What does that mean?",
+      "fact": "engine-ops.10",
+      "a": [
+        "The Process Engine never received the document",
+        "Processing started but is not complete; an entry goes to WMDOCUMENT in Process Audit for a Monitor user to decide",
+        "The document was already completed and is discarded",
+        "The model has no resubmit-enabled step"
+      ],
+      "c": 1,
+      "e": "NEW: not received, deliver as usual. DUPLICATE: already completed, discard. IN DOUBT: started but not complete, so a Monitor user decides. IBM's page describes this with Broker (deprecated); check it against your messaging setup."
+    },
+    {
+      "q": "The Process Engine Database light on the Dashboard is green. What does that tell you?",
+      "fact": "engine-ops.07",
+      "a": [
+        "The data in the database is correct",
+        "The database is connected and has the correct schema version; IBM says the actual structure and contents are not checked",
+        "The Storage Cleaner has just run",
+        "The model is deployed"
+      ],
+      "c": 1,
+      "e": "A green light is a connection and schema-version check only. A red Process Auditing light can also mean audit records that could not be written are sitting in the Failed Process Audit cache."
     }
   ],
 
@@ -1577,6 +1867,118 @@ window.KNOWLEDGE = {
     "199": [
       "Supported upgrade paths for IBM products on premises (Installer 12.1)",
       "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=supported-upgrade-paths-products-premises"
+    ],
+    "200": [
+      "About Process Instance Statuses (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=instance-about-process-statuses"
+    ],
+    "201": [
+      "Updating a Process Instance to a New Model Version (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-updating-process-instance-new-model-version"
+    ],
+    "202": [
+      "About Process Instance Step Statuses (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=step-about-process-instance-statuses"
+    ],
+    "203": [
+      "Enabling and Disabling Process Instance Diagnostic Logging (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-enabling-disabling-process-instance-diagnostic"
+    ],
+    "204": [
+      "Viewing a Process Instance Diagnostic Logging File (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-viewing-process-instance-diagnostic-file"
+    ],
+    "205": [
+      "Improving Process Logging Performance (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=logging-improving-process-performance"
+    ],
+    "206": [
+      "Requirements for Submitting Process Instances (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-requirements-submitting-process-instances"
+    ],
+    "207": [
+      "Enabling Your System to Resubmit Processes (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-enabling-your-system-resubmit-processes"
+    ],
+    "208": [
+      "Enabling and Disabling a Step for Resubmission (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-enabling-disabling-step-resubmission"
+    ],
+    "209": [
+      "Resubmittal Behavior in the Run Time (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=steps-resubmittal-behavior-in-run-time"
+    ],
+    "210": [
+      "Unhandled Exception (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-unhandled-exception"
+    ],
+    "211": [
+      "Handled Exceptions (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-handled-exceptions"
+    ],
+    "212": [
+      "Steps Enabled for Resubmission (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=cases-steps-enabled-resubmission"
+    ],
+    "213": [
+      "Configure Products, Update Host Names, Adjust Assets for Release Changes, Re-enable Auto-Startup (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=uwi-configure-products-update-host-names-adjust-assets-release-changes-re-enable-auto-startup"
+    ],
+    "214": [
+      "Initialize an IBM My webMethods Server Instance (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-initialize-my-webmethods-server-instance"
+    ],
+    "215": [
+      "Complete the Business Rules Upgrade (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-complete-business-rules-upgrade"
+    ],
+    "216": [
+      "Switch from Clone Migrated Database to Live Migrated Database (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=cmwsu-switch-from-clone-migrated-database-live-migrated-database"
+    ],
+    "217": [
+      "Check Java Service Wrapper #include Directives (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=upgrade-check-java-service-wrapper-include-directives"
+    ],
+    "218": [
+      "Limitations when Upgrading to My webMethods Server version 12.1 (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=mmws-limitations-when-upgrading-my-webmethods-server-version-121"
+    ],
+    "219": [
+      "Instances, Configurations, Data, and Assets that Can be Migrated (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=mmws-instances-configurations-data-assets-that-can-be-migrated"
+    ],
+    "220": [
+      "Cluster Upgrade Guidelines (Installer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/webmethods-installer/12.1.0?topic=server-cluster-upgrade-guidelines"
+    ],
+    "221": [
+      "About the Process Engine Storage Cleaner (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=concepts-about-process-engine-storage-cleaner"
+    ],
+    "222": [
+      "Disabling/Enabling the Process Engine Storage Cleaner (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-disablingenabling-process-storage-cleaner"
+    ],
+    "223": [
+      "Viewing the Process Engine Dashboard (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-viewing-process-dashboard"
+    ],
+    "224": [
+      "Additional Information About Dashboard Status (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-additional-information-about-dashboard-status"
+    ],
+    "225": [
+      "Requirements for Using the Duplicate Event Detection Feature (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-requirements-using-duplicate-event-detection-feature"
+    ],
+    "226": [
+      "How Duplicate Detection Works (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=engine-how-duplicate-detection-works"
+    ],
+    "227": [
+      "pub.prt.audit.truncateProcessAtRest (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=services-pubprtaudittruncateprocessatrest"
     ]
   }
 };
