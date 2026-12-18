@@ -280,6 +280,16 @@
     "You set an in effect date on a decision table (not on a single rule). Which rules does it apply to?": { q: "你给一张决策表（而不是某一条规则）设置了生效日期。它对哪些规则起作用？", a: ["只对第一条规则", "这张决策表的所有规则", "规则集里的所有决策表", "要重新 hot deploy 才会生效"], e: "决策表级别的生效日期对该表所有规则起作用；规则级别的只对那一条规则起作用。默认是 Always in effect。" },
     "In a decision table condition, when is the predefined constant NULL fulfilled?": { q: "在决策表的条件里，预定义常量 NULL 在什么情况下满足？", a: ["只有元素是空字符串时", "元素在运行时缺失，或值为 null 时", "只有整个参数缺失时", "永远不满足；NULL 只能用在结果值里"], e: "元素缺失或值为 null 时满足 NULL（上一级元素缺失时同样满足）。EMPTY_STRING 只有元素是空字符串时才满足。" },
     "In the Business Rules user interface in My webMethods, what must you do before you can modify a decision table?": { q: "在 My webMethods 的 Business Rules 界面里，修改决策表之前必须先做什么？", a: ["Hot deploy 规则项目", "锁定该决策实体", "把流程切换到 Process Developer 模式", "导出规则项目"], e: "修改决策实体之前必须先锁定它。" }
+  ,
+    "What does My Inbox show by default?": { q: "My Inbox 默认显示什么？", a: ["只有你已接受的任务", "直接指派给你，或通过你所属角色或组指派给你的所有任务", "系统里的每一个任务", "只有某一任务类型的任务"], e: "My Inbox 显示指派给你的所有任务，不论直接指派还是通过角色或组，也不论任务类型。" },
+    "How does Task List Management differ from My Inbox?": { q: "Task List Management 和 My Inbox 有什么不同？", a: ["只显示 Active 任务", "显示你有权限看到的所有任务，不论指派或状态", "只用于协作任务", "不能挂起或指派任务"], e: "Task List Management 是管理视图：你有权看到的所有任务，并可恢复、挂起、指派、替别人接受和重新提交。" },
+    "You never set a default business calendar. What happens for users whose calendar is still \"Default\"?": { q: "你从未设置默认业务日历。日历仍是 \"Default\" 的用户会怎样？", a: ["自动使用周一到周五 9–5", "没有业务日历关联", "Task Engine 从流程模型编一个日历", "只有流程超时会失败"], e: "一开始没有默认日历；仍为 Default 的用户没有业务日历关联。" },
+    "Why install Task Engine as a layered product on Integration Server?": { q: "为什么把 Task Engine 作为分层产品装到 Integration Server 上？", a: ["为了完全去掉 My webMethods Server", "为了在同一运行时与 Process Engine 直接同进程通信", "因为那时不再需要 Universal Messaging", "因为不再需要 Command Central"], e: "Integration Server 上的 Task Engine 与 Process Engine 在同一运行时同进程通信；管理界面仍在 My webMethods Server。" },
+    "How does Task Engine on Integration Server stay in sync with My webMethods Server?": { q: "Integration Server 上的 Task Engine 如何与 My webMethods Server 保持同步？", a: ["只通过共享文件", "通过数据库，并以 Universal Messaging 作为 JMS 提供方", "只通过 HTTP", "不同步；两边独立"], e: "它用数据库，并以 Universal Messaging 作为 JMS 提供方，与 My webMethods Server 通信并同步。" },
+    "After you edit or delete a Task Engine environment variable in Command Central, what happens?": { q: "在 Command Central 里编辑或删除 Task Engine 环境变量之后会发生什么？", a: ["下次部署之前无事", "使用该变量的任务应用会自动重启", "必须手动重启 Integration Server", "只有 Secure 变量会生效"], e: "编辑或删除环境变量后，使用它的任务应用会自动重启。" },
+    "Which process instances can you stop from My webMethods Monitor?": { q: "在 My webMethods Monitor 里可以停止哪些流程实例？", a: ["包括已 Completed 的任何实例", "只有尚未 Completed、Failed、Failed (Escalated) 或 Stopped 的 webMethods 执行的实例", "只有外部执行的实例", "只有已挂起的实例"], e: "My webMethods 里的停止、挂起和恢复只适用于 webMethods 执行的实例，且不能用于已 Completed、Failed、Failed (Escalated) 或已 Stopped 的实例。" },
+    "When is path forecasting available?": { q: "路径预测何时可用？", a: ["对曾经运行过的每一个流程", "对已启用分析、当前正在运行的实例，并使用 Optimize 的历史数据", "只有归档实例之后", "只对纯 BAM 模型"], e: "路径预测使用 Optimize 的历史数据，适用于已启用分析、当前正在运行的实例。" },
+    "When can you delete a process model from Monitor?": { q: "什么时候可以从 Monitor 删除流程模型？", a: ["禁用之后随时可以", "只有该流程从未用于流程实例时（webMethods 执行的版本还须先禁用）", "只有全部实例都是 Completed 时", "永远不能；模型只能归档"], e: "只有从未用于实例的模型才能删除；webMethods 执行的版本要先禁用，并需要管理员权限。" }
   };
 
   // 模拟器和扫描实验室

@@ -24,7 +24,7 @@ async def home_kb_check(browser):
     pg = await browser.new_page(viewport={"width": 390, "height": 844})
     await pg.goto("http://127.0.0.1:8765/index.html#knowledge")
     ok = await pg.locator("#kb-upgrade-cta a[href='upgrade.html']").count() == 1
-    ok = ok and await pg.locator("#kb-topics .kb-topic .up-badge").count() == 20
+    ok = ok and await pg.locator("#kb-topics .kb-topic .up-badge").count() == 23
     # v3.4: last-checked stamp in the knowledge base
     ok = ok and "Last checked against IBM's pages" in await pg.inner_text("#knowledge [data-verified]")
     # v3.5: every catalogued fact's id opens the prefilled fact-report form on GitHub

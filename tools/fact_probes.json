@@ -15,7 +15,10 @@
   "diagnose",
   "repair",
   "post-upgrade",
-  "engine-ops"
+  "engine-ops",
+  "task-collab",
+  "task-engine-is",
+  "monitor-day"
  ],
  "probes": {
   "correlation.01": [
@@ -1164,6 +1167,290 @@
    [
     "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-global-functions-overview",
     "The Business Rules User Interface in My webMethods supports the following functions that apply to all decision entities:"
+   ]
+  ],
+  "task-collab.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration",
+    "A key portion of the collaborative workflow feature enables you to quickly create one or more collaboration tasks that can be assigned to others users, so that those users can collaborate in completing the parent task."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration",
+    "These collaboration tasks exist within a unique collaboration process model that is created when the first collaboration task is created."
+   ]
+  ],
+  "task-collab.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration-processes",
+    "A collaboration process is a unique type of process in the IBM My webMethods Server environment and must not be confused with a standard IBM webMethods business process."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration-processes",
+    "The collaboration process is owned by the user who created the first collaboration task, and the collaboration process owner has full access and privileges to the collaboration process and the collaboration tasks in it."
+   ]
+  ],
+  "task-collab.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration-task-business-data",
+    "Task business data can be shared between tasks queued from different task types, as long as they have identical business data (for example, they have been created from the same IS document type)."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration-task-business-data",
+    "When the user queues a new collaboration task from a task type where data sharing is enabled, the new collaboration task will contain a copy of the business data from the parent task."
+   ]
+  ],
+  "task-collab.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-my-inbox",
+    "By default, the My Inbox page in My webMethods displays all of the tasks that have been assigned to you, either directly to your user account, or indirectly, through a role or group that you are a member of."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-inboxes",
+    "To access My Inbox, navigate to Navigate > Applications > Monitoring > Business > Tasks > My Inbox."
+   ]
+  ],
+  "task-collab.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-list-management",
+    "The Task List Management page displays all of the tasks that you have privileges to view, regardless of assignment or status."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-list-management",
+    "Resubmit —use this button to resubmit an active task. This forces the task data to be re-evaluated regardless of whether or not any of the data has been modified."
+   ]
+  ],
+  "task-collab.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-inboxes",
+    "Task type inboxes —task type inboxes (also referred to as custom task inboxes) display only the task instances associated with that task type inbox"
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-type-inboxes",
+    "These task type inboxes display only those tasks started from that particular task type."
+   ]
+  ],
+  "task-collab.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-attachments",
+    "With version 8.0, general attachment support is provided by default on the task Comments tab"
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-notifications",
+    "The notification e-mail you receive may contain one or more Task Action Links that enable you to execute specific actions on the task that sent the notification, without requiring a connection to IBM My webMethods Server."
+   ]
+  ],
+  "task-collab.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-business-calendars",
+    "Business calendars define standard business days and hours for your business organization, including holidays, weekends, or any other times when your organization is not conducting business."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-business-calendars",
+    "A business calendar can also be associated with a process. In this case, the business calendar is used only to determine process time outs and joins and does not apply to any tasks in the process."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=calendars-specifying-default-business-calendar",
+    "No default calendar is defined initially. If you do not specify a default calendar, any user with the Default calendar will have no business calendar association."
+   ]
+  ],
+  "task-collab.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-collaboration-tasks",
+    "The task type must be enabled as a collaboration task parent."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-collaboration-tasks",
+    "One or more task types must be specified for use as collaboration tasks."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-e-form-integration",
+    "Create a repository for your e-form instances and templates."
+   ]
+  ],
+  "task-engine-is.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-integration",
+    "In a typical IBM webMethods installation Task Engine and Process Engine reside on different runtimes - IBM My webMethods Server and Integration Server; and communicate over the network to exchange data between processes and tasks."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-integration",
+    "You can install IBM webMethods BPM Task Engine as a layered product on Integration Server and benefit from direct in-process communication with Process Engine on a single runtime, while keeping the task administration and end-user interfaces on a separate IBM My webMethods Server node"
+   ]
+  ],
+  "task-engine-is.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-integration",
+    "When you install Task Engine on Integration Server, Task Engine uses the database, together with Universal Messaging as a JMS provider to communicate and synchronize with the IBM My webMethods Server instance that hosts the task administration interfaces."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-integration",
+    "IBM My webMethods Server displays the Task Engine instance, running on Integration Server as a cluster node on the Cluster Administration page in My webMethods, but does not provide status information or administration options for the node."
+   ]
+  ],
+  "task-engine-is.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-packages-integration",
+    "The wmTaskEngine package is the run-time component that contains all Task Engine services."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-packages-integration",
+    "The wmTaskAssets is the assets package that stores the deployed task applications for execution at runtime."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-services-in-wmtaskengine-package",
+    "Services in the wmTaskEngine package can be invoked by other IBM webMethods products such as Process Engine from the wmTaskClient package."
+   ]
+  ],
+  "task-engine-is.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-using-task-engine-integration-webmethods-suite",
+    "A task developer creates a task type in IBM webMethods Designer, or exports an existing task type from a Task Engine instance, running on IBM My webMethods Server."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-using-task-engine-integration-webmethods-suite",
+    "A task developer then deploys the task type to Task Engine on Integration Server using IBM webMethods Deployer."
+   ]
+  ],
+  "task-engine-is.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-logging",
+    "When running on Integration Server, Task Engine writes runtime log data in te.log.YYYY-MM-DD files, located in the following directory SoftwareAG_directory \\IntegrationServer\\instances\\ instanceName \\logs."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-logging",
+    "You can configure the logging levels for the following categories: Framework eventService root rules sqlDebug"
+   ]
+  ],
+  "task-engine-is.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-administering-task-engine-integration",
+    "You use the Command Central web user interface and command line interface to manage the following operations for Task Engine."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-administering-task-engine-integration",
+    "Configure an endpoint connection to a Task Engine cluster configuration endpoint. The cluster configuration endpoint is the URL to the JMS provider which Task Engine uses to communicate to IBM My webMethods Server."
+   ]
+  ],
+  "task-engine-is.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-configuring-system-properties-task-engine-integration",
+    "System properties are applied as custom JVM properties in the custom_wrapper.conf file for Integration Server, or using the Command Central web user interface."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-configuring-system-properties-task-engine-integration",
+    "On the Configuration tab for the instance, select General Properties from the drop-down menu, and then click Task Engine System Properties."
+   ]
+  ],
+  "task-engine-is.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-configuring-task-engine-variables",
+    "When adding a Task Engine environment variable in the Command Central user interface, select one of the following Custom types: Default. Creates variables without secure fields. Secure. Creates password variables whose values are encrypted by Task Engine."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-configuring-task-engine-variables",
+    "After you edit or delete an environment variable, task applications that use the variable are automatically restarted."
+   ]
+  ],
+  "monitor-day.01": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-about-webmethods-monitor",
+    "IBM webMethods Monitor consists of two primary components: The WmMonitor package that is installed on IBM webMethods Integration Server. The Monitor User Interface that is installed in IBM My webMethods Server."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-about-webmethods-monitor",
+    "Both of these components must be installed to enable IBM webMethods Monitor operation."
+   ]
+  ],
+  "monitor-day.02": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-architecture-workflow",
+    "Process Engine s log data for webMethods -executed processes to the Process Audit Log database."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-architecture-workflow",
+    "Optimize Analytic Engines log data for externally executed processes to the Process Tracker database."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-architecture-workflow",
+    "Monitor retrieves the logged data and documents from all three databases."
+   ]
+  ],
+  "monitor-day.03": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-security-considerations-webmethods-monitor",
+    "Because Monitor runs on Integration Server, the security configuration of the underlying Integration Server directly affects the security of Monitor."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-security-considerations-webmethods-monitor",
+    "Security measures that you apply to Integration Server — such as access control, transport security, and authentication — therefore also protect Monitor."
+   ]
+  ],
+  "monitor-day.04": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-stopping-suspending-resuming-process-instance",
+    "Permanently stop a process instance from executing. You can stop any process instance except those with the status, Completed, Failed, Failed (Escalated), or Stopped."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-stopping-suspending-resuming-process-instance",
+    "In My webMethods, you can stop, suspend, or resume only webMethods -executed process instances."
+   ]
+  ],
+  "monitor-day.05": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-path-forecasting-process-instance",
+    "Path forecasting is based on aggregated historical data collected by Optimize and is available for currently running process instances that have been enabled for analysis."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-path-forecasting-process-instance",
+    "As the number of previously completed process instances increases, the accuracy of estimation also improves, because the estimation is based on a larger historical sample."
+   ]
+  ],
+  "monitor-day.06": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-setting-priority-user-tasks-in-process-instance",
+    "When setting the user task priority for a process instance, the priority is set for all user tasks that are not yet completed."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-setting-priority-user-tasks-in-process-instance",
+    "Select the User Task priority for the current process instance from one of the following options: Critical High Medium Low None"
+   ]
+  ],
+  "monitor-day.07": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-using-business-processes-page",
+    "Enable or disable a process model for execution or analysis."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-deleting-unused-process",
+    "You can delete any type of process ( webMethods -executed, externally executed, or integration process) as long as that process has never been used for a process instance."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-deleting-unused-process",
+    "Before you can delete a webMethods -executed process model version, you must first disable that process model"
+   ]
+  ],
+  "monitor-day.08": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-configuring-database-connection-retries",
+    "You can configure the number of times that Monitor attempts to connect to a database (such as the Process Audit Log database) from which it reads data."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-configuring-archive-settings",
+    "Stored procedures. This is the default."
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-configuring-archive-settings",
+    "After you archive or delete audit data, you can no longer view that data in My webMethods."
+   ]
+  ],
+  "monitor-day.09": [
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-about-process-model-rendering",
+    "Beginning with version 9.6, Monitor uses Google Web Toolkit (GWT) to render process model diagrams"
+   ],
+   [
+    "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-viewing-detailed-information-process-instance",
+    "In the search results, locate the process instance you want to work with and click the Process Instance Detail icon in the Detail column."
    ]
   ]
  }

@@ -8,6 +8,11 @@ Versions follow [Semantic Versioning](https://semver.org/).
 Richer knowledge: four new cited topics for the two jobs that come after go-live (a stuck or failed instance, and the weeks after an upgrade), quiz questions that point at the facts they test, and a warning when a fact has not been re-read for 90 days.
 
 ### Added
+- 📚 **Three new official topics that fill the largest Task Engine and Monitor coverage gaps** (32 topics, 271 facts, 23 official). Coverage of the four 12.1 manuals was measured against their IBM docs tables of contents: Task Engine was only 2.7% cited, Process Engine 6.8%, Monitor 8.3%, Business Rules 8.1%. The new topics pick the biggest operational holes (not API catalogues):
+  - **Collaboration tasks, inboxes and business calendars** (`task-collab`, 9 facts): collaboration children and their process, My Inbox vs Task List Management, task-type inboxes, attachments and notification action links, business calendars (no default until you set one), e-form prerequisites.
+  - **Task Engine on Integration Server** (`task-engine-is`, 8 facts): layered install for in-process PE talk, Universal Messaging sync, wmTaskEngine/wmTaskAssets packages, Deployer flow, te.log, Command Central admin, system properties and environment variables.
+  - **Day-to-day Monitor** (`monitor-day`, 9 facts): WmMonitor + MWS UI, the three audit databases, IS security inheritance, stop/suspend/resume, path forecasting via Optimize, task priority, deleting unused models, archive defaults and database retries, GWT rendering.
+- 🧠 **Nine quiz questions** on those facts (quiz 54), each with 中文.
 - 📚 **Four new knowledge-base topics, EN + 中文, each marked "Official IBM sources only"** (29 topics, 245 facts, 20 of them official, see the next entry):
   - **Read a failed or stuck instance** (`diagnose`, 10 facts): instance and step statuses, why Completed is not always clean, Revised, the logging levels and what each lets Monitor show and resubmit, diagnostic logging and its per-instance file, and how to keep logging fast.
   - **Repair and resubmit** (`repair`, 9 facts): what resubmit needs, resubmitting to a remote Integration Server, enabling steps and the performance cost, what resubmit does to iterations, unhandled and handled exceptions, suspended and completed instances.

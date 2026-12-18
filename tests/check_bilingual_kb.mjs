@@ -108,10 +108,10 @@ if (!raw) {
     });
     facts += t.facts.length;
   });
-  if (raw.topics.length !== 29) fail(`expected 29 topics, got ${raw.topics.length}`);
-  if (facts !== 245) fail(`expected 245 facts, got ${facts}`);
+  if (raw.topics.length !== 32) fail(`expected 32 topics, got ${raw.topics.length}`);
+  if (facts !== 271) fail(`expected 271 facts, got ${facts}`);
   const official = raw.topics.filter((t) => t.official);
-  if (official.length !== 20) fail(`expected 20 official topics, got ${official.length}`);
+  if (official.length !== 23) fail(`expected 23 official topics, got ${official.length}`);
 
   // Fact-level provenance: every fact of a probed topic has at least one sentence that the weekly
   // check looks for, and each of those sentences sits on a page that the fact itself cites.
