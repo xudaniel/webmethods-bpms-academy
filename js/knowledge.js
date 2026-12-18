@@ -158,6 +158,41 @@ window.KNOWLEDGE = {
       practice: { en: "Give every task with an SLA a schedule rule that first reminds and then escalates, and send it to a role rather than a person. Keep date logic in one place, such as a business calendar, and put recalculating date/time events into your release checklist and your regular operations schedule so that reminders do not fire on stale dates. Store who the task was escalated to and the outcome as task data.", zh: "每个有 SLA 的任务都加一条计划规则，先提醒再升级，并且发给角色，不要发给个人。日期逻辑集中放在一个地方，比如业务日历；把「重新计算日期/时间事件」写进发布清单和日常运维计划，避免提醒按过时的日期触发。把升级给了谁、结果如何，作为任务数据存下来。" },
       sources: [101,102,103]
     },
+      {
+      id: "task-collab", reviewed: "2026-12-17", official: true,
+      title: { en: "Collaboration tasks, inboxes and business calendars", zh: "协作任务、收件箱和业务日历" },
+      summary: { en: "How people work together on tasks in My webMethods: collaboration children of a parent task, My Inbox versus Task List Management, attachments and notifications, and business calendars that count only working days.", zh: "人们在 My webMethods 里怎么一起处理任务：父任务下的协作子任务、My Inbox 和 Task List Management 的区别、附件和通知，以及只按工作日计时的业务日历。" },
+      facts: [
+        { id: "task-collab.01", en: "Collaboration tasks let users create and assign one or more child tasks so others can help finish a parent task. They live in a unique collaboration process that is created with the first child and stays running until the parent completes. A running business process can also create and assign collaboration tasks automatically from task business data.", zh: "协作任务让用户创建并指派一个或多个子任务，让别人帮忙完成父任务。它们处在一个独特的协作流程里：第一个子任务创建时生成，父任务完成前一直运行。正在运行的业务流程也可以根据任务业务数据自动创建并指派协作任务。", sources: [235,243], reviewed: "2026-12-17" },
+        { id: "task-collab.02", en: "A collaboration process is not a standard webMethods business process. It is owned by the user who created the first collaboration task, and that owner has full access to the process and its collaboration tasks. In Designer you can set whether comments and attachments are shared among all child tasks in the process.", zh: "协作流程不是标准的 webMethods 业务流程。它归创建第一个协作任务的用户所有，该所有者对流程及其协作任务有完全访问权。在 Designer 里可以设定流程中所有子任务是否共享评论和附件。", sources: [236], reviewed: "2026-12-17" },
+        { id: "task-collab.03", en: "Task business data can be shared between tasks queued from different task types when they have identical business data (for example, the same IS document type). In My webMethods you enable or disable data sharing per task type; when it is on, a new collaboration task gets a copy of the parent's business data.", zh: "只要业务数据相同（例如来自同一个 IS 文档类型），从不同任务类型排队的任务之间可以共享任务业务数据。在 My webMethods 里按任务类型开关数据共享；打开时，新的协作任务会得到父任务业务数据的一份副本。", sources: [237], reviewed: "2026-12-17" },
+        { id: "task-collab.04", en: "My Inbox shows every task assigned to you, either directly or through a role or group you belong to, regardless of task type. From Navigate > Applications > Monitoring > Business > Tasks > My Inbox you can search, delegate, remove delegation, subscribe to notifications, schedule delegations and export the inbox as CSV.", zh: "My Inbox 显示指派给你的所有任务，不论是直接指派，还是通过你所属的角色或组，也不论任务类型。从 Navigate > Applications > Monitoring > Business > Tasks > My Inbox 可以搜索、委派、取消委派、订阅通知、安排委派，以及把收件箱导出为 CSV。", sources: [239,241], reviewed: "2026-12-17" },
+        { id: "task-collab.05", en: "Task List Management is the administrative view: it shows every task you have privileges to see, regardless of assignment or status. From there you can resume, suspend, assign, accept for someone else, or resubmit a task (resubmit forces the task data to be re-evaluated even if nothing changed).", zh: "Task List Management 是管理视图：显示你有权限看到的所有任务，不论指派或状态。在这里可以恢复、挂起、指派、替别人接受，或重新提交任务（重新提交会强制重新评估任务数据，即使数据没有改过）。", sources: [240], reviewed: "2026-12-17" },
+        { id: "task-collab.06", en: "Besides My Inbox, each task type can have its own task type inbox (a custom inbox) that shows only instances of that type. The task developer can customise its layout and can configure its search to cover only that type, all types, or a chosen list.", zh: "除了 My Inbox，每个任务类型还可以有自己的任务类型收件箱（自定义收件箱），只显示该类型的实例。任务开发者可以自定义布局，并配置搜索只覆盖该类型、全部类型或指定列表。", sources: [241,242], reviewed: "2026-12-17" },
+        { id: "task-collab.07", en: "From version 8.0, attachments live on the task Comments tab by default; the older attachments panel is still seen on tasks built earlier. Notification e-mails can include Task Action Links that let you act on the task without connecting to My webMethods Server; those replies are logged on the task's Audit View tab.", zh: "从 8.0 起，附件默认放在任务的 Comments 选项卡上；更早版本做的任务仍可能看到旧的附件面板。通知邮件可以带 Task Action Links，让你不必连上 My webMethods Server 就能对任务做操作；这些回复会记在任务的 Audit View 选项卡上。", sources: [244,245], reviewed: "2026-12-17" },
+        { id: "task-collab.08", en: "Business calendars define standard business days and hours, including holidays and weekends. Task Engine uses them for date/time events so only business days count. A calendar associated with a process is used only for process timeouts and joins, not for tasks in that process. No default calendar is defined until you set one on the Calendar Administration panel; users left on \"Default\" then have no business calendar.", zh: "业务日历定义标准工作日和工时，包括节假日和周末。Task Engine 用它算日期/时间事件，只计工作日。挂在流程上的日历只用于流程超时和汇合，不用于该流程里的任务。在日历管理面板设好默认日历之前，系统没有默认日历；仍设为 \"Default\" 的用户就没有业务日历。", sources: [246,247,248], reviewed: "2026-12-17" },
+        { id: "task-collab.09", en: "To create a collaboration task from a running task, the parent task type must be enabled as a collaboration parent and one or more task types must be listed as allowed collaboration tasks. E-form support for tasks needs a repository for templates and instances, an e-form environment in My webMethods deployed to the Integration Server hosts, and network connectivity between the hosts.", zh: "要从正在运行的任务创建协作任务，父任务类型必须启用为协作父任务，并且要指定一个或多个允许的协作任务类型。任务的电子表单支持需要模板和实例的存储库、在 My webMethods 里配置并部署到 Integration Server 主机的电子表单环境，以及主机之间的网络连通。", sources: [238,243], reviewed: "2026-12-17" },
+      ],
+      practice: { en: "Enable collaboration only on task types that need it, and decide early whether comments, attachments and business data are shared. Put the default business calendar in place before you rely on date/time events or process timeouts that use it \u2014 there is no default until you set one.", zh: "只在真正需要的任务类型上打开协作，并尽早决定评论、附件和业务数据是否共享。依赖日期/时间事件或流程超时之前，先设好默认业务日历——系统一开始没有默认日历。" },
+      sources: [235,236,237,238,239,240,241,242,243,244,245,246,247,248]
+    },
+      {
+      id: "task-engine-is", reviewed: "2026-12-17", official: true,
+      title: { en: "Task Engine on Integration Server", zh: "跑在 Integration Server 上的 Task Engine" },
+      summary: { en: "When Task Engine runs as a layered product on Integration Server it talks to Process Engine in-process, keeps administration on My webMethods Server, and is managed through Command Central.", zh: "Task Engine 作为分层产品装在 Integration Server 上时，与 Process Engine 同进程通信，管理界面仍在 My webMethods Server，并通过 Command Central 管理。" },
+      facts: [
+        { id: "task-engine-is.01", en: "In a typical install, Task Engine runs on My webMethods Server and Process Engine on Integration Server, and they talk over the network. Installing Task Engine as a layered product on Integration Server gives direct in-process communication with Process Engine on one runtime, while task administration and end-user interfaces stay on a separate My webMethods Server (or another host for custom task UIs).", zh: "典型安装里，Task Engine 跑在 My webMethods Server 上，Process Engine 跑在 Integration Server 上，双方通过网络通信。把 Task Engine 作为分层产品装到 Integration Server 上，就能在同一运行时与 Process Engine 直接同进程通信，任务管理和最终用户界面仍留在单独的 My webMethods Server（或托管自定义任务界面的其他主机）上。", sources: [249], reviewed: "2026-12-17" },
+        { id: "task-engine-is.02", en: "On Integration Server, Task Engine uses the database together with Universal Messaging as its JMS provider to communicate and synchronise with the My webMethods Server that hosts the task administration interfaces. My webMethods Server shows that Task Engine instance as a cluster node on the Cluster Administration page, but does not give status information or administration options for it.", zh: "在 Integration Server 上，Task Engine 用数据库，并以 Universal Messaging 作为 JMS 提供方，与托管任务管理界面的 My webMethods Server 通信并同步。My webMethods Server 会在集群管理页把该 Task Engine 实例显示为集群节点，但不提供该节点的状态信息或管理选项。", sources: [249], reviewed: "2026-12-17" },
+        { id: "task-engine-is.03", en: "The install is two Integration Server packages: wmTaskEngine (the run-time with all Task Engine services) and wmTaskAssets (deployed task applications). Other products such as Process Engine call Task Engine through the wmTaskClient package; custom applications use wmTaskClient too, after the connection to Task Engine is configured.", zh: "安装由两个 Integration Server 包组成：wmTaskEngine（运行时，含全部 Task Engine 服务）和 wmTaskAssets（已部署的任务应用）。Process Engine 等其他产品通过 wmTaskClient 包调用 Task Engine；自定义应用也用 wmTaskClient，前提是已配置好与 Task Engine 的连接。", sources: [250,251], reviewed: "2026-12-17" },
+        { id: "task-engine-is.04", en: "Typical flow: a developer creates a task type in Designer (or exports one from Task Engine on My webMethods Server), deploys it to Task Engine on Integration Server with Deployer, a UI developer builds the end-user interfaces against Task Engine services, an administrator sets access permissions in My webMethods, then processes and administrators queue instances and end users work in the custom UIs.", zh: "典型流程：开发者在 Designer 里创建任务类型（或从 My webMethods Server 上的 Task Engine 导出），用 Deployer 部署到 Integration Server 上的 Task Engine；界面开发者基于 Task Engine 服务做最终用户界面；管理员在 My webMethods 里配置访问权限；然后流程和管理员排队实例，最终用户在自定义界面里工作。", sources: [252], reviewed: "2026-12-17" },
+        { id: "task-engine-is.05", en: "Runtime logs go to dated te.log files in the Integration Server instance logs folder (te.log.YYYY-MM-DD). Task Engine uses Log4J with the usual levels, and you can configure levels for categories such as Framework, eventService, root, rules and sqlDebug.", zh: "运行时日志写到 Integration Server 实例 logs 目录下带日期的 te.log 文件（te.log.YYYY-MM-DD）。Task Engine 用 Log4J 和常规级别，可以为 Framework、eventService、root、rules、sqlDebug 等类别配置级别。", sources: [253], reviewed: "2026-12-17" },
+        { id: "task-engine-is.06", en: "You administer Task Engine on Integration Server through Command Central (web UI and CLI): start and stop the instance, watch run-time statuses, configure the cluster configuration endpoint (the URL of the JMS provider used to talk to My webMethods Server), and set Task Engine system properties as custom JVM properties.", zh: "通过 Command Central（网页界面和命令行）管理 Integration Server 上的 Task Engine：启动和停止实例、查看运行时状态、配置集群配置端点（与 My webMethods Server 通信所用 JMS 提供方的 URL），以及把 Task Engine 系统属性设为自定义 JVM 属性。", sources: [254], reviewed: "2026-12-17" },
+        { id: "task-engine-is.07", en: "System properties that change Task Engine run-time behaviour are applied as custom JVM properties in Integration Server's custom_wrapper.conf, or through Command Central: open the Task Engine run-time component, Configuration > General Properties > Task Engine System Properties, then add a property and value.", zh: "改变 Task Engine 运行时行为的系统属性，作为自定义 JVM 属性写在 Integration Server 的 custom_wrapper.conf 里，或通过 Command Central：打开 Task Engine 运行时组件，Configuration > General Properties > Task Engine System Properties，再添加属性和值。", sources: [255], reviewed: "2026-12-17" },
+        { id: "task-engine-is.08", en: "In Command Central, Task Engine environment variables are Default (no secure fields) or Secure (password values encrypted by Task Engine). After you edit or delete a variable, task applications that use it restart automatically.", zh: "在 Command Central 里，Task Engine 环境变量分 Default（无安全字段）和 Secure（密码值由 Task Engine 加密）。编辑或删除变量后，使用该变量的任务应用会自动重启。", sources: [256], reviewed: "2026-12-17" },
+      ],
+      practice: { en: "Use this layout when you want tasks and process steps on the same Integration Server without a network hop. Keep task UI and administration on My webMethods Server (or your own UI), and configure the JMS/Universal Messaging endpoint so the two sides stay in sync.", zh: "当你希望任务和流程步骤在同一台 Integration Server 上、不经过网络跳转时，用这种布局。任务界面和管理仍放在 My webMethods Server（或你自己的界面），并配好 JMS/Universal Messaging 端点，让两边保持同步。" },
+      sources: [249,250,251,252,253,254,255,256]
+    },
     {
       id: "process-design", reviewed: "2026-12-17", official: true, title: { en: "Process design building blocks: joins, timeouts, loops and reuse", zh: "流程设计构件：合流、超时、循环和复用" },
       summary: { en: "Most stuck or runaway processes come down to a few modelling choices: how a step joins incoming paths, what happens on a timeout, how many times a step may loop, and how one process reuses another.", zh: "流程卡住或停不下来，多半出在几个建模选择上：一个步骤怎么合并进来的路径、超时后怎么办、一个步骤最多循环几次，以及一个流程怎么复用另一个流程。" },
@@ -275,6 +310,24 @@ window.KNOWLEDGE = {
       ],
       practice: { en: "Decide which steps must be re-runnable before go-live and enable them for resubmission: you cannot add it to instances already running. Grant Modify and Resubmit sparingly, because it changes live data.", zh: "上线之前就决定哪些步骤必须能重跑，并把它们设为可重新提交：已经在跑的实例没法再补加。Modify and Resubmit 权限要少给，因为它会改动线上数据。" },
       sources: [30,31,32,33,34,35,36]
+    },
+      {
+      id: "monitor-day", reviewed: "2026-12-17", official: true,
+      title: { en: "Day-to-day Monitor: stop, forecast and models", zh: "日常 Monitor：停止、路径预测和模型" },
+      summary: { en: "What Monitor is made of, which process kinds it covers, and the day-to-day actions beyond resubmit: stop, suspend, resume, path forecasting, task priority, and cleaning unused models.", zh: "Monitor 由什么组成、覆盖哪些流程类型，以及重新提交之外的日常操作：停止、挂起、恢复、路径预测、任务优先级，以及清理未使用的模型。" },
+      facts: [
+        { id: "monitor-day.01", en: "Monitor has two required parts: the WmMonitor package on Integration Server and the Monitor user interface in My webMethods Server. You work with it by logging into My webMethods Server. It covers webMethods-executed processes (orchestrated by a Process Engine on Integration Server), externally executed processes, and integration processes (services that call each other on Integration Server).", zh: "Monitor 有两个必需部分：Integration Server 上的 WmMonitor 包，以及 My webMethods Server 里的 Monitor 用户界面。通过登录 My webMethods Server 来使用。它覆盖 webMethods 执行的流程（由 Integration Server 上的 Process Engine 编排）、外部执行的流程，以及集成流程（在 Integration Server 上互相调用的服务）。", sources: [257], reviewed: "2026-12-17" },
+        { id: "monitor-day.02", en: "Universal Messaging (and deprecated Broker) pass documents to Integration Server; Integration Server logs service and document data to the IS Core Audit Log; Process Engines log webMethods-executed process data to the Process Audit Log; Optimize Analytic Engines log externally executed processes to the Process Tracker database. Monitor reads from all three.", zh: "Universal Messaging（以及已弃用的 Broker）把文档传给 Integration Server；Integration Server 把服务和文档数据记到 IS Core Audit Log；Process Engine 把 webMethods 执行的流程数据记到 Process Audit Log；Optimize Analytic Engine 把外部执行的流程记到 Process Tracker 数据库。Monitor 从这三处读取。", sources: [258,259], reviewed: "2026-12-17" },
+        { id: "monitor-day.03", en: "Because Monitor runs as a package on Integration Server, the security of that Integration Server — access control, transport security and authentication — also protects Monitor.", zh: "因为 Monitor 作为包跑在 Integration Server 上，那台 Integration Server 的安全配置——访问控制、传输安全和身份验证——也保护着 Monitor。", sources: [260], reviewed: "2026-12-17" },
+        { id: "monitor-day.04", en: "On a process instance detail page you can permanently stop an instance, suspend it to pause, or resume a suspended one. You cannot stop or suspend instances that are Completed, Failed, Failed (Escalated), or already Stopped/Suspended. In My webMethods these actions apply only to webMethods-executed process instances.", zh: "在流程实例详情页可以永久停止实例、挂起以暂停，或恢复已挂起的实例。不能停止或挂起已是 Completed、Failed、Failed (Escalated)，或已经 Stopped/Suspended 的实例。在 My webMethods 里，这些操作只适用于 webMethods 执行的流程实例。", sources: [261], reviewed: "2026-12-17" },
+        { id: "monitor-day.05", en: "Path forecasting uses aggregated historical data from Optimize and is available for currently running process instances that have been enabled for analysis. For a chosen forecast path it shows estimated completion time, percentage complete, average path and process cycle times, and path frequency. Accuracy improves as more completed instances feed the sample.", zh: "路径预测使用 Optimize 汇总的历史数据，适用于已启用分析、当前正在运行的流程实例。对选定的预测路径，它显示预计完成时间、完成百分比、路径与流程的平均周期时间，以及路径频率。已完成实例越多，估计越准。", sources: [262], reviewed: "2026-12-17" },
+        { id: "monitor-day.06", en: "From a process instance detail page you can set the priority of all user tasks that are not yet completed to Critical, High, Medium, Low or None. A tooltip then lists the IDs of the tasks whose priority changed.", zh: "在流程实例详情页可以把所有尚未完成的用户任务的优先级设为 Critical、High、Medium、Low 或 None。随后提示会列出优先级已改的任务 ID。", sources: [264], reviewed: "2026-12-17" },
+        { id: "monitor-day.07", en: "The Business Processes page (Administration > Business > Business Processes) lists the process models you may view: enable or disable a model for execution or analysis, set logging level and step resubmission, and set archive-policy thresholds. You can delete a model from Monitor only if it has never been used for a process instance; for a webMethods-executed version you must disable it first, and you need My webMethods Server administrator privileges.", zh: "Business Processes 页面（Administration > Business > Business Processes）列出你有权查看的流程模型：可为执行或分析启用或禁用模型、设置日志级别和步骤重新提交，以及归档策略阈值。只有从未用于流程实例的模型才能从 Monitor 删除；webMethods 执行的版本要先禁用，并且需要 My webMethods Server 管理员权限。", sources: [267,268], reviewed: "2026-12-17" },
+        { id: "monitor-day.08", en: "In Integration Server Administrator, Packages > Management > WmMonitor Home, Database Retries sets how many times Monitor tries to connect to a database such as the Process Audit Log before logging the error. Archive settings default to stored procedures (asynchronous; the audit data must sit in the same database as the procedure); partitioning is the other option. After archive or delete you can no longer see that data in My webMethods.", zh: "在 Integration Server Administrator 的 Packages > Management > WmMonitor Home 里，Database Retries 设定 Monitor 在记错误之前，尝试连接 Process Audit Log 等数据库的次数。归档设置默认用存储过程（异步；审计数据必须与过程在同一数据库）；另一个选项是分区。归档或删除后，My webMethods 里再也看不到那些数据。", sources: [265,266], reviewed: "2026-12-17" },
+        { id: "monitor-day.09", en: "From version 9.6, Monitor renders process model diagrams with Google Web Toolkit (GWT) instead of Flash. Clear the browser cache before viewing, and for Internet Explorer 9+ set My webMethods Server compatibility headers. Open an instance's detail page from Monitoring > Business > Process Instances via the Detail icon.", zh: "从 9.6 起，Monitor 用 Google Web Toolkit (GWT) 而不是 Flash 来渲染流程图。查看前先清浏览器缓存；Internet Explorer 9 及以上还要在 My webMethods Server 里配兼容性响应头。从 Monitoring > Business > Process Instances 点 Detail 图标打开实例详情页。", sources: [263,269], reviewed: "2026-12-17" },
+      ],
+      practice: { en: "Treat stop as permanent and suspend as a pause. Turn on analysis for models where you want path forecasting \u2014 it only works for running instances that Optimize has historical data for. Delete a model from Monitor only when it has never had an instance, and disable a webMethods-executed version first.", zh: "把停止当成永久操作，挂起才是暂停。需要路径预测的模型要打开分析——它只对 Optimize 有历史数据的运行中实例有效。只有从未产生过实例的模型才能从 Monitor 删除，webMethods 执行的版本要先禁用。" },
+      sources: [257,258,259,260,261,262,263,264,265,266,267,268,269]
     },
     {
       id: "diagnose", reviewed: "2026-12-15", official: true, title: { en: "Reading a stuck or failed instance: statuses, logging levels and diagnostic logs", zh: "读懂卡住或失败的实例：状态、日志级别和诊断日志" },
@@ -1148,6 +1201,114 @@ window.KNOWLEDGE = {
       ],
       "c": 1,
       "e": "You must lock a decision entity before you can modify it."
+    },
+    {
+      "q": "What does My Inbox show by default?",
+      "fact": "task-collab.04",
+      "a": [
+        "Only tasks you accepted",
+        "All tasks assigned to you directly or through a role or group you belong to",
+        "Every task in the system",
+        "Only tasks from one task type"
+      ],
+      "c": 1,
+      "e": "My Inbox shows all tasks assigned to you, either directly or through a role or group, regardless of task type."
+    },
+    {
+      "q": "How does Task List Management differ from My Inbox?",
+      "fact": "task-collab.05",
+      "a": [
+        "It only shows Active tasks",
+        "It shows every task you have privileges to view, regardless of assignment or status",
+        "It is only for collaboration tasks",
+        "It cannot suspend or assign tasks"
+      ],
+      "c": 1,
+      "e": "Task List Management is the administrative view: every task you may see, with resume, suspend, assign, accept-for and resubmit."
+    },
+    {
+      "q": "You never set a default business calendar. What happens for users whose calendar is still \"Default\"?",
+      "fact": "task-collab.08",
+      "a": [
+        "They use Monday–Friday 9–5 automatically",
+        "They have no business calendar association",
+        "Task Engine invents a calendar from the process model",
+        "Only process timeouts fail"
+      ],
+      "c": 1,
+      "e": "No default calendar is defined initially; users left on Default have no business calendar association."
+    },
+    {
+      "q": "Why install Task Engine as a layered product on Integration Server?",
+      "fact": "task-engine-is.01",
+      "a": [
+        "To remove My webMethods Server entirely",
+        "For direct in-process communication with Process Engine on one runtime",
+        "Because Universal Messaging is not required then",
+        "So Command Central is no longer needed"
+      ],
+      "c": 1,
+      "e": "Task Engine on Integration Server talks to Process Engine in-process on one runtime; administration UIs stay on My webMethods Server."
+    },
+    {
+      "q": "How does Task Engine on Integration Server stay in sync with My webMethods Server?",
+      "fact": "task-engine-is.02",
+      "a": [
+        "Only through shared files",
+        "Through the database and Universal Messaging as its JMS provider",
+        "Through HTTP only",
+        "It does not; they are independent"
+      ],
+      "c": 1,
+      "e": "It uses the database together with Universal Messaging as the JMS provider to communicate and synchronise with My webMethods Server."
+    },
+    {
+      "q": "After you edit or delete a Task Engine environment variable in Command Central, what happens?",
+      "fact": "task-engine-is.08",
+      "a": [
+        "Nothing until the next deploy",
+        "Task applications that use the variable restart automatically",
+        "You must restart Integration Server by hand",
+        "Only Secure variables take effect"
+      ],
+      "c": 1,
+      "e": "After you edit or delete an environment variable, task applications that use it restart automatically."
+    },
+    {
+      "q": "Which process instances can you stop from My webMethods Monitor?",
+      "fact": "monitor-day.04",
+      "a": [
+        "Any instance including Completed ones",
+        "Only webMethods-executed instances that are not Completed, Failed, Failed (Escalated) or Stopped",
+        "Only externally executed instances",
+        "Only instances that have been suspended"
+      ],
+      "c": 1,
+      "e": "Stop, suspend and resume in My webMethods apply only to webMethods-executed instances, and not to Completed, Failed, Failed (Escalated) or already Stopped ones."
+    },
+    {
+      "q": "When is path forecasting available?",
+      "fact": "monitor-day.05",
+      "a": [
+        "For every process ever run",
+        "For currently running instances that have been enabled for analysis, using Optimize historical data",
+        "Only after you archive the instance",
+        "Only for BAM-only models"
+      ],
+      "c": 1,
+      "e": "Path forecasting uses Optimize historical data and is available for currently running instances enabled for analysis."
+    },
+    {
+      "q": "When can you delete a process model from Monitor?",
+      "fact": "monitor-day.07",
+      "a": [
+        "Any time after you disable it",
+        "Only if that process has never been used for a process instance (and a webMethods-executed version must be disabled first)",
+        "Only when all instances are Completed",
+        "Never; models can only be archived"
+      ],
+      "c": 1,
+      "e": "You can delete a model only if it has never been used for an instance; disable a webMethods-executed version first, and you need administrator privileges."
     }
   ],
 
@@ -2060,6 +2221,146 @@ window.KNOWLEDGE = {
     "234": [
       "Global Functions Overview (Business Rules 12.1)",
       "https://www.ibm.com/docs/en/webmethods-bpm/wbr/12.1.0?topic=webmethods-global-functions-overview"
+    ],
+    "235": [
+      "About Collaboration Tasks (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration"
+    ],
+    "236": [
+      "About Collaboration Processes (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration-processes"
+    ],
+    "237": [
+      "About Collaboration Tasks and Task Business Data (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-collaboration-task-business-data"
+    ],
+    "238": [
+      "About E-form Integration with Tasks (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=tasks-about-e-form-integration"
+    ],
+    "239": [
+      "About My Inbox (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-my-inbox"
+    ],
+    "240": [
+      "About Task List Management (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-list-management"
+    ],
+    "241": [
+      "About Task Inboxes (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-inboxes"
+    ],
+    "242": [
+      "About Task Type Inboxes (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-about-task-type-inboxes"
+    ],
+    "243": [
+      "Working with Collaboration Tasks (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-collaboration-tasks"
+    ],
+    "244": [
+      "Working with Attachments (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-attachments"
+    ],
+    "245": [
+      "Working with Notifications (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-notifications"
+    ],
+    "246": [
+      "Working with Business Calendars (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=webmethods-working-business-calendars"
+    ],
+    "247": [
+      "Creating a Business Calendar (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=calendars-creating-business-calendar"
+    ],
+    "248": [
+      "Specifying a Default Business Calendar (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=calendars-specifying-default-business-calendar"
+    ],
+    "249": [
+      "About Task Engine on Integration Server (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-integration"
+    ],
+    "250": [
+      "About Task Engine Packages on Integration Server (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-packages-integration"
+    ],
+    "251": [
+      "About Services in the WmTaskEngine Package (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-services-in-wmtaskengine-package"
+    ],
+    "252": [
+      "Using Task Engine on Integration Server with the webMethods Suite (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-using-task-engine-integration-webmethods-suite"
+    ],
+    "253": [
+      "About Task Engine Logging (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-task-engine-logging"
+    ],
+    "254": [
+      "About Administering Task Engine on Integration Server (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-about-administering-task-engine-integration"
+    ],
+    "255": [
+      "Configuring System Properties for Task Engine on Integration Server (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-configuring-system-properties-task-engine-integration"
+    ],
+    "256": [
+      "Configuring Task Engine Variables (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-configuring-task-engine-variables"
+    ],
+    "257": [
+      "About IBM webMethods Monitor (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-about-webmethods-monitor"
+    ],
+    "258": [
+      "Architecture and Workflow (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-architecture-workflow"
+    ],
+    "259": [
+      "Data You Can Monitor (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-data-you-can-monitor"
+    ],
+    "260": [
+      "Security Considerations for IBM webMethods Monitor (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=concepts-security-considerations-webmethods-monitor"
+    ],
+    "261": [
+      "Stopping, Suspending, or Resuming a Process Instance (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-stopping-suspending-resuming-process-instance"
+    ],
+    "262": [
+      "Path Forecasting for a Process Instance (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-path-forecasting-process-instance"
+    ],
+    "263": [
+      "Viewing Detailed Information for a Process Instance (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-viewing-detailed-information-process-instance"
+    ],
+    "264": [
+      "Setting the Priority for User Tasks in a Process Instance (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitoring-setting-priority-user-tasks-in-process-instance"
+    ],
+    "265": [
+      "Configuring Database Connection Retries (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-configuring-database-connection-retries"
+    ],
+    "266": [
+      "Configuring archive settings (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=monitor-configuring-archive-settings"
+    ],
+    "267": [
+      "Using the Business Processes Page (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-using-business-processes-page"
+    ],
+    "268": [
+      "Deleting Unused Process Models (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-deleting-unused-process"
+    ],
+    "269": [
+      "About Process Model Rendering (Monitor 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/webmethods-monitor/12.1.0?topic=models-about-process-model-rendering"
     ]
   }
 };
