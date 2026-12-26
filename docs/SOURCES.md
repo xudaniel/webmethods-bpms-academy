@@ -4,6 +4,10 @@ Every public source that the previous README listed. The short [README](../READM
 
 **English** | [中文](SOURCES.zh-CN.md)
 
+## Java knowledge topics
+
+The four Java topics cite IBM Documentation for Integration Server Java services, the Process Engine `WmPRT` services, Task Engine Task Client and REST APIs, and JMS connection aliases. The Java listings in those topics and in [`examples/java-bpms/`](../examples/java-bpms/README.md) are teaching examples. Host names, credentials, package names, task type IDs and queue names are placeholders.
+
 ## Sources
 
 <details>

@@ -31,6 +31,7 @@ window.PATHS = {
         { go: "knowledge", kb: "engine", t: "Process Engine and quality of service", why: "The settings that decide speed versus guarantees." },
         { go: "howto", role: "dev", t: "Model, build and switch on", why: "Including the step everyone misses: Execution Enabled." },
         { go: "lab", t: "Hands-on lab", why: "Your first running process in 30 minutes." },
+        { go: "knowledge", kb: "java-services", t: "Java services for BPM steps", why: "IData, Service.doInvoke, exceptions and a step you can resubmit." },
         { go: "trouble", area: "Start and deploy", t: "When it won't start", why: "The flowchart and the usual causes." },
         { href: "run.html", t: "Run it for real", why: "After the lab: the same ideas on a Process Engine you start yourself." },
         { href: "scenarios.html", t: "Solve real problems", why: "Upgrade, living without MWS, stuck instances, Process Engine performance." }

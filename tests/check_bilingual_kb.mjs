@@ -108,8 +108,18 @@ if (!raw) {
     });
     facts += t.facts.length;
   });
-  if (raw.topics.length !== 29) fail(`expected 29 topics, got ${raw.topics.length}`);
-  if (facts !== 240) fail(`expected 240 facts, got ${facts}`);
+  if (raw.topics.length !== 33) fail(`expected 33 topics, got ${raw.topics.length}`);
+  if (facts !== 276) fail(`expected 276 facts, got ${facts}`);
+  raw.topics.forEach((t) => {
+    (t.examples || []).forEach((ex, i) => {
+      if (!isBi(ex.title) || !isBi(ex.note)) fail(`${t.id} example[${i}] needs bilingual title and note`);
+      if (!ex.code || typeof ex.code !== "string" || ex.code.length < 40) fail(`${t.id} example[${i}] needs a Java code block`);
+    });
+  });
+  ["java-services", "java-process-engine", "java-task-engine", "java-patterns"].forEach((id) => {
+    const t = raw.topics.find((x) => x.id === id);
+    if (!t || !t.examples || t.examples.length < 2) fail(`${id}: expected Java examples`);
+  });
   const official = raw.topics.filter((t) => t.official);
   if (official.length !== 8) fail(`expected 8 official topics, got ${official.length}`);
 

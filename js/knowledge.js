@@ -473,6 +473,127 @@ window.KNOWLEDGE = {
       sources: [49,50,51,52,53]
     },
     {
+      id: "java-services", reviewed: "2026-12-26", title: { en: "Java services for BPM steps", zh: "面向 BPM 步骤的 Java 服务" },
+      summary: { en: "A process service step runs an Integration Server service. When that service is Java, it reads and writes one IData pipeline, and the Process Engine decides what a thrown exception means for the step.", zh: "流程的服务步骤运行的是 Integration Server 服务。如果这个服务是 Java，它读写同一个 IData pipeline；步骤抛出异常后意味着什么，由 Process Engine 决定。" },
+      facts: [
+        { id: "java-services.01", en: "A Java service is a public static method that takes exactly one IData object. Integration Server passes the pipeline in, and the same IData object carries the outputs back.", zh: "Java 服务是一个 public static 方法，只接收一个 IData 对象。Integration Server 把 pipeline 传进来，输出也写回同一个 IData 对象。", sources: [228, 229], reviewed: "2026-12-26" },
+        { id: "java-services.02", en: "An IData object is an ordered collection of key/value pairs. Each key is a String; each value can be any Java object, including another IData object.", zh: "IData 对象是一组有序的键值对。键必须是 String；值可以是任何 Java 对象，包括另一个 IData 对象。", sources: [228, 231], reviewed: "2026-12-26" },
+        { id: "java-services.03", en: "Use IDataCursor to move to a key and read or write it. IDataUtil.getString, getIData and put are convenience methods on that cursor. Destroy the cursor when the service is finished with it.", zh: "用 IDataCursor 移到某个键并读写它。IDataUtil.getString、getIData 和 put 是这个 cursor 上的简便方法。服务用完 cursor 后要 destroy。", sources: [228, 230], reviewed: "2026-12-26" },
+        { id: "java-services.04", en: "Declaring a service's input and output parameters does not filter the pipeline at run time. Integration Server still passes every key the Java service writes.", zh: "声明服务的输入和输出参数，并不会在运行时过滤 pipeline。Java 服务写进去的每一个键，Integration Server 仍会传出去。", sources: [228], reviewed: "2026-12-26" },
+        { id: "java-services.05", en: "From a Java service, call another service with Service.doInvoke, passing the folder name, the service name and an IData input. Designer can generate that invoke code from the target service's signature.", zh: "在 Java 服务里调用另一个服务，用 Service.doInvoke，传入文件夹名、服务名和 IData 输入。Designer 可以根据目标服务的签名生成这段调用代码。", sources: [228, 230], reviewed: "2026-12-26" },
+        { id: "java-services.06", en: "A Java service reports failure by throwing ServiceException. IBM's own-IDE guidance says services can throw ServiceException and must not call Service.throwError.", zh: "Java 服务用抛出 ServiceException 来报告失败。IBM 关于在自己的 IDE 里编写服务的说明写明：服务可以抛出 ServiceException，不要调用 Service.throwError。", sources: [229], reviewed: "2026-12-26" },
+        { id: "java-services.07", en: "When you edit data mapping for a service step, Designer creates a generated mapping service. That generated service uses the step inputs and outputs, invokes the service named on the step, and maps between the two signatures.", zh: "编辑服务步骤的数据映射时，Designer 会生成一个映射服务。这个生成的服务使用步骤的输入和输出，调用步骤上指定的服务，并在两套签名之间做映射。", sources: [233], reviewed: "2026-12-26" },
+        { id: "java-services.08", en: "On a service task, Retry Count is the number of times the Process Engine retries the service after an Integration Server run-time exception. The default is 0. Retry Interval defaults to 60000 milliseconds. Any other exception, such as an EXIT with FAILURE, fails the step and is not retried.", zh: "服务任务上的 Retry Count，是 Integration Server 运行时异常之后 Process Engine 重试该服务的次数，默认 0。Retry Interval 默认 60000 毫秒。其他异常，例如带 FAILURE 的 EXIT，会让步骤失败，并且不会重试。", sources: [232], reviewed: "2026-12-26" },
+        { id: "java-services.09", en: "Service audit logging records when flow and Java services start, their status and their duration. If you store the input pipeline, you can resubmit the service later. Error logging still writes a stack trace when a service error occurs.", zh: "服务审计日志记录 flow 服务和 Java 服务何时开始、状态和耗时。如果保存了输入 pipeline，之后可以重新提交这个服务。即使关掉其他日志，出错时错误日志仍会写下堆栈。", sources: [248], reviewed: "2026-12-26" }
+      ],
+      practice: { en: "Keep validation and idempotency in plain Java classes, and let the Java service only read the pipeline, call those classes and write outputs. Throw ServiceException for a business failure the process should see. Set Retry Count only for failures that can succeed on a later try, and log the order id on every step so a failed instance can be found again. Complete examples are in examples/java-bpms/.", zh: "校验和幂等放在普通 Java 类里，Java 服务只负责读 pipeline、调用这些类、写输出。业务失败、需要让流程看见时，抛出 ServiceException。只有以后可能成功的失败才设置 Retry Count；每一步都记下订单号，失败的实例才能再找到。完整示例在 examples/java-bpms/。" },
+      sources: [228, 229, 230, 231, 232, 233, 248],
+      examples: [
+        {
+          title: { en: "Validate a purchase request in a service step", zh: "在服务步骤里校验采购申请" },
+          note: { en: "Illustrative Java service academy.bpms.steps:validatePurchase. Package names, the 5000.00 limit and field names are placeholders. The helper PurchaseRules has no Integration Server types, so it can be unit-tested.", zh: "示意用的 Java 服务 academy.bpms.steps:validatePurchase。包名、5000.00 这个上限和字段名都是占位符。辅助类 PurchaseRules 不依赖 Integration Server 类型，因此可以做单元测试。" },
+          code: "public static void validatePurchase(IData pipeline) throws ServiceException {\n  IDataCursor cursor = pipeline.getCursor();\n  try {\n    PurchaseRequest request = new PurchaseRequest(\n        IDataUtil.getString(cursor, \"orderId\"),\n        IDataUtil.getString(cursor, \"requester\"),\n        new BigDecimal(IDataUtil.getString(cursor, \"amount\")),\n        IDataUtil.getString(cursor, \"currency\"),\n        IDataUtil.getString(cursor, \"costCenter\"));\n    List<String> errors = PurchaseRules.validate(request);\n    if (!errors.isEmpty()) {\n      throw new ServiceException(\"Purchase request is not valid: \" + String.join(\"; \", errors));\n    }\n    IDataUtil.put(cursor, \"validationStatus\", \"OK\");\n    IDataUtil.put(cursor, \"needsManagerApproval\",\n        PurchaseRules.needsManagerApproval(request) ? \"true\" : \"false\");\n  } finally {\n    cursor.destroy();\n  }\n}"
+        },
+        {
+          title: { en: "Call another service and keep the step idempotent", zh: "调用另一个服务，并让步骤保持幂等" },
+          note: { en: "Service.doInvoke calls the placeholder ERP service. A retry or a Monitor resubmit must find the first confirmation instead of posting twice. The in-memory ledger in the sample is only for tests; persist the key in a real system.", zh: "Service.doInvoke 调用占位的 ERP 服务。重试或 Monitor 重新提交时，必须找回第一次的确认号，不能再过账一次。示例里的内存账本只用于测试；真实系统要把这个键持久保存。" },
+          code: "IData input = IDataFactory.create();\nIDataCursor in = input.getCursor();\nIDataUtil.put(in, \"orderId\", orderId);\nin.destroy();\ntry {\n  IData output = Service.doInvoke(\"academy.bpms.erp\", \"createPurchaseOrder\", input);\n  String confirmationId = Pipeline.getString(output, \"confirmationId\");\n  IDataUtil.put(cursor, \"confirmationId\", confirmationId);\n} catch (Exception e) {\n  throw new ServiceException(e);\n}"
+        }
+      ]
+    },
+    {
+      id: "java-process-engine", reviewed: "2026-12-26", title: { en: "Calling Process Engine and Monitor from Java", zh: "用 Java 调用 Process Engine 和 Monitor" },
+      summary: { en: "Process Engine work is exposed as Integration Server services in the WmPRT package. A Java service calls them with Service.doInvoke; an external Java client calls the same services with Context. Monitor itself is the My webMethods application that reads the audit history.", zh: "Process Engine 的工作以 WmPRT 包里的 Integration Server 服务开放出来。Java 服务用 Service.doInvoke 调用它们；外部 Java 客户端用 Context 调用同样的服务。Monitor 本身是读取审计历史的 My webMethods 应用。" },
+      facts: [
+        { id: "java-process-engine.01", en: "The WmPRT pub folder lists the Process Engine services a developer can call, including correlation, JMS send, custom IDs, process timers and admin services that change process status.", zh: "WmPRT 的 pub 文件夹列出开发人员可以调用的 Process Engine 服务，包括关联、JMS 发送、自定义 ID、流程计时器，以及改变流程状态的管理服务。", sources: [235], reviewed: "2026-12-26" },
+        { id: "java-process-engine.02", en: "pub.prt:ProcessData is the document type that describes the ProcessData section of a process pipeline. LoopCounter, used by standard loops, lives in that document.", zh: "pub.prt:ProcessData 是描述流程 pipeline 里 ProcessData 部分的文档类型。标准循环使用的 LoopCounter 就在这个文档里。", sources: [235], reviewed: "2026-12-26" },
+        { id: "java-process-engine.03", en: "pub.prt.jms:send encodes an Integration Server document as a JMS message and sends it so the Process Engine can start an instance. Unlike pub.jms:send, it has a documentType input, which the Process Engine needs to match the message to a process model.", zh: "pub.prt.jms:send 把 Integration Server 文档编码成 JMS 消息并发送，让 Process Engine 启动实例。和 pub.jms:send 不同，它有 documentType 输入；Process Engine 需要这个值才能把消息对应到流程模型。", sources: [236, 235], reviewed: "2026-12-26" },
+        { id: "java-process-engine.04", en: "If pub.prt.jms:send is called with no connection alias, it uses PE_NONTRANSACTIONAL_ALIAS. destinationName is the Destination Name of the subscription trigger Designer generated for the model, often like Project_Process_SUBQUEUE. Set useCSQ to false when guaranteed transitions are required.", zh: "调用 pub.prt.jms:send 时如果不给连接别名，就使用 PE_NONTRANSACTIONAL_ALIAS。destinationName 是 Designer 为该模型生成的订阅触发器上的 Destination Name，常见形式类似 Project_Process_SUBQUEUE。需要有保证的转移时，把 useCSQ 设为 false。", sources: [236], reviewed: "2026-12-26" },
+        { id: "java-process-engine.05", en: "pub.prt.correlate:lookupCorrelation returns the process instance ID mapped to a correlation ID or a Trading Networks conversation ID. If no association exists, it creates a new process instance ID and mapping.", zh: "pub.prt.correlate:lookupCorrelation 返回与某个关联 ID 或 Trading Networks 会话 ID 对应的流程实例 ID。如果还没有对应关系，它会新建一个流程实例 ID 并建立映射。", sources: [237, 235], reviewed: "2026-12-26" },
+        { id: "java-process-engine.06", en: "pub.prt.log:logCustomID associates a friendly name, the customID, with a process instance identifier. That name can be used to search for the instance in Monitor.", zh: "pub.prt.log:logCustomID 把一个好记的名字 customID 和流程实例标识关联起来。之后可以在 Monitor 里用这个名字查找该实例。", sources: [238, 235], reviewed: "2026-12-26" },
+        { id: "java-process-engine.07", en: "pub.prt.admin:changeProcessStatus broadcasts a status change to the servers participating in the process. Action can be SUSPEND, RESUME, CANCEL or FAIL. The same kinds of control also appear as Monitor actions, which need functional privileges.", zh: "pub.prt.admin:changeProcessStatus 把状态变更广播给参与该流程的服务器。Action 可以是 SUSPEND、RESUME、CANCEL 或 FAIL。同类控制也出现在 Monitor 操作里，那些操作需要功能权限。", sources: [239, 235], reviewed: "2026-12-26" },
+        { id: "java-process-engine.08", en: "An external Java client opens a Context, connects to Integration Server, builds an IData input, calls invoke with the folder and service name, then disconnects. Designer can generate a starting client, which IBM says is not meant to be used unchanged.", zh: "外部 Java 客户端先打开 Context，连接到 Integration Server，构造 IData 输入，用文件夹名和服务名调用 invoke，然后断开。Designer 可以生成一个起步用的客户端；IBM 说明它不能原样直接使用。", sources: [240, 230], reviewed: "2026-12-26" },
+        { id: "java-process-engine.09", en: "When a step fails, the process can pass the error pipeline and the pub.prt.ExceptionTransitionInfo document to a process error handler step. If no step-level or process-level handler applies, the Process Engine sets the instance to Failed.", zh: "步骤失败时，流程可以把错误 pipeline 和 pub.prt.ExceptionTransitionInfo 文档交给流程错误处理步骤。如果步骤级和流程级都没有可用的处理，Process Engine 就把实例设为 Failed。", sources: [234, 235], reviewed: "2026-12-26" }
+      ],
+      practice: { en: "Start processes from Java with pub.prt.jms:send and the model's own document type, not with a guessed queue name. Write the business key with logCustomID so operations can find the instance in Monitor. Use changeProcessStatus only from a controlled operations service, and keep Monitor privileges narrow. Host names in the examples, such as is.examplecorp.local, are placeholders.", zh: "从 Java 启动流程时，用 pub.prt.jms:send 和模型自己的文档类型，不要猜队列名。用 logCustomID 写下业务键，运维才能在 Monitor 里找到实例。changeProcessStatus 只放在受控的运维服务里，Monitor 权限要收窄。示例里的主机名，例如 is.examplecorp.local，是占位符。" },
+      sources: [235, 236, 237, 238, 239, 240, 230, 234],
+      examples: [
+        {
+          title: { en: "Start a process with pub.prt.jms:send", zh: "用 pub.prt.jms:send 启动流程" },
+          note: { en: "destinationName, documentType and the package academy.bpms are placeholders taken from the shape of IBM's pub.prt.jms:send page. Read the real Destination Name from the generated subscription trigger.", zh: "destinationName、documentType 和包名 academy.bpms 是按 IBM 的 pub.prt.jms:send 页面形式写的占位符。真正的 Destination Name 要从生成的订阅触发器上读取。" },
+          code: "IData send = IDataFactory.create();\nIDataCursor c = send.getCursor();\nIDataUtil.put(c, \"destinationName\", \"Academy_PurchaseApproval_SUBQUEUE\");\nIDataUtil.put(c, \"destinationType\", \"QUEUE\");\nIDataUtil.put(c, \"documentType\", \"academy.bpms.docs:PurchaseRequest\");\nIDataUtil.put(c, \"data\", purchaseRequest);\nIDataUtil.put(c, \"deliveryMode\", \"PERSISTENT\");\nIDataUtil.put(c, \"useCSQ\", \"false\");\nc.destroy();\nIData result = Service.doInvoke(\"pub.prt.jms\", \"send\", send);"
+        },
+        {
+          title: { en: "External client that invokes the start service", zh: "调用启动服务的外部客户端" },
+          note: { en: "Context.connect uses a placeholder host. Read the user and password from the environment; do not put credentials in source.", zh: "Context.connect 使用占位主机。用户名和密码从环境变量读取，不要把凭据写进源码。" },
+          code: "Context context = new Context();\ncontext.connect(\"is.examplecorp.local:5555\", System.getenv(\"IS_USER\"), System.getenv(\"IS_PASSWORD\"));\ntry {\n  IData inputs = IDataFactory.create();\n  IDataCursor cursor = inputs.getCursor();\n  IDataUtil.put(cursor, \"orderId\", \"PO-1001\");\n  cursor.destroy();\n  IData outputs = context.invoke(\"academy.bpms.steps\", \"startPurchaseProcess\", inputs);\n} finally {\n  context.disconnect();\n}"
+        }
+      ]
+    },
+    {
+      id: "java-task-engine", reviewed: "2026-12-26", title: { en: "Task Engine from Java services, Task Client and REST", zh: "用 Java 服务、Task Client 和 REST 调用 Task Engine" },
+      summary: { en: "A process user task is created by the Task Engine when the step runs. Java code that must find, create or update a task uses the WmTaskClient services on Integration Server, or the Task Engine REST and web-service APIs from an outside client.", zh: "流程里的人工任务，是步骤运行时由 Task Engine 创建的。需要查找、创建或更新任务的 Java 代码，在 Integration Server 上使用 WmTaskClient 服务；外部客户端则使用 Task Engine 的 REST 和 Web 服务 API。" },
+      facts: [
+        { id: "java-task-engine.01", en: "IBM says that to manipulate tasks from Integration Server you use the built-in Task Client services, and you do not use the Task Engine web-service operations from web services created inside Integration Server.", zh: "IBM 写明：要从 Integration Server 操作任务，应使用内置的 Task Client 服务；不要在 Integration Server 里创建的 Web 服务中使用 Task Engine 的 Web 服务操作。", sources: [53, 245], reviewed: "2026-12-26" },
+        { id: "java-task-engine.02", en: "pub.task.taskclient:queueTask adds a task instance to the Task Engine queue and returns taskID. taskTypeID is required and must match the deployed task type ID exactly; the IDs are case-sensitive.", zh: "pub.task.taskclient:queueTask 把一个任务实例加入 Task Engine 队列，并返回 taskID。taskTypeID 必填，必须和已部署的任务类型 ID 完全一致；这些 ID 区分大小写。", sources: [245, 243], reviewed: "2026-12-26" },
+        { id: "java-task-engine.03", en: "If queueTask is called with no user, it runs as the user ID configured on the WmTaskClient package. That user must have permission to queue tasks, or the service raises an exception.", zh: "调用 queueTask 时如果不给 user，就以 WmTaskClient 包上配置的用户 ID 运行。这个用户必须有排队任务的权限，否则服务会抛出异常。", sources: [245], reviewed: "2026-12-26" },
+        { id: "java-task-engine.04", en: "queueTask can name a CallbackServiceName on the same Integration Server. That service runs when the task ends: completed, cancelled, expired or error. Its signature must match pub.task:TaskCallbackService.", zh: "queueTask 可以指定同一台 Integration Server 上的 CallbackServiceName。任务结束时（completed、cancelled、expired 或 error）会运行这个服务。它的签名必须符合 pub.task:TaskCallbackService。", sources: [245, 243], reviewed: "2026-12-26" },
+        { id: "java-task-engine.05", en: "pub.task.taskclient:searchTasks returns tasks that match a TaskSearchQuery. Only tasks the user can access are searched. includeTaskData defaults to false, so TaskData is omitted unless you ask for it.", zh: "pub.task.taskclient:searchTasks 返回符合 TaskSearchQuery 的任务。只搜索该用户有权访问的任务。includeTaskData 默认为 false，不主动要求就不会返回 TaskData。", sources: [246], reviewed: "2026-12-26" },
+        { id: "java-task-engine.06", en: "pub.task.taskclient:updateTask changes TaskInfo and TaskData on a task that is Active, Error or Suspended. Updating TaskInfo changes only the fields you set. The TaskData document you pass replaces the task's TaskData in full.", zh: "pub.task.taskclient:updateTask 修改状态为 Active、Error 或 Suspended 的任务的 TaskInfo 和 TaskData。更新 TaskInfo 时只改你设置的字段。你传入的 TaskData 会整份替换任务原来的 TaskData。", sources: [247], reviewed: "2026-12-26" },
+        { id: "java-task-engine.07", en: "Tasks with status Error that belong to a process instance cannot be updated with updateTask, regardless of the optional Task Engine settings.", zh: "属于某个流程实例、状态为 Error 的任务，不能用 updateTask 更新，即使打开了 Task Engine 的可选设置也不行。", sources: [247], reviewed: "2026-12-26" },
+        { id: "java-task-engine.08", en: "The Task Engine REST API on My webMethods Server uses /rest/pub/opentask. GET reads a task, POST creates one, and PUT updates one. Parameter names are case-sensitive, and parameters can be query values or a JSON document.", zh: "My webMethods Server 上的 Task Engine REST API 使用 /rest/pub/opentask。GET 读取任务，POST 创建任务，PUT 更新任务。参数名区分大小写，参数可以放在查询字符串里，也可以放在 JSON 文档里。", sources: [242, 244, 243], reviewed: "2026-12-26" },
+        { id: "java-task-engine.09", en: "The Task Engine web service for regular clients is hosted at http://host:port/services/bizPolicy/task on the My webMethods Server that runs the Task Engine. The default port is 8585. The client must log on with a user who has the needed task privileges.", zh: "普通客户端使用的 Task Engine Web 服务，托管在运行 Task Engine 的 My webMethods Server 上，地址是 http://host:port/services/bizPolicy/task。默认端口是 8585。客户端必须用具备所需任务权限的用户登录。", sources: [53], reviewed: "2026-12-26" }
+      ],
+      practice: { en: "Let the process user-task step create the inbox task. Call queueTask only for a task that is outside that step, and store the returned taskID on the process. From an external Java program, prefer the REST API and keep credentials out of source. Do not try to complete a process-owned task that is in Error through updateTask.", zh: "收件箱里的任务交给流程的人工任务步骤去创建。只有步骤之外的任务才调用 queueTask，并把返回的 taskID 记到流程上。外部 Java 程序优先用 REST API，凭据不要写进源码。流程所属、处于 Error 的任务，不要试图用 updateTask 去完成。" },
+      sources: [53, 242, 243, 244, 245, 246, 247],
+      examples: [
+        {
+          title: { en: "Queue a task from a Java service", zh: "从 Java 服务排队一个任务" },
+          note: { en: "taskTypeID PurchaseApproval is a placeholder. TaskQueueInfo carries the name and priority; TaskData carries the business fields for this task type.", zh: "taskTypeID PurchaseApproval 是占位符。TaskQueueInfo 放名称和优先级；TaskData 放这个任务类型的业务字段。" },
+          code: "IData input = IDataFactory.create();\nIDataCursor c = input.getCursor();\nIDataUtil.put(c, \"taskTypeID\", \"PurchaseApproval\");\nIDataUtil.put(c, \"TaskQueueInfo\", taskQueueInfo);\nIDataUtil.put(c, \"TaskData\", taskData);\nIDataUtil.put(c, \"CallbackServiceName\", \"academy.bpms.steps:approvalFinished\");\nc.destroy();\nIData output = Service.doInvoke(\"pub.task.taskclient\", \"queueTask\", input);\nString taskID = Pipeline.getString(output, \"taskID\");"
+        },
+        {
+          title: { en: "Read a task through the REST API", zh: "通过 REST API 读取一个任务" },
+          note: { en: "The host mws.examplecorp.local and task ID 7565 are placeholders. IBM's REST example uses taskID=7565. includeTaskData=true asks for the business data as well as TaskInfo.", zh: "主机 mws.examplecorp.local 和任务 ID 7565 是占位符。IBM 的 REST 示例使用 taskID=7565。includeTaskData=true 表示除了 TaskInfo 还要业务数据。" },
+          code: "HttpRequest get = HttpRequest.newBuilder(\n    URI.create(\"https://mws.examplecorp.local:8585/rest/pub/opentask?taskID=7565&includeTaskData=true\"))\n  .header(\"Authorization\", \"Basic \" + basicToken)\n  .header(\"Accept\", \"application/json\")\n  .GET()\n  .build();\nHttpResponse<String> response = HttpClient.newHttpClient()\n  .send(get, HttpResponse.BodyHandlers.ofString());"
+        }
+      ]
+    },
+    {
+      id: "java-patterns", reviewed: "2026-12-26", title: { en: "Java patterns: correlation, retries, JMS and tests", zh: "Java 模式：关联、重试、JMS 和测试" },
+      summary: { en: "The Java that sits on a BPM step has to survive a second delivery, a retry and a Monitor resubmit. These patterns use the documented Process Engine, JMS and correlation services, and keep the business rules in classes a unit test can call.", zh: "放在 BPM 步骤上的 Java，必须能承受第二次投递、一次重试和一次 Monitor 重新提交。这些模式使用文档里写明的 Process Engine、JMS 和关联服务，并把业务规则放进单元测试能直接调用的类。" },
+      facts: [
+        { id: "java-patterns.01", en: "A correlation service is built on the pub.prt:CorrelationService specification and returns a ProcessCorrelationID. Use it when the key needs logic, for example a value built from two fields; a single stable field can be named as the correlation field with no code.", zh: "关联服务基于 pub.prt:CorrelationService 规范，返回 ProcessCorrelationID。键需要逻辑时才用它，例如由两个字段拼出的值；单个稳定字段可以直接指定为关联字段，不用写代码。", sources: [81, 235], reviewed: "2026-12-26" },
+        { id: "java-patterns.02", en: "lookupCorrelation with MappingType IS treats ProcessCorrelationID as a correlation ID for an Integration Server document. MappingType TN treats it as a Trading Networks conversation ID.", zh: "lookupCorrelation 在 MappingType 为 IS 时，把 ProcessCorrelationID 当作 Integration Server 文档的关联 ID；为 TN 时，当作 Trading Networks 的会话 ID。", sources: [237], reviewed: "2026-12-26" },
+        { id: "java-patterns.03", en: "A JMS-triggered process receives its start document through a JMS receive protocol. The receive step names the document type, the connection alias and the destination.", zh: "由 JMS 触发的流程，通过 JMS 接收协议收到启动文档。接收步骤要指定文档类型、连接别名和目标。", sources: [251], reviewed: "2026-12-26" },
+        { id: "java-patterns.04", en: "pub.jms:send sends a JMS message through a JMS connection alias. A Java trigger service is the consumer side: the trigger receives the message and invokes the service with the document on the pipeline.", zh: "pub.jms:send 通过 JMS 连接别名发送 JMS 消息。消费一侧是 Java 触发器服务：触发器收到消息后，把文档放在 pipeline 上调用该服务。", sources: [250, 249], reviewed: "2026-12-26" },
+        { id: "java-patterns.05", en: "A JMS connection alias can retry pub.jms:send automatically after a transient error. Max Retry Count defaults to 0, which turns automatic retry off. Retry Interval defaults to 1000 milliseconds. A transacted alias ignores those producer retry values.", zh: "JMS 连接别名可以在 pub.jms:send 遇到暂时性错误时自动重试。Max Retry Count 默认为 0，表示关闭自动重试。Retry Interval 默认 1000 毫秒。事务型别名会忽略这些生产者重试值。", sources: [249], reviewed: "2026-12-26" },
+        { id: "java-patterns.06", en: "When Integration Server sends a JMS message to Universal Messaging with pub.jms:send, it sets the JMSMessageID.", zh: "Integration Server 用 pub.jms:send 向 Universal Messaging 发送 JMS 消息时，会设置 JMSMessageID。", sources: [252], reviewed: "2026-12-26" },
+        { id: "java-patterns.07", en: "Duplicate Event Detection needs a UUID in the published document. The Process Engine can then tell a new document from one it has already completed, which matters when a sender retries after a lost acknowledgement.", zh: "重复事件检测要求发布的文档里有 UUID。这样 Process Engine 才能区分新文档和已经处理完的文档；发送方在确认丢失后重试时，这一点很重要。", sources: [225], reviewed: "2026-12-26" },
+        { id: "java-patterns.08", en: "A completed instance can be resubmitted only from a step that was enabled for resubmission before the instance began. Enabling a step stores its pipeline, so a Java step that may be re-run must be safe to run twice.", zh: "已完成的实例，只能从实例开始执行之前就已设为可重新提交的步骤重新提交。启用步骤会保存它的 pipeline，所以可能被重跑的 Java 步骤必须能安全地执行两次。", sources: [31, 208], reviewed: "2026-12-26" },
+        { id: "java-patterns.09", en: "IBM webMethods Integration 12.1 moves to a runtime based on Java 21 and Jakarta EE 10. Custom Java services written for an earlier release should be rebuilt and retested on that runtime as part of the upgrade.", zh: "IBM webMethods Integration 12.1 换到基于 Java 21 和 Jakarta EE 10 的运行时。为更早版本编写的自定义 Java 服务，升级时要在这个运行时上重新构建并重新测试。", sources: [141, 6], reviewed: "2026-12-26" }
+      ],
+      practice: { en: "Give every start document a UUID and a business correlation key. Make the Java step look up the business key before it posts, pays or sends, and return the first result on a repeat. Keep those checks in helper classes and test them without Integration Server. Use pub.prt.jms:send to start a process, and a JMS trigger service to consume a later message. Author's view: treat an in-memory map as a test double only.", zh: "每份启动文档都带上 UUID 和业务关联键。Java 步骤在过账、付款或发送之前先按业务键查找，重复执行时返回第一次的结果。这些检查放在辅助类里，不依赖 Integration Server 也能测试。启动流程用 pub.prt.jms:send，后续消息用 JMS 触发器服务来消费。作者观点：内存里的 Map 只当作测试替身。" },
+      sources: [81, 235, 237, 251, 250, 249, 252, 225, 31, 208, 141, 6],
+      examples: [
+        {
+          title: { en: "Correlation service that returns ProcessCorrelationID", zh: "返回 ProcessCorrelationID 的关联服务" },
+          note: { en: "The order id is the stable business key. CorrelationKeys rejects a blank id so a missing key cannot start or join the wrong instance.", zh: "订单号是稳定的业务键。CorrelationKeys 会拒绝空的 id，避免缺失的键启动或加入错误的实例。" },
+          code: "public static void correlateOrder(IData pipeline) throws ServiceException {\n  IDataCursor cursor = pipeline.getCursor();\n  try {\n    String orderId = IDataUtil.getString(cursor, \"orderId\");\n    IDataUtil.put(cursor, \"ProcessCorrelationID\", CorrelationKeys.forOrder(orderId));\n  } catch (IllegalArgumentException e) {\n    throw new ServiceException(e);\n  } finally {\n    cursor.destroy();\n  }\n}"
+        },
+        {
+          title: { en: "JMS trigger service that looks up the waiting instance", zh: "查找正在等待的实例的 JMS 触发器服务" },
+          note: { en: "lookupCorrelation creates a new process instance ID when no mapping exists. Test that no-match path: a late shipment message should not silently start a second purchase process.", zh: "没有映射时，lookupCorrelation 会新建流程实例 ID。要专门测试这种不匹配：迟到的发货消息不应悄悄再启动一个采购流程。" },
+          code: "String correlationId = CorrelationKeys.forOrder(orderId);\nIData lookup = IDataFactory.create();\nIDataCursor lc = lookup.getCursor();\nIDataUtil.put(lc, \"ProcessCorrelationID\", correlationId);\nIDataUtil.put(lc, \"MappingType\", \"IS\");\nlc.destroy();\nIData found = Service.doInvoke(\"pub.prt.correlate\", \"lookupCorrelation\", lookup);"
+        },
+        {
+          title: { en: "Unit-test the rule without the pipeline", zh: "不经过 pipeline，直接单元测试规则" },
+          note: { en: "Run examples/java-bpms/run-tests.sh. The helper classes compile with a plain JDK. The Integration Server wrappers need the product jars, which this repository does not ship.", zh: "运行 examples/java-bpms/run-tests.sh。辅助类用普通 JDK 就能编译。Integration Server 包装类需要产品 jar，本仓库不附带这些 jar。" },
+          code: "PurchaseRequest request = new PurchaseRequest(\n    \"PO-1001\", \"mia\", new BigDecimal(\"1200.00\"), \"CAD\", \"CC-10\");\nif (!PurchaseRules.validate(request).isEmpty()) {\n  throw new AssertionError(\"valid request should pass\");\n}\nIdempotentLedger ledger = new IdempotentLedger();\nledger.remember(\"ORDER:PO-1001|post\", new IdempotentLedger.Result(\"POSTED\", \"CNF-1\"));\nIdempotentLedger.Result again =\n    ledger.remember(\"ORDER:PO-1001|post\", new IdempotentLedger.Result(\"POSTED\", \"CNF-2\"));\nif (!\"CNF-1\".equals(again.confirmationId())) {\n  throw new AssertionError(\"retry must return the first confirmation\");\n}"
+        }
+      ]
+    },
+    {
       id: "checklist", reviewed: "2026-11-29", title: { en: "Practitioner design checklist", zh: "实践者的设计清单" },
       summary: { en: "Ten checks that come from how the product actually behaves.", zh: "十条检查，都来自产品真实的运行方式。" },
       facts: [
@@ -600,6 +721,30 @@ window.KNOWLEDGE = {
     [
       "Generation receipt",
       "Record Designer keeps of what was last built for a process; Deployer copies it to the target so regeneration can remove the old assets."
+    ],
+    [
+      "Java service",
+      "Integration Server service written in Java: a public static method that reads and writes one IData pipeline."
+    ],
+    [
+      "IData",
+      "Ordered collection of key/value pairs that Integration Server services use as the pipeline. Keys are strings; values can be any Java object, including another IData."
+    ],
+    [
+      "IDataCursor",
+      "Cursor used to move to a key in an IData object and read or write its value. Destroy it when finished."
+    ],
+    [
+      "Service.doInvoke",
+      "Integration Server Java API that calls another service from a Java service, using the folder name, service name and an IData input."
+    ],
+    [
+      "WmTaskClient",
+      "Integration Server package that holds the pub.task.taskclient services used to queue, search and update Task Engine tasks."
+    ],
+    [
+      "pub.prt.jms:send",
+      "Process Engine service that sends a JMS message with a document type so the Process Engine can start a process instance."
     ]
   ],
 
@@ -1095,6 +1240,102 @@ window.KNOWLEDGE = {
       ],
       "c": 1,
       "e": "A green light is a connection and schema-version check only. A red Process Auditing light can also mean audit records that could not be written are sitting in the Failed Process Audit cache."
+    },
+    {
+      "q": "What does a Java service method receive, and where do its outputs go?",
+      "fact": "java-services.01",
+      "a": [
+        "A Java Map, and it returns a new Map",
+        "Exactly one IData pipeline; outputs are written back into that same IData object",
+        "The process instance ID only",
+        "A JDBC connection"
+      ],
+      "c": 1,
+      "e": "A Java service is a public static method with one IData argument. Integration Server passes the pipeline in, and the same object carries the outputs."
+    },
+    {
+      "q": "A service task has Retry Count 3. The Java service throws ServiceException. What does the Process Engine do?",
+      "fact": "java-services.08",
+      "a": [
+        "Retries the service three times",
+        "Fails the step; Retry Count applies only to an Integration Server run-time exception",
+        "Suspends the instance",
+        "Moves the task to the inbox"
+      ],
+      "c": 1,
+      "e": "Retry Count retries only an ISRuntimeException. Any other exception, such as an EXIT with FAILURE, fails the step."
+    },
+    {
+      "q": "Which service starts a process instance and lets the caller set the document type the Process Engine needs?",
+      "fact": "java-process-engine.03",
+      "a": [
+        "pub.jms:send",
+        "pub.prt.jms:send",
+        "pub.task.taskclient:queueTask",
+        "pub.prt.log:logCustomID"
+      ],
+      "c": 1,
+      "e": "pub.prt.jms:send has a documentType input. pub.jms:send can also start a process, but the document type has to be set in the properties document."
+    },
+    {
+      "q": "From a Java service on Integration Server, how should you queue a Task Engine task?",
+      "fact": "java-task-engine.01",
+      "a": [
+        "Call the Task Engine web service at /services/bizPolicy/task",
+        "Call pub.task.taskclient:queueTask",
+        "Insert a row into PRA_PROCESS",
+        "Publish to the Process Engine transition topic"
+      ],
+      "c": 1,
+      "e": "IBM says to use the Task Client built-in services from Integration Server, and not the Task Engine web-service operations."
+    },
+    {
+      "q": "pub.prt.correlate:lookupCorrelation finds no mapping for the correlation ID. What does it do?",
+      "fact": "java-process-engine.05",
+      "a": [
+        "Throws and leaves no mapping",
+        "Creates a new process instance ID and mapping",
+        "Returns the oldest running instance",
+        "Sends the document to the task inbox"
+      ],
+      "c": 1,
+      "e": "If no association exists, lookupCorrelation creates a new process instance ID and mapping. Test that path so a late message does not start unintended work."
+    },
+    {
+      "q": "What is the default Max Retry Count on a JMS connection alias for pub.jms:send?",
+      "fact": "java-patterns.05",
+      "a": [
+        "3",
+        "10",
+        "0, which turns automatic retry off",
+        "Unlimited"
+      ],
+      "c": 2,
+      "e": "Max Retry Count defaults to 0, so automatic retry is off until you set a count. A transacted alias ignores the producer retry values."
+    },
+    {
+      "q": "Why must a Java step that posts an order be safe to run twice?",
+      "fact": "java-patterns.08",
+      "a": [
+        "Java services always run twice",
+        "A retry or a Monitor resubmit can run the step again, and a second post would duplicate the business transaction",
+        "Monitor deletes the first result",
+        "Universal Messaging drops every second message"
+      ],
+      "c": 1,
+      "e": "Resubmit and retries can run a step more than once. The step should find the first confirmation and return it."
+    },
+    {
+      "q": "Which REST call creates a Task Engine task on My webMethods Server?",
+      "fact": "java-task-engine.08",
+      "a": [
+        "GET /rest/pub/opentask",
+        "PUT /rest/pub/opentask",
+        "DELETE /rest/pub/opentask",
+        "POST /rest/pub/opentask"
+      ],
+      "c": 3,
+      "e": "POST /rest/pub/opentask creates a task. The underlying built-in service is pub.task.taskclient:queueTask. Parameter names are case-sensitive."
     }
   ],
 
@@ -1979,6 +2220,102 @@ window.KNOWLEDGE = {
     "227": [
       "pub.prt.audit.truncateProcessAtRest (Process Engine 12.1)",
       "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=services-pubprtaudittruncateprocessatrest"
+    ],
+    "228": [
+      "Building Java Services (Integration Server 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-building-java-services"
+    ],
+    "229": [
+      "Building Java Services in Your Own IDE (Integration Server 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-building-java-services-in-your-own-ide"
+    ],
+    "230": [
+      "Integration Server Java API Reference (12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=integration-server-java-api-reference"
+    ],
+    "231": [
+      "Data Types (Integration Server 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-data-types"
+    ],
+    "232": [
+      "Advanced Service Task Properties (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=steps-advanced-service-task-properties"
+    ],
+    "233": [
+      "About Inputs and Outputs (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=outputs-about-inputs"
+    ],
+    "234": [
+      "Handling Process and Step Errors (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processing-handling-process-step-errors"
+    ],
+    "235": [
+      "Summary of Elements in the WmPRT pub Folder (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=services-summary-elements-in-wmprtpub-folder"
+    ],
+    "236": [
+      "pub.prt.jms:send (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-pubprtjmssend"
+    ],
+    "237": [
+      "pub.prt.correlate:lookupCorrelation (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-pubprtcorrelatelookupcorrelation"
+    ],
+    "238": [
+      "pub.prt.log:logCustomID (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-pubprtloglogcustomid"
+    ],
+    "239": [
+      "pub.prt.admin:changeProcessStatus (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=pes-pubprtadminchangeprocessstatus"
+    ],
+    "240": [
+      "Submitting and Receiving XML Documents (Designer 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-designer/12.1.0?topic=help-submitting-receiving-xml-documents"
+    ],
+    "242": [
+      "Using the Task Engine RESTful Web Services in My webMethods Server (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=wteasr-using-task-engine-restful-web-services-in-my-webmethods-server"
+    ],
+    "243": [
+      "POST a New Task Instance (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=server-post-new-task-instance"
+    ],
+    "244": [
+      "GET Task Instance Information (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=uterwsimws-get-task-instance-information"
+    ],
+    "245": [
+      "pub.task.taskclient:queueTask (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=services-pubtasktaskclientqueuetask"
+    ],
+    "246": [
+      "pub.task.taskclient:searchTasks (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=services-pubtasktaskclientsearchtasks"
+    ],
+    "247": [
+      "pub.task.taskclient:updateTask (Task Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wte/12.1.0?topic=services-pubtasktaskclientupdatetask"
+    ],
+    "248": [
+      "Types of Audit Logs (Integration Server 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=guide-types-audit-logs"
+    ],
+    "249": [
+      "Working with JMS Connection Aliases (Integration Server 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=messaging-working-jms-connection-aliases"
+    ],
+    "250": [
+      "JMS Client Development Guide (Integration Server 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=jms-client-development-guide"
+    ],
+    "251": [
+      "Configuring a JMS-Triggered Process (Process Engine 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-bpm/wmpe/12.1.0?topic=processes-configuring-jms-triggered-process"
+    ],
+    "252": [
+      "Added, Removed, Deprecated, or Changed Built-In Services (Integration Server 12.1)",
+      "https://www.ibm.com/docs/en/webmethods-integration/wm-integration-server/12.1.0?topic=readme-added-removed-deprecated-changed-built-in-services"
     ]
   }
 };
@@ -1996,6 +2333,13 @@ window.KNOWLEDGE = {
     t.title = pick(t.title);
     t.summary = pick(t.summary);
     t.practice = pick(t.practice);
+    if (Array.isArray(t.examples)) {
+      t.examples = t.examples.map((ex) => ({
+        title: pick(ex.title),
+        note: pick(ex.note),
+        code: ex.code
+      }));
+    }
     t.facts = t.facts.map((f) => {
       if (typeof f === "string") return { id: t.id + ".?", text: f, sources: t.sources || [], reviewed: t.reviewed || "" };
       return {
