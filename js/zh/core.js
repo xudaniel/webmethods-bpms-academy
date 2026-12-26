@@ -171,6 +171,7 @@
           { go: "knowledge", kb: "engine", t: "Process Engine 和服务质量", why: "决定速度和可靠性取舍的设置。" },
           { go: "howto", role: "dev", t: "建模、构建、启用", why: "包括人人都会漏掉的一步：Execution Enabled。" },
           { go: "lab", t: "动手实验", why: "30 分钟跑起你的第一个流程。" },
+          { go: "knowledge", kb: "java-services", t: "面向 BPM 步骤的 Java 服务", why: "IData、Service.doInvoke、异常，以及可以重新提交的步骤。" },
           { go: "trouble", area: "Start and deploy", t: "流程不启动时", why: "排查流程图和常见原因。" },
           { href: "run.html", t: "在真引擎上跑", why: "实验之后：同一套概念，落到一台你自己启动的 Process Engine 上。" },
           { href: "scenarios.html", t: "实战场景", why: "升级、没有 MWS、卡住的实例、Process Engine 性能。" }

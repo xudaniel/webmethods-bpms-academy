@@ -5,9 +5,16 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-Richer knowledge: four new cited topics for the two jobs that come after go-live (a stuck or failed instance, and the weeks after an upgrade), quiz questions that point at the facts they test, and a warning when a fact has not been re-read for 90 days.
+Java knowledge for BPM steps: four cited topics with complete Java examples, plus the helper classes those examples call.
 
 ### Added
+- ☕ **Four knowledge-base topics on practical Java in webMethods BPMS, EN + 中文** (33 topics, 276 facts):
+  - **Java services for BPM steps** (`java-services`): IData, IDataCursor, IDataUtil, Service.doInvoke, ServiceException, mapping services, Retry Count and service audit logging.
+  - **Calling Process Engine and Monitor from Java** (`java-process-engine`): WmPRT services, `pub.prt.jms:send`, correlation lookup, `logCustomID`, `changeProcessStatus` and an external `Context` client.
+  - **Task Engine from Java, Task Client and REST** (`java-task-engine`): `pub.task.taskclient` from Integration Server, and `/rest/pub/opentask` for an outside client.
+  - **Java patterns** (`java-patterns`): correlation IDs, idempotent step handlers, JMS producers and consumers, alias retry, and tests that do not need Integration Server.
+  - Each topic shows Java examples on the knowledge base and in the reading version. Full sources are in `examples/java-bpms/`. Host names, credentials, package names and queue names are placeholders. `examples/java-bpms/run-tests.sh` compiles and runs the helper classes with a plain JDK.
+- 🧠 **8 quiz questions** on those topics, each with a 中文 version (quiz 65 questions), and 6 glossary terms.
 - 🧱 **Five more Basics 101 lessons** (7 → 12), English and 中文, each with a story, three points, a picture and one check: a message finds its waiting instance by a correlation key; a failed step stops the instance until someone fixes the cause and resubmits; quality of service is the choice between writing status down and keeping it in memory; a new version does not rewrite instances already running; the audit history has to be cleared on a schedule. Four new diagrams. The Basics done badge now asks for all twelve checks.
 - 📚 **Four new knowledge-base topics, EN + 中文, each marked "Official IBM sources only"** (29 topics, 240 facts, 8 of them official):
   - **Read a failed or stuck instance** (`diagnose`, 10 facts): instance and step statuses, why Completed is not always clean, Revised, the logging levels and what each lets Monitor show and resubmit, diagnostic logging and its per-instance file, and how to keep logging fast.

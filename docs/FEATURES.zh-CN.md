@@ -98,7 +98,7 @@
 - **六个动手小步骤**，面向大众：有无 BPMS 的对比、每项工作该由谁负责、用规则手册管住 AI agent（见下方「从这里开始：面向大众的互动讲解」）。
 
 ### 学：附出处的知识库和示意图
-共 **29 个主题、240 条事实**，每条都链接到 IBM 的公开文档，每个主题后附一段实践建议：
+共 **33 个主题、276 条事实**，每条都链接到 IBM 的公开文档，每个主题后附一段实践建议。其中四个主题带有完整的 Java 示例：
 
 - **版本与生命周期**：10.15（2022 年 10 月正式发布；2027 年 10 月 31 日结束支持，可付费延长支持到 2028 年 10 月和 2030 年 10 月；AIX 和 z/Linux 请对照目标版本的系统要求）、11.1（2024 年 9 月）、12.1（Java 21、Jakarta EE 10、FIPS 140-3、容器化）
 - **Process Engine 运行与服务质量（QoS）**：转移文档；速度与可靠性的取舍；**Optimize Locally**（默认开）、**Volatile Transition Documents**（默认开）、**Volatile Tracking**（默认关）；Universal Messaging 作为 JMS 提供方；Broker 已弃用
@@ -128,6 +128,10 @@
 - **高可用和备份** ✅ *只用 IBM 官方来源*：双活的 My webMethods Server 集群、前端 URL 和粘性会话、为什么数据库要能故障切换、每个节点各自的 Process Engine 设置和 Client ID、Storage Cleaner、Universal Messaging 的 51% 法定数和一致的备份
 - **IBM Integration（原 webMethods Hybrid Integration，IWHI）**：它是什么（2025 年 5 月发布，2026 年改名 IBM Integration）、混合控制平面管理哪些运行时、怎么卖、六组能力（其中没有 BPM）、REST API 变成 MCP 工具，以及为什么 BPMS 继续留在 webMethods 环境里而不是迁走
 - **IBM 各流程产品里的 agent 与人工任务**：watsonx Orchestrate 流程里的人工任务、Business Automation Workflow 26.0 通过 MCP 开放流程/案例/任务、Cloud Pak for Business Automation 的 MCP 服务器、webMethods Integration 的 MCP 工具，以及 BPM 12.1 的 Task Engine API 目前能做什么
+- **面向 BPM 步骤的 Java 服务**：IData、IDataCursor 和 IDataUtil、Service.doInvoke、ServiceException、生成的映射服务、Retry Count，以及服务审计日志
+- **用 Java 调用 Process Engine 和 Monitor**：WmPRT 服务、pub.prt.jms:send、关联查找、logCustomID、changeProcessStatus，以及外部 Context 客户端
+- **用 Java 服务、Task Client 和 REST 调用 Task Engine**：Integration Server 上的 pub.task.taskclient、queueTask、searchTasks、updateTask，以及 /rest/pub/opentask API
+- **Java 模式：关联、重试、JMS 和测试**：关联服务、JMS 触发器、别名重试、重复事件检测、幂等的重新提交，以及不依赖 Integration Server 就能做单元测试的辅助类
 - **实践设计清单**：设计评审和升级时用的十项检查
 
 **面向受监管行业的控制**：七项控制，每项写明监管期望、BPMS 与规则如何实现（附产品文档出处），以及审计时能看到的证据。法规说明涵盖 SR 26-2、OSFI E-23（2027 年 5 月 1 日生效）、欧盟 AI 法案附件三及第 12、14 条、GDPR 第 22 条、NAIC 的 AI 示范公告和 DORA（2025 年 1 月 17 日起适用），全部引用监管机构原文。仅为教育性对照，不构成法律或合规建议。
@@ -203,7 +207,7 @@
 - **4. **概览**（Overview）** · 阅读 + 产品家族表\
   核心理念，以及 IBM webMethods 一览（9 个组件）
 - **5. **知识库**（Knowledge base）** · 附出处的参考 + 互动图\
-  29 个主题、240 条事实，讲清产品实际怎么运作
+  33 个主题、276 条事实，讲清产品实际怎么运作
 - **6. **合规控制**（Controls）** · 控制对照表 + 法规说明\
   面向银行和保险：七项控制、对应的监管框架（SR 26-2、OSFI E-23、欧盟 AI 法案、GDPR 第 22 条、NAIC、DORA）以及 BPMS 能提供的证据
 - **7. **如何使用**（How to use）** · 角色教程、速查卡、自测、演示脚本\
@@ -241,8 +245,8 @@
 - **23. **市场**（Market）** · 阅读 + 出处\
   市场规模、分析机构观点、竞争信号、监管日期
 - **24. **术语表**（Glossary）** · 可搜索\
-  50 个术语；全站带下划线的术语都能点开看大白话解释
-- **25. **测验**（Quiz）** · 57 道题\
+  56 个术语；全站带下划线的术语都能点开看大白话解释
+- **25. **测验**（Quiz）** · 65 道题\
   即时反馈并计分
 - **26. **复习本**（Review book）** · 间隔复习\
   答错的题 1 天后、3 天后再考（又错了就 7 天后再考一次），直到记住

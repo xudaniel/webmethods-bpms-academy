@@ -24,6 +24,7 @@
     if (P) P.groups.forEach(([, items]) => items.forEach(([id, t, d]) => add("section", t, d, id)));
     if (K) K.topics.forEach((t) => {
       t.facts.forEach((f) => add("fact", t.title, typeof f === "string" ? f : f.text, "knowledge", () => scrollTo("kb-" + t.id)));
+      (t.examples || []).forEach((ex) => add("fact", t.title, (ex.title || "") + " " + (ex.note || "") + " " + (ex.code || ""), "knowledge", () => scrollTo("kb-" + t.id)));
       add("fact", t.title, t.practice, "knowledge", () => scrollTo("kb-" + t.id));
     });
     if (S) {

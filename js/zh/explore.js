@@ -209,6 +209,12 @@
     "Archive database (Monitor)": ["Archive 数据库（Monitor）", "审计数据从 IS Core Audit Log 和 Process Audit Log 表删除之前，先搬进去的独立数据库；Process Audit Log 的数据也可以改用分区。"],
     "Composite (Deployer)": ["Composite（Deployer）", "一个压缩文件，装着某个运行时组件的资产定义和依赖，由 Asset Build Environment 构建，由 Deployer 部署。"],
     "Generation receipt": ["生成回执（Generation receipt）", "Designer 记录的、某个流程最近一次构建内容的回执；Deployer 把它复制到目标环境，让重新生成时能清理旧资产。"],
+    "Java service": ["Java 服务", "用 Java 编写的 Integration Server 服务：一个 public static 方法，读写同一个 IData pipeline。"],
+    "IData": ["IData", "Integration Server 服务用作 pipeline 的有序键值对。键是字符串；值可以是任何 Java 对象，包括另一个 IData。"],
+    "IDataCursor": ["IDataCursor", "用来移到 IData 对象里的某个键并读写其值的游标。用完后要 destroy。"],
+    "Service.doInvoke": ["Service.doInvoke", "Integration Server 的 Java API：在 Java 服务里用文件夹名、服务名和 IData 输入调用另一个服务。"],
+    "WmTaskClient": ["WmTaskClient", "Integration Server 上的包，里面是用来排队、搜索和更新 Task Engine 任务的 pub.task.taskclient 服务。"],
+    "pub.prt.jms:send": ["pub.prt.jms:send", "Process Engine 服务：带上文档类型发送 JMS 消息，让 Process Engine 启动一个流程实例。"],
     "Rule task": ["规则任务（Rule task）", "一种 BPMN 任务：评估业务规则，把结果返回给流程。"],
     "Subscription trigger": ["订阅触发器", "自动生成的触发器：根据收到的文档启动一个新的流程实例，或加入一个正在运行的实例。"],
     "Task Engine": ["Task Engine（任务引擎）", "My webMethods Server 上管理人工任务和收件箱的运行时。"],
@@ -275,7 +281,15 @@
     "How do you disable the Storage Cleaner?": { q: "怎样关掉 Storage Cleaner？", a: ["把 Cleanup Service Execution Interval 设为 0，并重新加载 WmPRT 包", "把 Completed Process Expiration 设为 0 并重启服务器", "删掉 Process Engine 的表", "关掉 Volatile Tracking"], e: "把间隔设为 0 并重新加载 WmPRT 即可关闭。否则要选一个间隔：清理得够勤、能保护数据库大小上限，又不至于频繁到拖慢系统。" },
     "Which two settings control the in-memory cache of instance-complete events, separate from the Storage Cleaner?": { q: "哪两个设置控制「实例完成事件」的内存缓存（与 Storage Cleaner 无关）？", a: ["Cache Cleanup Interval 和 Maximum Cache Buffer Size", "Cleanup Service Execution Interval 和 Failed Process Expiration", "Database Operation Retry Limit 和 Retry Interval", "Duplicate Event Detection 和 Document Resolver Service"], e: "任一上限达到时，Process Engine 清空缓存并发布一个批量控制事件，让其他节点知道这些实例已完成。" },
     "The checkDuplicates service returns IN DOUBT. What does that mean?": { q: "checkDuplicates 服务返回 IN DOUBT。这是什么意思？", a: ["Process Engine 从没收到过这份文档", "处理已开始但未完成；Process Audit 的 WMDOCUMENT 里会写一条记录，由 Monitor 用户决定", "文档已经处理完成，被丢弃", "模型里没有可重新提交的步骤"], e: "NEW：没收到过，照常投递。DUPLICATE：已处理完，丢弃。IN DOUBT：已开始但未完成，由 Monitor 用户决定。IBM 页面是按 Broker（已弃用）描述的，要对照你的消息环境确认。" },
-    "The Process Engine Database light on the Dashboard is green. What does that tell you?": { q: "Dashboard 上 Process Engine Database 的灯是绿色。这说明什么？", a: ["数据库里的数据是对的", "数据库已连接且架构版本正确；IBM 说不检查实际结构和内容", "Storage Cleaner 刚运行过", "模型已部署"], e: "绿灯只检查连接和架构版本。Process Auditing 红灯还可能表示写不进去的审计记录正躺在 Failed Process Audit 缓存里。" }
+    "The Process Engine Database light on the Dashboard is green. What does that tell you?": { q: "Dashboard 上 Process Engine Database 的灯是绿色。这说明什么？", a: ["数据库里的数据是对的", "数据库已连接且架构版本正确；IBM 说不检查实际结构和内容", "Storage Cleaner 刚运行过", "模型已部署"], e: "绿灯只检查连接和架构版本。Process Auditing 红灯还可能表示写不进去的审计记录正躺在 Failed Process Audit 缓存里。" },
+    "What does a Java service method receive, and where do its outputs go?": { q: "Java 服务方法接收什么，输出写到哪里？", a: ["一个 Java Map，并返回一个新的 Map", "恰好一个 IData pipeline；输出写回同一个 IData 对象", "只有流程实例 ID", "一个 JDBC 连接"], e: "Java 服务是只有一个 IData 参数的 public static 方法。Integration Server 把 pipeline 传进来，输出也写回同一个对象。" },
+    "A service task has Retry Count 3. The Java service throws ServiceException. What does the Process Engine do?": { q: "一个服务任务的 Retry Count 是 3。Java 服务抛出 ServiceException。Process Engine 会怎样？", a: ["把服务重试三次", "让步骤失败；Retry Count 只适用于 Integration Server 运行时异常", "挂起实例", "把任务放进收件箱"], e: "Retry Count 只重试 ISRuntimeException。其他异常，例如带 FAILURE 的 EXIT，会让步骤失败。" },
+    "Which service starts a process instance and lets the caller set the document type the Process Engine needs?": { q: "哪个服务能启动流程实例，并让调用方设置 Process Engine 需要的文档类型？", a: ["pub.jms:send", "pub.prt.jms:send", "pub.task.taskclient:queueTask", "pub.prt.log:logCustomID"], e: "pub.prt.jms:send 有 documentType 输入。pub.jms:send 也能启动流程，但文档类型要写在 properties 文档里。" },
+    "From a Java service on Integration Server, how should you queue a Task Engine task?": { q: "在 Integration Server 上的 Java 服务里，应该怎样排队一个 Task Engine 任务？", a: ["调用 /services/bizPolicy/task 上的 Task Engine Web 服务", "调用 pub.task.taskclient:queueTask", "往 PRA_PROCESS 插入一行", "发布到 Process Engine 的转移主题"], e: "IBM 说明从 Integration Server 应使用 Task Client 内置服务，不要使用 Task Engine 的 Web 服务操作。" },
+    "pub.prt.correlate:lookupCorrelation finds no mapping for the correlation ID. What does it do?": { q: "pub.prt.correlate:lookupCorrelation 找不到关联 ID 的映射时，会做什么？", a: ["抛出异常，不建立映射", "新建一个流程实例 ID 并建立映射", "返回最早的运行中实例", "把文档送到任务收件箱"], e: "如果没有对应关系，lookupCorrelation 会新建流程实例 ID 并建立映射。要测试这条路径，避免迟到的消息启动本不该启动的工作。" },
+    "What is the default Max Retry Count on a JMS connection alias for pub.jms:send?": { q: "JMS 连接别名上，pub.jms:send 的 Max Retry Count 默认是多少？", a: ["3", "10", "0，表示关闭自动重试", "不限次数"], e: "Max Retry Count 默认为 0，所以在你设置次数之前，自动重试是关闭的。事务型别名会忽略生产者重试值。" },
+    "Why must a Java step that posts an order be safe to run twice?": { q: "为什么负责过账的 Java 步骤必须能安全地执行两次？", a: ["Java 服务总会运行两次", "重试或 Monitor 重新提交可能再次运行该步骤，第二次过账会重复业务交易", "Monitor 会删除第一次的结果", "Universal Messaging 会丢掉每一条偶数消息"], e: "重新提交和重试可能让一个步骤运行不止一次。步骤应找回第一次的确认号并返回它。" },
+    "Which REST call creates a Task Engine task on My webMethods Server?": { q: "哪个 REST 调用会在 My webMethods Server 上创建一个 Task Engine 任务？", a: ["GET /rest/pub/opentask", "PUT /rest/pub/opentask", "DELETE /rest/pub/opentask", "POST /rest/pub/opentask"], e: "POST /rest/pub/opentask 创建任务。底层内置服务是 pub.task.taskclient:queueTask。参数名区分大小写。" }
   };
 
   // 模拟器和扫描实验室

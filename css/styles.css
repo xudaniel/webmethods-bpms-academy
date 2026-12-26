@@ -351,6 +351,13 @@ body.pro header { background: #161616; }
 .pro-toggle { margin-left: .4rem; }
 .pro-toggle[aria-pressed="true"] { background: #f4f4f4; color: #161616; border-color: #f4f4f4; }
 .kb-reviewed { font-size: .78rem; color: var(--muted); margin: .2rem 0 0; }
+.kb-examples { margin: .8rem 0; }
+.kb-examples h4 { margin: .2rem 0 .5rem; }
+.kb-example { margin: 0 0 .8rem; }
+.kb-example figcaption { display: flex; flex-direction: column; gap: .2rem; margin-bottom: .35rem; }
+.kb-example figcaption span { color: var(--muted); font-size: .9rem; }
+.kb-example pre { margin: 0; max-width: 100%; overflow-x: auto; white-space: pre; background: #f2f4f8; padding: .7rem; border-radius: 8px; }
+.kb-example code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; }
 @media print { .pro-bar, .pro-toggle { display: none !important; } }
 
 /* 10-minute course (#64) */

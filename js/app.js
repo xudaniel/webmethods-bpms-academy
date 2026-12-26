@@ -311,6 +311,7 @@
         const id = fid ? `<a class="kb-fact-id" href="${esc(reportUrl(fid, t.title, text))}" target="_blank" rel="noopener" aria-label="${esc(T("Report a problem with fact ", "报告这条事实的问题：") + fid)}">${esc(fid)} ⚑</a>` : "";
         return `<li data-fact-id="${esc(fid)}" title="${esc(tip)}">${id} ${esc(text)}</li>`;
       }).join("")}</ul>
+      ${(t.examples || []).length ? `<div class="kb-examples"><h4>${T("Java examples", "Java 示例")}</h4>${t.examples.map((ex) => `<figure class="kb-example"><figcaption><strong>${esc(ex.title)}</strong><span>${esc(ex.note)}</span></figcaption><pre><code>${esc(ex.code)}</code></pre></figure>`).join("")}<p class="sources">${T("Full sources: ", "完整源码：")}<a href="examples/java-bpms/README.md">examples/java-bpms</a></p></div>` : ""}
       <p class="callout"><strong>${T("In practice:", "实践建议：")}</strong> ${esc(t.practice)}</p>
       ${t.sources.length ? `<p class="sources">${T("Sources: ", "来源：")}${srcLinks(t.sources)}</p>` : `<p class="sources">${T("Synthesis of the topics above; author's practitioner view.", "以上主题的归纳；作者的实践观点。")}</p>`}
       ${t.reviewed ? `<p class="kb-reviewed">${T("Last reviewed against its sources: ", "最近一次对照来源核对：")}${new Date(t.reviewed + "T12:00:00").toLocaleDateString(zh ? "zh-CN" : "en-GB", { day: "numeric", month: zh ? "long" : "short", year: "numeric" })}</p>` : ""}

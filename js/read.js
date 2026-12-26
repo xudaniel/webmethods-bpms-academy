@@ -78,6 +78,7 @@
     const kbN = chap("r-knowledge");
     $("r-kb").innerHTML = K.topics.map((t, i) => `<h3 data-kb="${esc(t.id)}">${kbN}${i + 1} ${esc(t.title)}</h3><p>${esc(t.summary)}</p>
       <ul>${t.facts.map((f) => `<li>${esc(typeof f === "string" ? f : f.text)}</li>`).join("")}</ul>
+      ${(t.examples || []).length ? `<div class="kb-examples"><h4>${T("Java examples", "Java 示例")}</h4>${t.examples.map((ex) => `<figure class="kb-example"><figcaption><strong>${esc(ex.title)}</strong> ${esc(ex.note)}</figcaption><pre><code>${esc(ex.code)}</code></pre></figure>`).join("")}</div>` : ""}
       <p class="callout"><strong>${T("In practice:", "实践中：")}</strong> ${esc(t.practice)}</p>
       <p class="sources">${t.sources.length ? T("Sources: ", "出处：") + t.sources.map(link).join(" · ") : T("Synthesis of the topics above; author's practitioner view.", "综合以上主题；作者的实践观点。")}${t.reviewed ? T(` · Last reviewed ${day(t.reviewed)}`, ` · 最近核对：${day(t.reviewed)}`) : ""}</p>`).join("");
   }

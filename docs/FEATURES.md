@@ -99,7 +99,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **Six hands-on steps** for a general audience: before and after a BPMS, who owns which job, and an AI agent governed by a rulebook (see *Start here: the public explainer* below).
 
 ### Learn: a cited knowledge base and diagrams
-**29 topics and 240 facts**, each linked to public IBM documentation, plus a practitioner note per topic:
+**33 topics and 276 facts**, each linked to public IBM documentation, plus a practitioner note per topic. Four of the topics include complete Java examples:
 
 - **Releases and lifecycle**: 10.15 (GA Oct 2022; end of support 31 Oct 2027, paid extended support to Oct 2028 and Oct 2030; check AIX and z/Linux against the target release's system requirements), 11.1 (Sep 2024), 12.1 (Java 21, Jakarta EE 10, FIPS 140-3, containers)
 - **Process Engine runtime and quality of service**: Transition documents; the speed-versus-guarantee trade-off; **Optimize Locally** (on by default), **Volatile Transition Documents** (on), **Volatile Tracking** (off); Universal Messaging as JMS provider; Broker deprecated
@@ -129,13 +129,17 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **High availability and backup** ✅ *official IBM sources only*: the active/active My webMethods Server cluster, Front End URL and sticky sessions, why the database needs failover, per-node Process Engine settings and Client ID, Storage Cleaner, the Universal Messaging 51% quorum and consistent backups
 - **IBM Integration (formerly webMethods Hybrid Integration, IWHI)**: What it is (announced May 2025, renamed IBM Integration in 2026), which runtimes its hybrid control plane manages, how it is sold, its six capability areas (BPM is not one), REST APIs as MCP tools, and why BPMS keeps running in the webMethods estate rather than moving
 - **Agents and human tasks across IBM's process products**: Human tasks in watsonx Orchestrate flows, MCP access to workflows, cases and tasks in Business Automation Workflow 26.0, MCP servers in Cloud Pak for Business Automation, MCP tools in webMethods Integration, and what the BPM 12.1 Task Engine API offers today
+- **Java services for BPM steps**: IData, IDataCursor and IDataUtil, Service.doInvoke, ServiceException, generated mapping services, Retry Count, and service audit logging
+- **Calling Process Engine and Monitor from Java**: WmPRT services, pub.prt.jms:send, correlation lookup, logCustomID, changeProcessStatus, and an external Context client
+- **Task Engine from Java services, Task Client and REST**: pub.task.taskclient from Integration Server, queueTask, searchTasks, updateTask, and the /rest/pub/opentask API
+- **Java patterns: correlation, retries, JMS and tests**: correlation services, JMS triggers, alias retry, duplicate detection, idempotent resubmit, and helper classes that unit tests can call without Integration Server
 - **Practitioner design checklist**: Ten checks for design reviews and upgrades
 
 **Controls for regulated industries:** seven controls, each with what is expected, how BPMS and rules provide it (cited product docs) and the evidence an auditor sees. The framework panel covers SR 26-2, OSFI E-23 (effective 1 May 2027), EU AI Act Annex III and Articles 12 and 14, GDPR Article 22, the NAIC AI Model Bulletin and DORA (applies from 17 January 2025), each cited to the regulator. Educational mapping, not legal or compliance advice.
 
 **Professional mode and executive briefs:** a 💼 header switch, or a `?mode=pro` link, gives a calmer presentation for client meetings. It hides badges, progress, confetti, *Did you know?* and Mia's story, and keeps diagrams, sources and facts. [`brief.html`](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) prints one A4 page each for banking and insurance: the problem, where process plus rules help, the controls that matter, the dates on the horizon and numbered sources. Every knowledge topic shows when it was last reviewed against its sources.
 
-**Diagrams** (original SVG, no IBM artwork; 30, in both the course and the reading version), including: where each part runs (architecture); the lifecycle loop; BPMN gateways and lanes; agent proposes, rules decide, process executes; one flow per worked case; the simulator's loan process; a decision table's anatomy; how the Agent Scan Lab sorts steps; eight Basics 101 pictures (model vs instances, who does each step, five BPMN shapes, engine and audit trail, correlation, quality of service, versions, clearing the history); an **interactive quality-of-service** diagram; process vs rules; the Hot Deploy path; task lifecycle; build pipeline; instance states; the lab process with an **animated token**; a "process won't start" flowchart; and the workshop timeline. There are also architecture, BPMN, patterns, worked cases, market, a 46-term glossary and a 57-question quiz.
+**Diagrams** (original SVG, no IBM artwork; 30, in both the course and the reading version), including: where each part runs (architecture); the lifecycle loop; BPMN gateways and lanes; agent proposes, rules decide, process executes; one flow per worked case; the simulator's loan process; a decision table's anatomy; how the Agent Scan Lab sorts steps; eight Basics 101 pictures (model vs instances, who does each step, five BPMN shapes, engine and audit trail, correlation, quality of service, versions, clearing the history); an **interactive quality-of-service** diagram; process vs rules; the Hot Deploy path; task lifecycle; build pipeline; instance states; the lab process with an **animated token**; a "process won't start" flowchart; and the workshop timeline. There are also architecture, BPMN, patterns, worked cases, market, a glossary and a quiz.
 
 ### Do: step-by-step guides, a lab and troubleshooting
 **Fix the diagram:** five puzzle levels, each with one broken piece. Tap a piece into the dashed slot, press ▶ Run, and a token animates through the process. A wrong piece explains why it fails and links the lesson that covers it. Progress is saved in your browser, and fixing all five earns the 🧩 *Process fixer* badge.
@@ -183,7 +187,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 
 ### Plain words for beginners
 - **Tap any underlined term** in the course or the reading version for a one-line plain-English explanation, the technical definition and a link to the glossary. On a phone it opens as a sheet at the bottom of the screen. Quizzes are never underlined, so they still test you.
-- **🌐 中文 / English** (switch in the header, remembered on your device, or `?lang=zh` / `?lang=en`): a Simplified Chinese version, as detailed as the English one. Product and screen names stay in English so you can match the real product and IBM documentation. Translated in batches ([#68](https://github.com/Xudaniel/webmethods-bpms-academy/issues/68)): every section of the interactive course is done, including the glossary (46 terms), the quiz (57 questions), the controls for regulated industries, the decision lab, Fix the diagram and every diagram, plus the reading version (all 23 chapters) and both executive briefs. English is the official, default language: every page opens in English, whatever your browser language, until you tap 中文.
+- **🌐 中文 / English** (switch in the header, remembered on your device, or `?lang=zh` / `?lang=en`): a Simplified Chinese version, as detailed as the English one. Product and screen names stay in English so you can match the real product and IBM documentation. Translated in batches ([#68](https://github.com/Xudaniel/webmethods-bpms-academy/issues/68)): every section of the interactive course is done, including the glossary (56 terms), the quiz (65 questions), the controls for regulated industries, the decision lab, Fix the diagram and every diagram, plus the reading version (all 23 chapters) and both executive briefs. English is the official, default language: every page opens in English, whatever your browser language, until you tap 中文.
 - **🌱 Beginner mode** (switch in the header, remembered on your device): the tab bar and ☰ menu show the 17 beginner sections, each section opens with an *In plain words* box, advanced sections say they can wait, and Previous / Next skip them.
 
 ### Stay motivated
@@ -204,7 +208,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **4. Overview** · Reading + family table\
   The core idea, and IBM webMethods at a glance (9 components)
 - **5. Knowledge base** · Cited reference + interactive diagram\
-  29 topics, 240 facts on how the product behaves
+  33 topics, 276 facts on how the product behaves
 - **6. Controls** · Control map + framework panel\
   For banks and insurers: seven controls, the frameworks that ask for them (SR 26-2, OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA) and the BPMS evidence
 - **7. How to use** · Role guides, cheat sheets, self-checks, demo script\
@@ -242,8 +246,8 @@ The site is built for phones first. To get the most out of it, save it as an app
 - **23. Market** · Reading + sources\
   Sizing, analyst views, competitor signals, regulatory dates
 - **24. Glossary** · Searchable\
-  50 terms; underlined terms anywhere open a plain-English explanation
-- **25. Quiz** · 57 questions\
+  56 terms; underlined terms anywhere open a plain-English explanation
+- **25. Quiz** · 65 questions\
   Instant feedback and a score
 - **26. Review book** · Spaced review\
   Every question you got wrong comes back after 1 and 3 days (and 7 if you miss it again) until it sticks
