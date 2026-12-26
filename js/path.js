@@ -5,7 +5,7 @@ window.PATHS = {
     { id: "new", icon: "🌱", name: "New here", intro: "No webMethods experience needed. Five short stops, about 30 minutes.",
       steps: [
         { go: "crash", t: "The 10-minute course", why: "Know nothing yet? Five short steps and three checks." },
-        { go: "basics", t: "Basics 101", why: "Seven short lessons: processes, tasks, rules and the engine." },
+        { go: "basics", t: "Basics 101", why: "Twelve short lessons: processes, tasks, rules, the engine, and what happens once instances run." },
         { go: "simulator", t: "Run a process", why: "Watch a loan move through a rule and a human task." },
         { go: "howto", role: "user", t: "How to use: business user", why: "The everyday work: accept and complete tasks." },
         { go: "quiz", t: "Quiz", why: "Check what stuck." }

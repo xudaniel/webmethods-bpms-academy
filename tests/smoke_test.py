@@ -305,18 +305,18 @@ async def main():
             await page.click("#drills-body .dr-quit")
         if await page.locator("#fun-badges .badge.earned:has-text('On-call hero')").count() != 1:
             failures.append("drills: three clean runs should unlock the On-call hero badge")
-        # Basics 101 (issue #40): seven lessons, pictures, checks, progress
+        # Basics 101 (issue #40): twelve lessons, pictures, checks, progress
         await page.evaluate("location.hash='basics'")
         await page.wait_for_timeout(150)
-        if await page.locator("#basics .basics-lesson").count() != 7 or await page.locator("#basics figure.dg").count() != 7:
-            failures.append("Basics 101 should have 7 lessons, each with a picture")
+        if await page.locator("#basics .basics-lesson").count() != 12 or await page.locator("#basics figure.dg").count() != 12:
+            failures.append("Basics 101 should have 12 lessons, each with a picture")
         b_right = await page.evaluate("BASICS_LIVE.lessons.find(l => l.id === 'process').check.c")
         await page.click(f"#b-process .basics-check button[data-j='{(b_right + 1) % 3}']")
         if "Not quite" not in await page.inner_text("#b-process .explain") or not (await page.inner_text("#basics-count")).startswith("0 /"):
             failures.append("a wrong Basics answer should explain and not count")
         await page.click("#b-process .b-retry")
         await page.click(f"#b-process .basics-check button[data-j='{b_right}']")
-        if not (await page.inner_text("#basics-count")).startswith("1 / 7"):
+        if not (await page.inner_text("#basics-count")).startswith("1 / 12"):
             failures.append("a right Basics answer should count")
         await page.click("#b-process .b-next")
         if not await page.evaluate("document.querySelector('#b-workers').open"):
@@ -635,7 +635,7 @@ async def main():
             failures.append("read.html how-to guides or demo script missing")
         if await page2.locator('figure[data-dg="lifecycle-loop"], figure[data-dg="bpmn-gateways"], figure[data-dg="bpmn-lanes"], figure[data-dg="agent-pattern"], figure[data-dg="scan-method"], figure[data-dg^="case-"]').count() != 7:
             failures.append("read.html should show the 7 new diagrams")
-        if await page2.locator("#r-basics figure.dg").count() != 7 or "Answer key" not in await page2.inner_text("#r-basics"):
+        if await page2.locator("#r-basics figure.dg").count() != 12 or "Answer key" not in await page2.inner_text("#r-basics"):
             failures.append("read.html Basics 101 chapter missing pictures or answer key")
         if await page2.locator("main .story-card").count() != 15 or await page2.locator("#story-cast li").count() != 5:
             failures.append("read.html story boxes or cast missing")
@@ -678,7 +678,7 @@ async def main():
             failures.append("zh: 10-minute course finish card")
         await zp.evaluate("location.hash='basics'")
         await zp.wait_for_timeout(150)
-        if await zp.locator("#basics .basics-lesson").count() != 7 or "流程就是一份" not in await zp.inner_text("#b-process summary"):
+        if await zp.locator("#basics .basics-lesson").count() != 12 or "流程就是一份" not in await zp.inner_text("#b-process summary"):
             failures.append("zh: Basics 101 not translated")
         # 中文版 batch 2: knowledge base, how-to guides, lab, troubleshooting, teach
         for sec, needle in [("knowledge", "服务质量"), ("howto", "接受任务"), ("lab", "30 分钟做出你的第一个流程"), ("trouble", "个问题"), ("teach", "半天工作坊")]:

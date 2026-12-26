@@ -234,6 +234,54 @@
       `<text x="22" y="236" class="note">11:41  Create order  ·  completed</text>`
     ].join(""), sa)
   };
+  D["b-correlate"] = {
+    title: "Which waiting instance is this message for?",
+    caption: "The key in the message picks one waiting instance. A key that matches nobody starts a new instance.",
+    draw: (sa) => svg("bco", 340, 248, "Correlation key", [
+      box(70, 8, 200, 44, "hl head", ["Message arrives", "order id 4402"], 13),
+      arrow("bco", "M140,52 L70,108"), arrow("bco", "M170,52 V108"), arrow("bco", "M200,52 L278,108"),
+      box(8, 112, 100, 58, "soft head", ["Order 4401", "still waiting"], 12),
+      box(120, 112, 100, 58, "ok head", ["Order 4402", "continues"], 12),
+      box(232, 112, 100, 58, "soft head", ["Order 4403", "still waiting"], 12),
+      `<text x="170" y="198" class="note" text-anchor="middle">The key finds the one instance</text>`,
+      `<text x="170" y="216" class="note" text-anchor="middle">that is waiting for this order.</text>`
+    ].join(""), sa)
+  };
+  D["b-qos"] = {
+    title: "Write status down, or keep it in memory",
+    caption: "Writing status down lets an instance recover and stay visible. Memory is faster, and a crash can lose the status.",
+    draw: (sa) => svg("bqs", 340, 220, "Quality of service", [
+      box(8, 12, 156, 150, "ok head", ["Status written down", "Can recover", "Visible in Monitor"], 12),
+      box(176, 12, 156, 150, "warn head", ["Status in memory", "Faster to run", "Crash can lose status"], 12),
+      `<text x="170" y="190" class="note" text-anchor="middle">Each process model picks its own balance.</text>`,
+      `<text x="170" y="208" class="note" text-anchor="middle">Careful work writes status down.</text>`
+    ].join(""), sa)
+  };
+  D["b-versions"] = {
+    title: "Old runs finish; new runs use the enabled version",
+    caption: "Enabling version 2 does not move instances that already started on version 1.",
+    draw: (sa) => svg("bve", 340, 230, "Process versions", [
+      box(8, 16, 150, 70, "soft head", ["Version 1", "20 orders running"], 13),
+      box(182, 16, 150, 70, "hl head", ["Version 2", "enabled for new orders"], 12),
+      arrow("bve", "M83,86 V130"), arrow("bve", "M257,86 V130"),
+      box(8, 134, 150, 52, "ok", ["Those 20 finish", "on version 1"], 13),
+      box(182, 134, 150, 52, "ok", ["New orders start", "on version 2"], 13),
+      `<text x="170" y="214" class="note" text-anchor="middle">Only one version is enabled at a time.</text>`
+    ].join(""), sa)
+  };
+  D["b-archive"] = {
+    title: "Clear the history on a schedule",
+    caption: "Archive copies old rows aside, then removes them from the live tables. Delete keeps no copy.",
+    draw: (sa) => svg("bar", 340, 268, "Archive audit data", [
+      box(70, 8, 200, 48, "warn head", ["Live audit tables", "keep growing"], 13),
+      arrow("bar", "M170,56 V88", { label: "archive copies rows aside", lx: 178, ly: 78, anchor: "start" }),
+      box(70, 92, 200, 48, "ok head", ["Archive store", "rows are kept"], 13),
+      arrow("bar", "M170,140 V172"),
+      box(70, 176, 200, 40, "soft head", ["Live tables are smaller"], 13),
+      `<text x="170" y="236" class="note" text-anchor="middle">After archive or delete, Monitor no longer shows those rows.</text>`,
+      `<text x="170" y="254" class="note" text-anchor="middle">Clear a modest batch, regularly.</text>`
+    ].join(""), sa)
+  };
 
   // ---------- More diagrams (#44) ----------
   const cyl = (cx, y, rx, h, cls, lines) => `<path d="M${cx - rx},${y} v${h} a${rx},10 0 0 0 ${2 * rx},0 v-${h} z" class="bx ${cls}"/><ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="10" class="bx ${cls}"/>` +

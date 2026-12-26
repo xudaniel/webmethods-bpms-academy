@@ -8,6 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 Richer knowledge: four new cited topics for the two jobs that come after go-live (a stuck or failed instance, and the weeks after an upgrade), quiz questions that point at the facts they test, and a warning when a fact has not been re-read for 90 days.
 
 ### Added
+- 🧱 **Five more Basics 101 lessons** (7 → 12), English and 中文, each with a story, three points, a picture and one check: a message finds its waiting instance by a correlation key; a failed step stops the instance until someone fixes the cause and resubmits; quality of service is the choice between writing status down and keeping it in memory; a new version does not rewrite instances already running; the audit history has to be cleared on a schedule. Four new diagrams. The Basics done badge now asks for all twelve checks.
 - 📚 **Four new knowledge-base topics, EN + 中文, each marked "Official IBM sources only"** (29 topics, 240 facts, 8 of them official):
   - **Read a failed or stuck instance** (`diagnose`, 10 facts): instance and step statuses, why Completed is not always clean, Revised, the logging levels and what each lets Monitor show and resubmit, diagnostic logging and its per-instance file, and how to keep logging fast.
   - **Repair and resubmit** (`repair`, 9 facts): what resubmit needs, resubmitting to a remote Integration Server, enabling steps and the performance cost, what resubmit does to iterations, unhandled and handled exceptions, suspended and completed instances.

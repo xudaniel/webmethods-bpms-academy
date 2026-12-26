@@ -42,7 +42,7 @@ window.CRASH = {
   const U = ZC ? ZC.ui : { kicker: (a, b, i, n) => `Minutes ${a}–${b} · step ${i} of ${n}`, remember: "Remember:", deeper: "Go deeper later:", lastKicker: "Final minute · check yourself",
     three: "Three quick questions", left: (i, n, m) => `Step ${i} of ${n} · about ${m} min left`, last: "Last step: check yourself", next: "Next →", toCheck: "Check yourself →",
     allRight: "🎉 You know the core of IBM webMethods BPMS.", good: "👍 Good start.", score: (r, n, m) => `${r} / ${n} right, in about ${m} min. Next, pick one:`,
-    after: ['<a href="#basics">Basics 101</a>: the same ideas in seven 2-minute lessons, with a check each.', '<a href="#puzzles">Fix the diagram</a>: repair five broken processes by tapping.', '<a href="#lab">Hands-on lab</a>: build a real one in 30 minutes.'] };
+    after: ['<a href="#basics">Basics 101</a>: the same ideas in twelve short lessons, with a check each.', '<a href="#puzzles">Fix the diagram</a>: repair five broken processes by tapping.', '<a href="#lab">Hands-on lab</a>: build a real one in 30 minutes.'] };
   const root = $("crash-body"); if (!root) return;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const N = X.steps.length;

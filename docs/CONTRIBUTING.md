@@ -77,7 +77,7 @@ Root folder: `webmethods-bpms-academy/`
   - `review.js` — Review book: spaced review of wrong answers (#76)
   - `search.js` — Site search in the browser, English and Chinese (#77)
   - `words.js` — Tap-to-explain terms in plain English, Beginner mode
-  - `basics.js` — Basics 101: seven fundamental lessons with checks
+  - `basics.js` — Basics 101: twelve fundamental lessons with checks
   - `crash.js` — 10-minute course: five steps and three checks
   - `decision-lab.js` — Decision lab: decision table, agility comparison, rules pitfalls
   - `capstone.js` — Capstone: clothing-store markdown approval (agent, rules, manager, process)
