@@ -66,7 +66,7 @@
     ["scan", "🔬", "Scanner", "Run the Agent Scan Lab"],
     ["fixer", "🛠️", "Fixer", "Open 5 troubleshooting entries"],
     ["role", "🎯", "Role ready", "Score 3 / 3 in a role self-check"],
-    ["basics", "🧱", "Basics done", "Pass all seven Basics 101 checks"],
+    ["basics", "🧱", "Basics done", "Pass all twelve Basics 101 checks"],
     ["fixer2", "🧩", "Process fixer", "Fix all five broken diagrams"],
     ["lab", "🧪", "Lab finisher", "Tick every step of the hands-on lab"],
     ["quiz", "🏆", "Quiz ace", "Answer every quiz question correctly"],

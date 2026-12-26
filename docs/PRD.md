@@ -81,7 +81,7 @@ Every item below is checked by the smoke test on each pull request, at phone wid
 | Area | Capability | Acceptance check |
 | --- | --- | --- |
 | Start | Role picker with seven 3–5 step paths; one-picture map; Mia's story across 17 sections | Each role shows its path; the map links to guides; story cards render |
-| Learn first | 10-minute course (5 steps, 3 checks); Basics 101 (7 lessons) | Steps advance; checks answer; progress saved |
+| Learn first | 10-minute course (5 steps, 3 checks); Basics 101 (12 lessons) | Steps advance; checks answer; progress saved |
 | Knowledge | 29 cited topics, 240 facts (eight marked official IBM sources only: patching, users and sign-on, containers, high availability and backup, reading a failed instance, repairing instances, after the upgrade, running the Process Engine), 9-component family table, interactive quality-of-service diagram, last-reviewed dates; each fact id opens a prefilled *Report a fact* issue form | Counter shows the numbers; every topic cites sources; every fact id links to the form with its id |
 | Controls | 7 controls mapped to SR 26-2 (which superseded SR 11-7 on 17 Apr 2026), OSFI E-23, EU AI Act, GDPR Art. 22, NAIC, DORA; executive briefs for banking and insurance | Rows and frameworks render; briefs print on one A4 page each |
 | How to use | 4 role guides, cheat sheets, self-checks, beginner path, demo script | Each guide contains its key step (Accept, Execution Enabled, Hot Deploy, Resubmit) |

@@ -8,7 +8,7 @@ The short [README](../README.md) links here. Everything below is the previous RE
 
 - 👋 **Pick your role** and get a 3–5 step path → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **Know nothing yet?** Take the 10-minute course → [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
-- 🧱 **Learn the basics**: seven 2-minute lessons → [Basics 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
+- 🧱 **Learn the basics**: twelve short lessons → [Basics 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
 - 🧰 **Use a BPM yourself**: build a process, approve tasks, change a rule, break a service and repair the instance in Monitor; eight missions → [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html)
 - 🧪 **Learn by doing**: a loan simulator and a 30-minute lab → [Lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab)
 - 🛠️ **Fix a problem**: 16 searchable symptoms → [Troubleshooting](https://xudaniel.github.io/webmethods-bpms-academy/#trouble)
@@ -24,7 +24,7 @@ The short [README](../README.md) links here. Everything below is the previous RE
 - 👋 **Pick your role** (New here, Customer, Business user, Process developer, Business analyst, Operations, Trainer) and get a 3–5 step path that ticks itself off → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - 📦 **Follow one story**: Mia's $1,200 laptop request travels through the whole course with Sam (manager), Priya (analyst), Leo (developer) and Omar (operations); each section shows the next moment and where her request is now → [Start here](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 - ⚡ **Know nothing? Take the 10-minute course**: five 2-minute steps (what a BPMS is, who does each step, the IBM webMethods parts, drawing to running, why it matters for AI agents), one picture each, then three quick checks → [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash)
-- 🧱 **Learn the fundamentals first**: seven 2-minute lessons (process vs instance, who does each step, five BPMN shapes, rules vs process, tasks, the engine and audit trail, drawing to running), each with a picture and one question → [Basics 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
+- 🧱 **Learn the fundamentals first**: twelve short lessons (process vs instance, who does each step, five BPMN shapes, rules vs process, tasks, the engine and audit trail, drawing to running, then correlation, a failed step, quality of service, versions, and clearing the history), each with a picture and one question → [Basics 101](https://xudaniel.github.io/webmethods-bpms-academy/#basics)
 - ⏳ **Plan the upgrade**: 10.15 support ends 31 Oct 2027; a countdown, a readiness check, IBM's upgrade steps and a readiness report to print, save as PDF or email, official IBM sources only → [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html)
 - ⚑ **Report a wrong fact**: tap a fact's id in the knowledge base (for example `releases.02 ⚑`) to open a prefilled GitHub form; nothing is sent until you submit it → [Knowledge base](https://xudaniel.github.io/webmethods-bpms-academy/#knowledge)
 - 🌐 **Read it in Chinese**: tap **中文** in the header (or open `?lang=zh`). English is the official language and always opens first; 中文 is one tap away, and your choice is remembered on your device. The whole site is translated: every course section, diagrams, games and quizzes, the reading version and both executive briefs → [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
@@ -93,7 +93,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 ### Start: your path and the big picture
 - **Mia's request**, a fictional story told across the whole course. Mia needs a $1,200 laptop. A *Meet the cast* card introduces her, her manager Sam, analyst Priya, developer Leo and Omar from operations. A short story card opens 17 sections with the next moment of her request, a five-stage tracker (Submitted → Rules check → Manager approves → Order created → On record) and a *Next in Mia's story* link that walks a 12-part route. The reading version has the same boxes.
 - **10-minute course** for people who know nothing yet: five 2-minute steps, one at a time with Back / Next and a progress bar, each with a picture and a *Remember* line, then three check questions and a finish card that points to Basics 101, Fix the diagram or the lab. The *New here* path starts with it.
-- **Basics 101** for complete beginners: seven short lessons on the ideas behind every process platform, each with a plain story, three key points, a picture, one check question and links to go deeper. The last lesson maps every idea to its IBM webMethods name. Progress is saved in your browser.
+- **Basics 101** for complete beginners: twelve short lessons on the ideas behind every process platform, each with a plain story, three key points, a picture, one check question and links to go deeper. The seventh lesson maps every idea to its IBM webMethods name. The last five cover what happens once instances are running: a message finding its instance, a failed step, quality of service, a new version, and clearing the history. Progress is saved in your browser.
 - **Who are you?** Seven roles, each with a 3–5 step path. Each step shows its purpose and reading time, deep-links to the right guide, knowledge topic or troubleshooting area, and ticks itself off. A **Your path: Next →** link closes every section on the path.
 - **IBM webMethods BPMS in one picture:** a numbered, clickable map: *Model → Build and upload → **Enable*** (the step beginners miss) *→ Process Engine → people work tasks / rules decide → Monitor and fix → audit history*, and where AI agents fit.
 - **Six hands-on steps** for a general audience: before and after a BPMS, who owns which job, and an AI agent governed by a rulebook (see *Start here: the public explainer* below).
@@ -135,7 +135,7 @@ The site is built for phones first. To get the most out of it, save it as an app
 
 **Professional mode and executive briefs:** a 💼 header switch, or a `?mode=pro` link, gives a calmer presentation for client meetings. It hides badges, progress, confetti, *Did you know?* and Mia's story, and keeps diagrams, sources and facts. [`brief.html`](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) prints one A4 page each for banking and insurance: the problem, where process plus rules help, the controls that matter, the dates on the horizon and numbered sources. Every knowledge topic shows when it was last reviewed against its sources.
 
-**Diagrams** (original SVG, no IBM artwork; 26, in both the course and the reading version), including: where each part runs (architecture); the lifecycle loop; BPMN gateways and lanes; agent proposes, rules decide, process executes; one flow per worked case; the simulator's loan process; a decision table's anatomy; how the Agent Scan Lab sorts steps; four Basics 101 pictures (model vs instances, who does each step, five BPMN shapes, engine and audit trail); an **interactive quality-of-service** diagram; process vs rules; the Hot Deploy path; task lifecycle; build pipeline; instance states; the lab process with an **animated token**; a "process won't start" flowchart; and the workshop timeline. There are also architecture, BPMN, patterns, worked cases, market, a 46-term glossary and a 57-question quiz.
+**Diagrams** (original SVG, no IBM artwork; 30, in both the course and the reading version), including: where each part runs (architecture); the lifecycle loop; BPMN gateways and lanes; agent proposes, rules decide, process executes; one flow per worked case; the simulator's loan process; a decision table's anatomy; how the Agent Scan Lab sorts steps; eight Basics 101 pictures (model vs instances, who does each step, five BPMN shapes, engine and audit trail, correlation, quality of service, versions, clearing the history); an **interactive quality-of-service** diagram; process vs rules; the Hot Deploy path; task lifecycle; build pipeline; instance states; the lab process with an **animated token**; a "process won't start" flowchart; and the workshop timeline. There are also architecture, BPMN, patterns, worked cases, market, a 46-term glossary and a 57-question quiz.
 
 ### Do: step-by-step guides, a lab and troubleshooting
 **Fix the diagram:** five puzzle levels, each with one broken piece. Tap a piece into the dashed slot, press ▶ Run, and a token animates through the process. A wrong piece explains why it fails and links the lesson that covers it. Progress is saved in your browser, and fixing all five earns the 🧩 *Process fixer* badge.
@@ -199,7 +199,7 @@ The site is built for phones first. To get the most out of it, save it as an app
   Find your path; see the big picture; why process platforms matter for AI agents
 - **2. 10-minute course** · 5 steps, 5 pictures, 3 checks\
   Know nothing? IBM webMethods BPMS from zero in ten minutes
-- **3. Basics 101** · 7 lessons, each with a picture and a check\
+- **3. Basics 101** · 12 lessons, each with a picture and a check\
   The ideas behind every process platform, for complete beginners, then the IBM webMethods names
 - **4. Overview** · Reading + family table\
   The core idea, and IBM webMethods at a glance (9 components)
@@ -255,7 +255,7 @@ Every section has its own link (for example [`#lab`](https://xudaniel.github.io/
 <details>
 <summary><b>Reading version</b></summary>
 
-[`read.html`](https://xudaniel.github.io/webmethods-bpms-academy/read.html) is for readers who want to go straight through, on a phone, offline or on paper. It has **23 chapters** with a table of contents, a reading time per chapter, a "Which chapters should I read?" table by role, **26 diagrams**, every guide, cheat sheet and troubleshooting entry, a printable lab sheet with tick boxes, and the quiz with an answer key. It prints cleanly. The text comes from the same files as the interactive version, so the two never drift apart.
+[`read.html`](https://xudaniel.github.io/webmethods-bpms-academy/read.html) is for readers who want to go straight through, on a phone, offline or on paper. It has **23 chapters** with a table of contents, a reading time per chapter, a "Which chapters should I read?" table by role, **30 diagrams**, every guide, cheat sheet and troubleshooting entry, a printable lab sheet with tick boxes, and the quiz with an answer key. It prints cleanly. The text comes from the same files as the interactive version, so the two never drift apart.
 
 </details>
 

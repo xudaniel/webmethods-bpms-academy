@@ -74,7 +74,7 @@ python3 -m http.server 8000
   - `review.js` — 复习本：答错的题按时回来（#76）
   - `search.js` — 全站搜索，在浏览器里完成，中英文（#77）
   - `words.js` — 点术语看大白话解释、新手模式
-  - `basics.js` — 基础 101：七节基础课和自测
+  - `basics.js` — 基础 101：十二节基础课和自测
   - `crash.js` — 10 分钟速成：五步和三道自测
   - `decision-lab.js` — 决策实验室：决策表、改规则与改流程对比、规则配置陷阱
   - `capstone.js` — 综合练习：女装店换季打折审批（agent、规则、经理、流程）

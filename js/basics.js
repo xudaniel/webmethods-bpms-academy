@@ -1,7 +1,7 @@
 // Basics 101: the ideas behind every process platform, for complete beginners.
-// Seven short lessons: a story, three points, a picture, one check. Progress stays in this browser.
+// Twelve short lessons: a story, three points, a picture, one check. Progress stays in this browser.
 window.BASICS = {
-  intro: "Seven short lessons for complete beginners. No product knowledge needed: first the ideas, then the IBM webMethods names. About 15 minutes.",
+  intro: "Twelve short lessons for complete beginners. No product knowledge needed: first the ideas, then the IBM webMethods names, then what happens once instances are running. About 25 minutes.",
   lessons: [
     { id: "process", icon: "🔁", title: "A process is a recipe that runs again and again", mins: 2,
       story: "Every organisation repeats the same work: approve a purchase, open an account, handle a complaint. Write the steps down once and you have a process model, the recipe. Each time someone actually follows it, that is one instance, like one dinner cooked from the recipe. A BPMS keeps the recipe and runs every dinner for you.",
@@ -100,7 +100,72 @@ window.BASICS = {
       check: { q: "You uploaded a new process, but nothing starts. What is the most likely cause?",
         a: ["The model is too small", "It was not enabled for execution", "BPMN does not allow it"], c: 1,
         e: "New uploads are not enabled by default. Enable that version for execution in My webMethods, then try again." },
-      deeper: [["Do it yourself in the hands-on lab", "lab"], ["When a process won't start", "trouble"]] }
+      deeper: [["Do it yourself in the hands-on lab", "lab"], ["When a process won't start", "trouble"]] },
+
+    { id: "correlate", icon: "🔑", title: "A message finds its running instance by a key", mins: 2,
+      story: "Hundreds of instances can be waiting at the same time. When a document arrives, the engine has to decide which one it belongs to. It does that with correlation: a field in the document, or a small service, supplies a key. The engine looks the key up and continues that instance. If the key matches nobody who is waiting, the engine starts a new instance.",
+      points: [
+        "Correlation is how a later message joins the instance that is already waiting for it.",
+        "The key is usually a business id, such as an order number, not the engine's own instance id.",
+        "Changing the correlation field, the subscription filter or the document type can leave later messages unable to find the instances already running."
+      ],
+      dg: "b-correlate",
+      check: { q: "Order 4402 is waiting for a payment message. The message arrives with order id 4402. What should happen?",
+        a: ["A new instance starts", "The waiting instance for order 4402 continues", "Every waiting instance receives the message"], c: 1,
+        e: "The order id is the correlation key. It points at the one instance that is waiting for that order, and that instance continues." },
+      deeper: [["How a message finds its process", "kb-correlation"]] },
+
+    { id: "failed", icon: "🛠️", title: "When a step fails, the instance stops and waits", mins: 2,
+      story: "A service can fail: the other system is down, or the data is wrong. The instance does not vanish. It stops at that step and shows as failed. Someone reads what happened, fixes the cause, and resubmits from the failed step. Redrawing the process does not restart work that is already stuck.",
+      points: [
+        "Failed means the instance stopped because a step failed, or because it lost the information it needed.",
+        "The monitor shows which instance failed and which step it stopped on.",
+        "Fix the cause first, then resubmit. Resubmitting without a fix usually fails again."
+      ],
+      dg: "instance-states",
+      check: { q: "An instance failed on “Check stock” because the stock system was down. The system is back. What next?",
+        a: ["Draw a new process", "Fix nothing and start a second instance for the same order", "Resubmit the failed instance from the failed step"], c: 2,
+        e: "The instance is still there. With the cause fixed, resubmit from the failed step so the same order carries on." },
+      deeper: [["Read a failed instance", "kb-diagnose"], ["How operations watch and resubmit", "howto"]] },
+
+    { id: "qos", icon: "📦", title: "Write it down, or keep it in memory", mins: 2,
+      story: "The engine can save what it is doing as it goes, or keep that state in memory. Saving is slower, and the instance can recover after a failure and stay visible in the monitor. Memory is faster, and a crash can lose the status. Each process model picks its own balance.",
+      points: [
+        "Quality of service means reliability, visibility and control: the engine writes status down as the instance runs.",
+        "Volatile tracking keeps status in memory only. It is faster, and a server failure mid-step loses that status.",
+        "The choice is per process model, so one process can be careful and another can be fast."
+      ],
+      dg: "b-qos",
+      check: { q: "A process must be visible in the monitor and must recover after a server failure. Which way should it run?",
+        a: ["Keep status in memory only, for speed", "Write status down as the instance runs", "Turn logging off"], c: 1,
+        e: "Recovery and visibility need the status written down. Memory-only tracking is faster, and a failure mid-step loses the status." },
+      deeper: [["Quality of service in the knowledge base", "kb-engine"]] },
+
+    { id: "versions", icon: "📚", title: "A new version does not rewrite runs already going", mins: 2,
+      story: "You will change a process after it is live. Uploading a new version does not pull the instances that are already running onto it. Those instances finish on the version they started with. New instances use the version you enabled. Only one version of a model is enabled at a time.",
+      points: [
+        "An instance keeps the version it started on until it finishes, unless someone deliberately moves it.",
+        "Enabling a new version is what new instances use. The previous version stops being the one new work starts on.",
+        "A change that removes the next step an old instance still needs can make that instance fail if you move it."
+      ],
+      dg: "b-versions",
+      check: { q: "Twenty orders are halfway through version 1. You enable version 2. What happens to those twenty?",
+        a: ["They all jump to version 2 at once", "They finish on version 1; new orders use version 2", "They are deleted"], c: 1,
+        e: "Running instances stay on the version they started with. New instances use the version you enabled." },
+      deeper: [["Building and versioning process models", "kb-deploy"]] },
+
+    { id: "archive", icon: "🗄️", title: "The history grows, so clear it on a schedule", mins: 2,
+      story: "Every step of every instance is written down. That history is what the monitor reads, and it grows every day. If nobody clears it, logging slows down and the database fills up. Archive moves old rows to another store and then removes them from the live tables. Delete removes them and keeps no copy.",
+      points: [
+        "Clear audit data regularly, on a schedule you choose. There is no single retention period that fits every company.",
+        "After archive or delete, those rows no longer show in the monitor. Archived rows can still be queried in the archive store.",
+        "Move a little at a time. Clearing too much in one run makes the operation slow and can lock the database."
+      ],
+      dg: "b-archive",
+      check: { q: "The audit tables are large and logging has slowed down. What should operations do?",
+        a: ["Delete the process models", "Archive or delete old audit data on a regular schedule, in modest batches", "Stop writing the audit trail"], c: 1,
+        e: "The history is useful, and it has to be cleared. Regular, modest archive or delete keeps logging fast. Turning the audit trail off removes the record you need later." },
+      deeper: [["Archiving and deleting audit data", "kb-audit-retention"]] }
   ]
 };
 
