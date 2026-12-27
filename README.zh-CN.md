@@ -30,8 +30,8 @@
 | # | 产品 | 你得到 | 你需要 |
 | --- | --- | --- | --- |
 | 1 | **浏览器课程** | 身份路线、带出处的知识库、[10 分钟速成](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#crash)、[阅读版](https://xudaniel.github.io/webmethods-bpms-academy/read.html?lang=zh) | 一个浏览器 |
-| 2 | **沙盒、闯关和实验** | [BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)（Designer、My Inbox、Monitor、Rules，还有一台可以弄坏的服务器；八个任务）、[BPMS 闯关](https://xudaniel.github.io/webmethods-bpms-academy/play.html?lang=zh)、[30 分钟实验](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#lab) | 一个浏览器（还不用引擎） |
-| 3 | **实战场景** | [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)（10.15 → 12.1，只用 IBM 官方页面，附可打印或邮件发送的准备度报告）· [场景](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html?lang=zh)：没有 MWS、卡住或失败的实例、Process Engine 性能 | 一个浏览器，加上你手上这套系统的实际情况 |
+| 2 | **沙盒、闯关和实验** | [BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)（Designer、My Inbox、Monitor、Rules，还有一台可以弄坏的服务器；八个任务）、[Task Engine 收件箱](https://xudaniel.github.io/webmethods-bpms-academy/tasks.html?lang=zh)、[BPMS 闯关](https://xudaniel.github.io/webmethods-bpms-academy/play.html?lang=zh)、[30 分钟实验](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#lab) | 一个浏览器（还不用引擎） |
+| 3 | **实战场景** | [升级规划](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html?lang=zh)（10.15 → 12.1，只用 IBM 官方页面，附可打印或邮件发送的准备度报告）· [迁移评估](https://xudaniel.github.io/webmethods-bpms-academy/assessor.html?lang=zh) · [场景](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html?lang=zh) · [故障注入实验室](https://xudaniel.github.io/webmethods-bpms-academy/chaos.html?lang=zh) | 一个浏览器，加上你手上这套系统的实际情况 |
 | 4 | **在真引擎上跑** | [BPM 12.1 Process Engine 路线](https://xudaniel.github.io/webmethods-bpms-academy/run.html?lang=zh) · [文件](examples/run-for-real/README.zh-CN.md) | IBM 授权、许可证、Docker |
 
 另外：[课堂套件](https://xudaniel.github.io/webmethods-bpms-academy/kit.html?lang=zh) · [高管简报](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) · [优化入门](https://xudaniel.github.io/webmethods-bpms-academy/optimization.html?lang=zh)

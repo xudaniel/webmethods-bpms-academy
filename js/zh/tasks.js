@@ -1,0 +1,35 @@
+window.ZH = window.ZH || {};
+ZH.title = "Task Engine 与审批收件箱 — IBM webMethods BPMS 学院";
+ZH.description = "浏览器里的教学 Task Engine：认领、释放、委派、完成、升级，并看着流程停在人工任务上。作者 Daniel Yuanpeng Xu。不是 IBM 软件。";
+ZH.page = Object.assign(ZH.page || {}, {
+  "te.h1": "Task Engine 与审批收件箱",
+  "te.lead": "排队一个采购审批，认领它、委派它，并看着流程继续跑。这是教学模拟，不是 IBM 软件。",
+  "te.back": "← 返回课程",
+  "te.bar.aria": "Task Engine 控制栏",
+  "te.user": "当前登录",
+  "te.hour": "+1 小时",
+  "te.sla": "推进 SLA",
+  "te.notice": "<strong>这是教学模拟，不是 IBM 软件。</strong>IBM 在 Accept 之后仍把任务保持为 Active；这个实验室把已接受的任务叫作 Accepted，方便看清 Claim 和 Release。事实见 <a href=\"index.html#kb-tasks\">Task Engine 和人的工作</a>。本地 REST 服务器：<a href=\"examples/task-engine-server/README.zh-CN.md\">examples/task-engine-server</a>。",
+  "te.tab.inbox": "审批收件箱",
+  "te.tab.admin": "管理 / Monitor",
+  "te.start.h": "启动一个采购流程",
+  "te.start.p": "流程会停在经理的人工任务上。完成任务后，实例继续运行。",
+  "te.order": "订单",
+  "te.amount": "金额",
+  "te.start.btn": "启动流程",
+  "te.start.empty": "还没有实例。",
+  "te.inbox.h": "审批收件箱",
+  "te.filter.queue": "队列",
+  "te.filter.status": "状态",
+  "te.col.name": "名称",
+  "te.col.status": "状态",
+  "te.col.queue": "队列",
+  "te.detail.empty": "选一个任务，查看它的业务数据。",
+  "te.admin.h": "管理 / Monitor",
+  "te.escalate": "升级",
+  "te.suspend": "暂停",
+  "te.resume": "恢复",
+  "te.audit.h": "状态变迁审计",
+  "te.inst.h": "流程实例",
+  "te.src": "引用的事实：tasks.01、tasks.04、tasks.05、tasks.07、task-rules.02、task-rules.05、java-task-engine.08。也可以去 <a href=\"sandbox.html\">BPM 沙盒</a> 的收件箱，以及 <a href=\"chaos.html\">故障注入实验室</a> 的 SLA 场景。"
+});

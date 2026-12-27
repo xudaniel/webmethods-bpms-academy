@@ -6,6 +6,8 @@ ZH.page = Object.assign(ZH.page || {}, {
   "sb.h1": "BPM 沙盒",
   "sb.lead": "浏览器里一套能用的 BPM。改流程、运行它、审批任务、改规则、修复实例。",
   "sb.back": "← 返回课程",
+  "sb.tasks": "Task Engine 收件箱",
+  "sb.chaos": "故障注入实验室",
   "sb.bar.aria": "沙盒控制栏",
   "sb.nav.aria": "沙盒里的应用",
   "sb.user": "当前登录",

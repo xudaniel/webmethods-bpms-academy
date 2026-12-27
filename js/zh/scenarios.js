@@ -6,6 +6,8 @@
     "sc.h1": "实战场景",
     "sc.lead": "功能课教组件怎么工作。这一轨按运维和开发人员真正会碰到的问题组织：症状、步骤、决策点、常见错误和自测。事实只引用公开文档；未核实的地方会标明。",
     "sc.back": "← 回到课程",
+    "sc.chaos": "故障注入实验室",
+    "sc.assessor": "迁移评估",
     "sc.about.h": "这是什么",
     "sc.about.p": "四个场景复用知识库主题和<a href=\"upgrade.html\">升级规划</a>，不另抄一套事实。英文和中文在同一份数据里。<strong>Daniel Yuanpeng Xu</strong> 的个人项目。不是 IBM 官方网站，与 IBM、Software AG 及 IBM 的任何竞争对手均无隶属关系，也未获其认可。",
     "sc.toc.h": "选一个场景",

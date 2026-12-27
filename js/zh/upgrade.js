@@ -6,6 +6,7 @@
     "up.h1": "升级规划：10.15 → 12.1",
     "up.lead": "webMethods 10.15 的支持在 2027 年 10 月 31 日结束。为 Process Engine、Task Engine、My webMethods Server、Business Rules 和 Monitor 规划升级到 12.1。",
     "up.back": "← 回到知识库",
+    "up.assessor": "迁移评估",
     "up.off.h": "✅ 只用官方来源",
     "up.off.p": "本页每一条事实都来自 IBM 自己公开的文档：IBM Documentation（<code>www.ibm.com/docs</code>）和 IBM Support 页面（<code>www.ibm.com/support</code>）。每一行都链接到它所依据的 IBM 页面。这里没有作者观点，也没有猜测。IBM 公开页面没写的，本页会直说。",
     "up.off.note": "Daniel Yuanpeng Xu 的个人项目。不是 IBM 官方网站，与 IBM、Software AG 及 IBM 的任何竞争对手均无隶属关系，也未获其赞助或认可。请始终以你所用版本和补丁级别对应的 IBM 指南为准，合同问题请向 IBM 确认。",
