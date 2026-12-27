@@ -35,6 +35,8 @@ jobs:
         run: node tests/check_bilingual_kb.mjs
       - name: Run Java helper tests
         run: examples/java-bpms/run-tests.sh
+      - name: Test the JavaScript Process Engine example
+        run: node examples/js-process-engine/test.js
       - name: Warn about facts not reviewed in 90 days
         run: node tests/check_fact_age.mjs
       - name: Check bilingual scenario track

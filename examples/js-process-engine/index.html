@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Process Engine example</title>
+<style>
+  body { font-family: sans-serif; margin: 1rem; max-width: 52rem; color: #161616; }
+  label { display: block; margin: .4rem 0; }
+  input { width: 12rem; }
+  button { margin: .3rem .3rem 0 0; }
+  pre { background: #f2f4f8; padding: .7rem; overflow: auto; white-space: pre-wrap; }
+  .note { color: #525252; }
+</style>
+</head>
+<body>
+  <h1>JavaScript Process Engine example</h1>
+  <p class="note">Teaching backend, not IBM webMethods. A purchase starts only because the model is enabled. Amounts over 5000 wait for a manager. After the order is posted, the instance waits for a shipment with correlation ID ORDER:&lt;orderId&gt;.</p>
+  <p class="note">教学用后台，不是 IBM webMethods。模型启用后才能启动。金额超过 5000 会等经理审批。下单后，实例按关联 ID ORDER:&lt;orderId&gt; 等待发货消息。</p>
+  <label>Order ID <input id="orderId" value="PO-1001"></label>
+  <label>Amount <input id="amount" value="1200"></label>
+  <button id="start">Start instance</button>
+  <button id="approve">Approve waiting task</button>
+  <button id="ship">Send shipment</button>
+  <button id="break">Make budget service fail</button>
+  <button id="fix">Make budget service work</button>
+  <button id="resubmit">Resubmit latest failed instance</button>
+  <h2>State</h2>
+  <pre id="out">Loading…</pre>
+<script>
+async function api(path, body) {
+  const post = arguments.length > 1;
+  const res = await fetch(path, { method: post ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: post ? JSON.stringify(body || {}) : undefined });
+  return res.json();
+}
+async function refresh() {
+  document.getElementById("out").textContent = JSON.stringify(await api("/api/state"), null, 2);
+}
+document.getElementById("start").onclick = async () => {
+  await api("/api/start", { orderId: orderId.value, requester: "mia", amount: Number(amount.value), currency: "CAD" });
+  refresh();
+};
+document.getElementById("approve").onclick = async () => {
+  const state = await api("/api/state");
+  const task = state.tasks.find((item) => item.status === "Active");
+  if (task) await api("/api/tasks/" + task.id + "/complete", { approved: "true" });
+  refresh();
+};
+document.getElementById("ship").onclick = async () => {
+  await api("/api/correlate", { orderId: orderId.value, shipmentId: "S-9" });
+  refresh();
+};
+document.getElementById("break").onclick = async () => { await api("/api/services/budget", { fail: true }); refresh(); };
+document.getElementById("fix").onclick = async () => { await api("/api/services/budget", { fail: false }); refresh(); };
+document.getElementById("resubmit").onclick = async () => {
+  const state = await api("/api/state");
+  const failed = state.instances.find((item) => item.status === "Failed");
+  if (failed) await api("/api/instances/" + failed.id + "/resubmit", {});
+  refresh();
+};
+refresh();
+</script>
+</body>
+</html>

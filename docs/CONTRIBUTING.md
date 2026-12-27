@@ -54,6 +54,7 @@ Root folder: `webmethods-bpms-academy/`
 - `sw.js` — offline support (network first, cache fallback)
 - `examples/optimization/` — optimization primer: MIP and CP algorithms, runnable C and Python
 - `examples/java-bpms/` — Java helpers and Integration Server wrappers for the Java knowledge topics; `run-tests.sh` checks the helpers with a plain JDK
+- `examples/js-process-engine/` — a Node.js teaching Process Engine: enable a model, start an instance, wait, fail, resubmit and correlate; `node examples/js-process-engine/test.js`
 - `examples/run-for-real/` — Docker Compose, DCC and UM scripts, and a Helm values sketch for a BPM 12.1 Process Engine
 - `assets/` — app icons, QR code, diagrams (SVG), README screenshots
 - `docs/`
@@ -161,6 +162,7 @@ playwright install chromium
 node tests/check_bilingual_kb.mjs
 node tests/check_sources.mjs
 examples/java-bpms/run-tests.sh
+node examples/js-process-engine/test.js
 python3 tools/verify_fact_claims.py
 python3 tests/run_for_real_verify.py
 python3 tests/smoke_test.py
