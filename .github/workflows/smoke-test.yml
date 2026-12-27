@@ -30,7 +30,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check JavaScript syntax
         run: |
-          for f in js/*.js js/zh/*.js js/sandbox/*.js js/task-engine/*.js js/chaos/*.js js/assessor/*.js sw.js; do node --check "$f"; done
+          for f in js/*.js js/zh/*.js js/sandbox/*.js js/task-engine/*.js js/chaos/*.js js/assessor/*.js js/process-engine/*.js sw.js; do node --check "$f"; done
       - name: Check bilingual knowledge base
         run: node tests/check_bilingual_kb.mjs
       - name: Run Java helper tests
@@ -65,3 +65,13 @@ jobs:
         run: python tests/sandbox_play.py
       - name: Play Task Engine, Chaos Lab and Migration Assessor (desktop and phone, English and Chinese)
         run: python tests/labs_play.py
+      - name: Test the isomorphic Process Engine
+        run: node tests/process_engine.test.mjs
+      - name: Test Process Engine expressions, correlation, timers and Monitor
+        run: node tests/process_engine_phase2.test.mjs
+      - name: Test BPMN 2.0 import and export
+        run: node tests/process_engine_phase3.test.mjs
+      - name: Test the unified Process Engine server
+        run: node examples/bpms-server/e2e.js
+      - name: Play the Process Engine studio (desktop and phone, English and Chinese)
+        run: python tests/engine_play.py

@@ -48,6 +48,7 @@
     "entry.lab": "30 分钟实验", "entry.labs": "仍在浏览器里",
     "entry.sb": "BPM 沙盒", "entry.sbs": "Designer、My Inbox、Monitor、Rules：都能上手",
     "entry.te": "Task Engine 收件箱", "entry.tes": "认领、委派、完成、升级",
+    "entry.pe": "Process Engine 工作室", "entry.pes": "令牌、BPMN、Monitor，本地或服务器",
     "entry.run": "在真引擎上跑", "entry.runs": "实验之后，一台真正的 Process Engine", "entry.up": "升级规划", "entry.ups": "10.15 → 12.1，只用 IBM 官方来源",
     "entry.sc": "四个场景", "entry.scs": "升级、没有 MWS、卡住的实例、性能",
     "entry.as": "迁移评估", "entry.ass": "10.15 → 12.1 和去掉 MWS，可导出 Markdown",
@@ -109,6 +110,8 @@
     ],
     branches: [
       ["sandbox.html", "BPM 沙盒", "上手用 Designer、My Inbox、Monitor、Rules"],
+      ["engine.html", "Process Engine 工作室", "令牌、BPMN、Monitor，本地或服务器"],
+      ["tasks.html", "Task Engine 收件箱", "认领、委派、完成、升级"],
       ["run.html", "在真引擎上跑", "实验之后，一台真正的 Process Engine"],
       ["scenarios.html", "实战场景", "升级、没有 MWS、卡住的实例、性能"],
       ["upgrade.html", "升级规划", "10.15 → 12.1，只用官方来源"],

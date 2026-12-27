@@ -33,6 +33,18 @@
 .lab-empty { color: var(--muted); font-style: italic; }
 .lab-toast { margin: 0 0 .75rem; padding: .6rem .8rem; border-radius: 10px; background: #defbe6; border: 1px solid var(--success); }
 .lab-toast.bad { background: #fff1f1; border-color: var(--danger); }
+.engine-page .pe-graph { overflow-x: auto; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; margin: .6rem 0; }
+.engine-page .pe-graph svg { display: block; max-width: 100%; }
+.engine-page .pe-node rect { fill: #fff; stroke: #c6c6c6; }
+.engine-page .pe-node text { font-size: 11px; fill: #161616; }
+.engine-page .pe-node.run rect { fill: #edf5ff; stroke: #0f62fe; }
+.engine-page .pe-node.hold rect { fill: #fcf4d6; stroke: #b28600; }
+.engine-page .pe-node.ok rect { fill: #defbe6; stroke: #24a148; }
+.engine-page .pe-node.bad rect { fill: #fff1f1; stroke: #da1e28; }
+.engine-page .pe-json { width: 100%; box-sizing: border-box; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .82rem; padding: .5rem; border: 1px solid var(--border); border-radius: 8px; }
+.engine-page select, .engine-page input, .engine-page textarea { max-width: 100%; }
+.engine-page .lab-bar select { max-width: min(100%, 16rem); width: min(100%, 16rem); }
+.engine-page .lab-bar label { max-width: 100%; }
 @media (max-width: 640px) {
   .lab-table, .lab-table thead, .lab-table tbody, .lab-table th, .lab-table td, .lab-table tr { display: block; }
   .lab-table thead { display: none; }

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>Process Engine Studio — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="Isomorphic teaching Process Engine: run the same token kernel in the browser or against a local Node server. By Daniel Yuanpeng Xu. Not IBM software.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/labs.css">
+</head>
+<body class="run-page labs-page engine-page">
+<header>
+  <h1 data-i18n="pe.h1">Process Engine Studio</h1>
+  <p data-i18n="pe.lead">Deploy a model, watch tokens move, complete a user task, correlate a message, then resubmit from Monitor. A teaching simulation, not IBM software.</p>
+  <p><a href="index.html" style="color:#fff" data-i18n="pe.back">← Back to the course</a> · <a href="tasks.html" style="color:#fff" data-i18n="pe.tasks">Task Engine</a> · <a href="sandbox.html" style="color:#fff" data-i18n="pe.sandbox">BPM Sandbox</a></p>
+</header>
+<div class="lab-bar" role="region" aria-label="Process Engine controls" data-i18n-attr="aria-label:pe.bar.aria">
+  <label><span data-i18n="pe.mode">Runtime</span>
+    <select id="pe-mode">
+      <option value="local" data-i18n="pe.mode.local">Local Browser Engine (IndexedDB/Memory)</option>
+      <option value="remote" data-i18n="pe.mode.remote">Connected Backend Server (http://localhost:8790)</option>
+    </select>
+  </label>
+  <span id="pe-clock" class="sb-clock"></span>
+  <span id="pe-health" class="lab-status run">…</span>
+</div>
+<main>
+  <p class="callout" data-i18n="pe.notice"><strong>A teaching simulation, not IBM software.</strong> The same client API talks to the in-browser engine or to <code>examples/bpms-server</code> on port 8790. User tasks flow through the Mini Task Engine.</p>
+  <div id="pe-toast" class="lab-toast" hidden role="status"></div>
+
+  <section class="card">
+    <h2 data-i18n="pe.def.h">Process definition and BPMN 2.0</h2>
+    <div class="lab-actions">
+      <label><span data-i18n="pe.template">Template</span> <select id="pe-template"></select></label>
+      <button class="btn" type="button" id="pe-load" data-i18n="pe.load">Load template</button>
+      <button class="btn secondary" type="button" id="pe-export" data-i18n="pe.export">Export BPMN</button>
+      <label class="btn secondary" for="pe-import" data-i18n="pe.import">Import BPMN</label>
+      <input id="pe-import" type="file" accept=".bpmn,.xml,text/xml" hidden>
+    </div>
+    <pre class="lab-pre" id="pe-ir"></pre>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="pe.run.h">Live token visualizer</h2>
+    <div class="lab-actions">
+      <label><span data-i18n="pe.order">Order</span> <input id="pe-order" value="PO-1001"></label>
+      <label><span data-i18n="pe.amount">Amount</span> <input id="pe-amount" type="number" value="1200"></label>
+      <button class="btn" type="button" id="pe-start" data-i18n="pe.start">Start instance</button>
+      <button class="btn secondary" type="button" id="pe-step" data-i18n="pe.step">Step</button>
+      <button class="btn secondary" type="button" id="pe-auto" data-i18n="pe.auto">Auto-run</button>
+      <button class="btn secondary" type="button" id="pe-tick" data-i18n="pe.tick">Fast-forward 30s</button>
+      <button class="btn secondary" type="button" id="pe-sla" data-i18n="pe.sla">Advance SLA 24h</button>
+    </div>
+    <div id="pe-graph" class="pe-graph" aria-live="polite"></div>
+    <p id="pe-status" class="lab-empty" data-i18n="pe.empty">No instance yet.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="pe.pipe.h">Pipeline debugger</h2>
+    <textarea id="pe-pipeline" class="pe-json" rows="8"></textarea>
+    <div class="lab-actions">
+      <button class="btn secondary" type="button" id="pe-save-pipe" data-i18n="pe.pipe.save">Save pipeline snapshot</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="pe.msg.h">Correlation sender</h2>
+    <div class="lab-actions">
+      <label><span data-i18n="pe.msg.name">Message</span> <input id="pe-msg" value="Shipment"></label>
+      <label><span data-i18n="pe.msg.key">Correlation key</span> <input id="pe-corr" value="PO-1001"></label>
+      <label><span data-i18n="pe.msg.idem">Idempotency key</span> <input id="pe-idem" value="ship-1"></label>
+      <button class="btn" type="button" id="pe-send" data-i18n="pe.msg.send">Send correlated message</button>
+    </div>
+    <h3 data-i18n="pe.dlq.h">Dead-letter queue</h3>
+    <pre class="lab-pre" id="pe-dlq"></pre>
+    <button class="btn secondary" type="button" id="pe-replay" data-i18n="pe.dlq.replay">Replay first DLQ item</button>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="pe.inbox.h">User task inbox</h2>
+    <div id="pe-inbox"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="pe.mon.h">Monitor: suspend, resume, resubmit</h2>
+    <div class="lab-actions">
+      <button class="btn secondary" type="button" id="pe-suspend" data-i18n="pe.suspend">Suspend</button>
+      <button class="btn secondary" type="button" id="pe-resume" data-i18n="pe.resume">Resume</button>
+      <button class="btn secondary" type="button" id="pe-cancel" data-i18n="pe.cancel">Cancel</button>
+      <label><span data-i18n="pe.stepid">Step</span> <input id="pe-stepid" value="approve"></label>
+      <button class="btn" type="button" id="pe-resubmit" data-i18n="pe.resubmit">Resubmit from step</button>
+    </div>
+    <h3 data-i18n="pe.audit.h">Audit trail</h3>
+    <pre class="lab-pre" id="pe-audit"></pre>
+  </section>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0" id="version">v4.0.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/engine.js"></script>
+<script>I18N.page();</script>
+<script src="js/task-engine/engine.js"></script>
+<script src="js/task-engine/data.js"></script>
+<script type="module" src="js/process-engine/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>
