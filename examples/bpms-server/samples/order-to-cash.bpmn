@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_OrderToCash" targetNamespace="https://xudaniel.github.io/webmethods-bpms-academy">
+  <bpmn:process id="OrderToCash" name="Order to cash" isExecutable="true">
+    <bpmn:startEvent id="start" name="Start" />
+    <bpmn:serviceTask id="validate" name="Validate order" implementation="validateOrder" />
+    <bpmn:userTask id="approve" name="Manager approval" />
+    <bpmn:exclusiveGateway id="decision" name="Approved?" default="f-reject" />
+    <bpmn:parallelGateway id="split" name="Fulfill in parallel" />
+    <bpmn:serviceTask id="stock" name="Reserve stock" implementation="reserveStock" />
+    <bpmn:serviceTask id="pay" name="Charge payment" implementation="chargePayment" />
+    <bpmn:parallelGateway id="join" name="Fulfillment join" />
+    <bpmn:businessRuleTask id="route" name="Shipping decision" />
+    <bpmn:intermediateCatchEvent id="waitShip" name="Wait for shipment">
+      <bpmn:messageEventDefinition messageRef="Shipment" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:serviceTask id="notify" name="Notify customer" implementation="notifyCustomer" />
+    <bpmn:serviceTask id="reject" name="Record rejection" implementation="recordError" />
+    <bpmn:endEvent id="end" name="End" />
+    <bpmn:boundaryEvent id="approveSla" attachedToRef="approve" cancelActivity="true">
+      <bpmn:timerEventDefinition>
+        <bpmn:timeDuration>PT24H</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="payError" attachedToRef="pay" cancelActivity="true">
+      <bpmn:errorEventDefinition errorRef="PAYMENT" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="validate" />
+    <bpmn:sequenceFlow id="f2" sourceRef="validate" targetRef="approve" />
+    <bpmn:sequenceFlow id="f3" sourceRef="approve" targetRef="decision" />
+    <bpmn:sequenceFlow id="f-ok" sourceRef="decision" targetRef="split">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">pipeline.taskStatus == "Completed"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f-reject" sourceRef="decision" targetRef="reject" />
+    <bpmn:sequenceFlow id="f4" sourceRef="split" targetRef="stock" />
+    <bpmn:sequenceFlow id="f5" sourceRef="split" targetRef="pay" />
+    <bpmn:sequenceFlow id="f6" sourceRef="stock" targetRef="join" />
+    <bpmn:sequenceFlow id="f7" sourceRef="pay" targetRef="join" />
+    <bpmn:sequenceFlow id="f8" sourceRef="join" targetRef="route" />
+    <bpmn:sequenceFlow id="f9" sourceRef="route" targetRef="waitShip" />
+    <bpmn:sequenceFlow id="f10" sourceRef="waitShip" targetRef="notify" />
+    <bpmn:sequenceFlow id="f11" sourceRef="notify" targetRef="end" />
+    <bpmn:sequenceFlow id="f12" sourceRef="reject" targetRef="end" />
+    <bpmn:sequenceFlow id="f-sla" sourceRef="approveSla" targetRef="reject" />
+    <bpmn:sequenceFlow id="f-pay-err" sourceRef="payError" targetRef="reject" />
+  </bpmn:process>
+</bpmn:definitions>

@@ -44,7 +44,7 @@ AS.fields.forEach((f) => {
   f.options.forEach((o) => { if (!isBi(o.label)) fail("assessor option " + f.id + "." + o.id); });
 });
 
-[["tasks.html", "js/zh/tasks.js"], ["chaos.html", "js/zh/chaos.js"], ["assessor.html", "js/zh/assessor.js"]].forEach(([html, zh]) => {
+[["tasks.html", "js/zh/tasks.js"], ["chaos.html", "js/zh/chaos.js"], ["assessor.html", "js/zh/assessor.js"], ["engine.html", "js/zh/engine.js"]].forEach(([html, zh]) => {
   const Z = loadZh(zh);
   const page = Z.page || {};
   htmlKeys(html).forEach((k) => { if (!page[k]) fail(`${html} missing ZH.page["${k}"]`); });

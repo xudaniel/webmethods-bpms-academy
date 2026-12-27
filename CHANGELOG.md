@@ -8,6 +8,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 Java knowledge for BPM steps: four cited topics with complete Java examples, plus the helper classes those examples call.
 
 ### Added
+- ⚙️ **Isomorphic Process Engine studio** (`engine.html`, EN + 中文): the same multi-token kernel runs in the browser (IndexedDB/Memory) or against `examples/bpms-server` on port 8790. BPMN 2.0 import/export, correlation, SLA timers, Monitor resubmit. Teaching simulation, not IBM software.
 - 📥 **Task Engine & Approval Inbox** (`tasks.html`, EN + 中文): a teaching Task Engine with claim, release, delegate, complete, SLA escalate/expire and a process that pauses on a user task. Local `/rest/pub/opentask` server in `examples/task-engine-server/`, with an end-to-end script that also runs `TaskEngineRestClient`.
 - 🧪 **Chaos Lab** (`chaos.html`, EN + 中文): inject correlation mismatch, duplicate delivery, human-task SLA expiry and UM/JMS retry exhaustion; inspect Monitor views; diagnose, fix and Resubmit. Citations point at verified knowledge-base facts.
 - 🧭 **Upgrade & Post-MWS Migration Assessor** (`assessor.html`, EN + 中文): environment profile, risk and effort from verified facts, phased roadmap, Markdown download and copy.
