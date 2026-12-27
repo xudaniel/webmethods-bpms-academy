@@ -5,7 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-Java knowledge for BPM steps: four cited topics with complete Java examples, plus the helper classes those examples call.
+## [4.1.0] — 2026-12-27
+
+Isomorphic Process Engine studio, Mini Task Engine and Approval Inbox, Chaos Lab, 10.15 → 12.1 Migration Assessor, practical Java topics, a JavaScript Process Engine example, five more Basics 101 lessons, four official-IBM-sources-only knowledge topics, and fuller Canada/US disclaimer terms. Since the last published GitHub Release (`v3.4.0`) this also includes the BPM Sandbox (`v4.0.0`) and Report-a-fact (`v3.5.0`). **Author: Daniel Yuanpeng Xu.**
 
 ### Added
 - ⚙️ **Isomorphic Process Engine studio** (`engine.html`, EN + 中文): the same multi-token kernel runs in the browser (IndexedDB/Memory) or against `examples/bpms-server` on port 8790. BPMN 2.0 import/export, correlation, SLA timers, Monitor resubmit. Teaching simulation, not IBM software.
@@ -33,9 +35,16 @@ Java knowledge for BPM steps: four cited topics with complete Java examples, plu
 
 ### Changed
 - Scenario *A process instance is stuck or failed* now takes its status and logging-level wording from the catalog facts (`diagnose.01`, `diagnose.05`, `diagnose.06`) instead of repeating it, and the upgrade, stuck-instance and performance scenarios list the new topics under "Related knowledge topics".
+- 📜 **Disclaimer** (`DISCLAIMER.md`, EN + 中文): fuller terms for readers in Canada and the US, covering independence, no product commitments, not professional advice, examples and simulators, privacy, licences, warranty and liability (PR #156).
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v4.1.0**. The service worker caches `engine.html`, `tasks.html`, `chaos.html`, `assessor.html` and the Process Engine files.
+- 🚀 Manual GitHub Release workflow (`.github/workflows/release.yml`): `workflow_dispatch` with `tag`, `title`, `notes_file` and `prerelease`.
 
 ### Fixed
 - Links of the form `index.html#kb-<topic>` (used by the scenarios page) landed on Start here. They now open the knowledge base and scroll to the topic.
+
+### Notes
+- The last published GitHub Release is `v3.4.0`. BPM Sandbox (`v4.0.0`, PR #154) and Report-a-fact (`v3.5.0`, PR #138) are included in this GitHub Release. Compare: [v3.4.0...v4.1.0](https://github.com/xudaniel/webmethods-bpms-academy/compare/v3.4.0...v4.1.0).
+- Teaching simulations on `engine.html`, `tasks.html`, `chaos.html` and `assessor.html` are not IBM software.
 
 ## [4.0.0] — 2026-12-10
 
@@ -440,6 +449,7 @@ See the [product requirements](docs/PRD.md).
 ## [0.1.0] — 2026-11-14
 - Initial interactive course: architecture, lifecycle, BPMN, patterns, cases, simulator, Agent Scan Lab, market, glossary and quiz (PR #1).
 
+[4.1.0]: https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.1.0
 [2.1.0]: https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v2.0.0
 [1.3.0]: https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v1.3.0

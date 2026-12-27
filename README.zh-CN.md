@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0"><img alt="Release v4.0.0" src="https://img.shields.io/badge/release-v4.0.0-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.1.0"><img alt="Release v4.1.0" src="https://img.shields.io/badge/release-v4.1.0-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -13,7 +13,7 @@
 
 ### [▶ 打开课程，先选你的身份](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh#start)
 
-**v4.0.0 新增：**[BPM 沙盒](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html?lang=zh)，浏览器里一套能用的 BPM · [发布说明](docs/RELEASE-NOTES-v4.0.0.zh.md) · [v3.0.0 发布说明](docs/RELEASE-NOTES-v3.0.0.md) · [English site](https://xudaniel.github.io/webmethods-bpms-academy/)
+**v4.1.0 新增：**[Process Engine 工作室](https://xudaniel.github.io/webmethods-bpms-academy/engine.html?lang=zh)、[Task Engine 收件箱](https://xudaniel.github.io/webmethods-bpms-academy/tasks.html?lang=zh)、[故障注入实验室](https://xudaniel.github.io/webmethods-bpms-academy/chaos.html?lang=zh)和[迁移评估](https://xudaniel.github.io/webmethods-bpms-academy/assessor.html?lang=zh) · [发布说明](docs/RELEASE-NOTES-v4.1.0.zh.md) · [v4.0.0 发布说明](docs/RELEASE-NOTES-v4.0.0.zh.md) · [English site](https://xudaniel.github.io/webmethods-bpms-academy/)
 
 <p>
   <img src="assets/screenshots/role-picker.png" width="31%" alt="选择角色，获得专属学习路线">
@@ -50,7 +50,7 @@
 
 ### 如何引用
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 4.0.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 4.1.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub 的 **Cite this repository**（来自 [`CITATION.cff`](CITATION.cff)）会给出同样的 APA 和 BibTeX。转用或改编时，请署名为 **Daniel Yuanpeng Xu** 并链接到本仓库。
 
