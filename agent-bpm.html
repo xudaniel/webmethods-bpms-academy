@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>AI Agent × BPMS Guardrails Lab — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="Teaching lab: orchestrate an AI agent behind DMN guardrails and a human review task. By Daniel Yuanpeng Xu. Not IBM software.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/labs.css">
+</head>
+<body class="run-page labs-page agent-page">
+<header>
+  <h1 data-i18n="ab.h1">AI Agent × BPMS Guardrails Lab</h1>
+  <p data-i18n="ab.lead">Run a deterministic teaching agent, pass its JSON through a DMN gate, and escalate exceptions to a human task.</p>
+  <p><a href="index.html" style="color:#fff" data-i18n="ab.back">← Back to the course</a> · <a href="engine.html" style="color:#fff" data-i18n="ab.engine">Process Engine studio</a> · <a href="ops-lab.html" style="color:#fff" data-i18n="ab.ops">Ops lab</a></p>
+</header>
+<main>
+  <p class="callout" data-i18n="ab.notice"><strong>A teaching simulation, not IBM software.</strong> The default agent is an offline simulator. An optional OpenAI-compatible endpoint stays in memory only and is never written to localStorage. Facts: engine.01, diagnose.01, repair.06.</p>
+  <div id="ab-toast" class="lab-toast" hidden role="status"></div>
+
+  <section class="card">
+    <h2 data-i18n="ab.pick.h">Pick a regulated template</h2>
+    <div class="lab-actions">
+      <label><span data-i18n="ab.template">Template</span> <select id="ab-template"></select></label>
+      <label><span data-i18n="ab.scenario">Edge case</span>
+        <select id="ab-scenario">
+          <option value="ok" data-i18n="ab.sc.ok">Clear path</option>
+          <option value="lowConfidence" data-i18n="ab.sc.low">Low confidence</option>
+          <option value="policyBreach" data-i18n="ab.sc.pol">Policy breach</option>
+          <option value="hallucinatedTool" data-i18n="ab.sc.tool">Hallucinated tool call</option>
+          <option value="timeout" data-i18n="ab.sc.to">Timeout</option>
+        </select>
+      </label>
+      <button class="btn" type="button" id="ab-run" data-i18n="ab.run">Run agent step</button>
+    </div>
+    <p data-i18n="ab.t1">Insurance Claims Triage: auto-settle low-value clear claims; escalate high-value or low-confidence claims.</p>
+    <p data-i18n="ab.t2">AML / KYC Alert Investigation: the agent gathers an evidence summary; DMN checks risk score and PEP/sanctions flags; SAR review goes to a compliance officer.</p>
+    <p data-i18n="ab.t3">Commercial Credit Underwriting: the agent extracts financial ratios; DMN evaluates policy limits and debt-service coverage; exceptions go to the credit committee.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="ab.byo.h">Optional BYO endpoint (memory only)</h2>
+    <p data-i18n="ab.byo.p">Leave this off to stay fully offline. The key is held in memory for this page only.</p>
+    <label><input id="ab-byo" type="checkbox"> <span data-i18n="ab.byo.on">Use OpenAI-compatible /v1/chat/completions</span></label>
+    <div class="lab-actions">
+      <label>URL <input id="ab-url" placeholder="https://example.invalid/v1/chat/completions"></label>
+      <label><span data-i18n="ab.model">Model</span> <input id="ab-model" value="teaching-model"></label>
+      <label><span data-i18n="ab.key">API key</span> <input id="ab-key" type="password" autocomplete="off"></label>
+      <label><span data-i18n="ab.tokens">Token cap</span> <input id="ab-tokens" type="number" value="1200"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="ab.pipe.h">Pipeline and DMN guardrail</h2>
+    <textarea id="ab-pipe" class="pe-json" rows="7"></textarea>
+    <pre class="lab-pre" id="ab-gate"></pre>
+    <h3 data-i18n="ab.audit.h">Immutable agent audit</h3>
+    <pre class="lab-pre" id="ab-audit"></pre>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="ab.hitl.h">Human-in-the-loop inbox</h2>
+    <div id="ab-inbox"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="ab.mon.h">Monitor: edit and resubmit</h2>
+    <p data-i18n="ab.mon.p">Inspect the audit trace, edit the guardrail or payload, then resubmit from the failed or escalated step.</p>
+    <textarea id="ab-gate-edit" class="pe-json" rows="7"></textarea>
+    <button class="btn" type="button" id="ab-resubmit" data-i18n="ab.resubmit">Resubmit</button>
+  </section>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.2.0" id="version">v4.2.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/agent-bpm.js"></script>
+<script>I18N.page();</script>
+<script src="js/task-engine/engine.js"></script>
+<script src="js/task-engine/data.js"></script>
+<script type="module" src="js/agent-bpm/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

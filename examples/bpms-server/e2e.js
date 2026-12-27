@@ -131,6 +131,19 @@ async function main() {
     });
     assert(dup.json.duplicate, "idempotent replay");
 
+    const metrics = await request(srv.port, "GET", "/metrics");
+    assert(metrics.status === 200, "metrics status");
+    assert(metrics.text.indexOf("bpms_instances_started_total") >= 0, "prometheus started counter");
+    assert(metrics.text.indexOf("bpms_instances_completed_total") >= 0, "prometheus completed counter");
+    assert(metrics.text.indexOf("bpms_step_duration_ms_bucket") >= 0, "prometheus histogram");
+    assert(metrics.text.indexOf("bpms_dlq_depth") >= 0, "prometheus dlq");
+    assert(metrics.text.indexOf("bpms_active_instances") >= 0, "prometheus active");
+
+    const otlp = await request(srv.port, "GET", "/telemetry/otlp?instanceId=" + instId);
+    assert(otlp.status === 200 && otlp.json.resourceSpans, "otlp resourceSpans");
+    const spans = otlp.json.resourceSpans[0].scopeSpans[0].spans;
+    assert(spans.length > 0 && spans[0].traceId && spans[0].spanId, "otlp spans");
+
     srv.child.kill("SIGTERM");
     await new Promise((r) => setTimeout(r, 200));
     srv = await startServer(dataDir);

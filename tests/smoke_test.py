@@ -63,7 +63,7 @@ async def main():
             if not await page.is_visible(f"#{s}") or len(await page.inner_text(f"#{s}")) < 200:
                 failures.append(f"section {s} empty or hidden")
         # Knowledge base (issues #7, #8): IBM branding, counter, family, cited topics
-        if "v4.1.0" not in await page.inner_text("#version"):
+        if "v4.2.0" not in await page.inner_text("#version"):
             failures.append("footer should show the release version")
         if not (await page.title()).startswith("IBM webMethods"):
             failures.append("title should lead with IBM webMethods")
@@ -911,7 +911,7 @@ async def main():
         first = await home.evaluate("document.querySelector('#start .card').id")
         if first != "path-card":
             failures.append("start page should open on the role picker")
-        for href in ["read.html", "play.html", "sandbox.html", "tasks.html", "engine.html", "run.html", "upgrade.html", "assessor.html", "scenarios.html", "chaos.html", "kit.html", "brief.html", "optimization.html", "#lab", "#crash"]:
+        for href in ["read.html", "play.html", "sandbox.html", "tasks.html", "engine.html", "agent-bpm.html", "ops-lab.html", "run.html", "upgrade.html", "assessor.html", "scenarios.html", "chaos.html", "kit.html", "brief.html", "optimization.html", "#lab", "#crash"]:
             if await home.locator(f"#entry-branches a[href='{href}']").count() != 1:
                 failures.append(f"entry branches missing {href}")
         if await home.locator("#entry-branches .tier").count() != 4:
@@ -1082,17 +1082,25 @@ async def main():
                 "tests/task_engine.test.mjs", "tests/chaos_lab.test.mjs", "tests/assessor.test.mjs", "tests/labs_play.py",
                 "tests/process_engine.test.mjs", "tests/process_engine_phase2.test.mjs", "tests/process_engine_phase3.test.mjs", "tests/engine_play.py",
                 "docs/PRD-v4.0.0.md", "docs/PRD-v4.0.0.zh.md", "docs/RELEASE-NOTES-v4.0.0.md", "docs/RELEASE-NOTES-v4.0.0.zh.md",
-                "docs/RELEASE-NOTES-v4.1.0.md", "docs/RELEASE-NOTES-v4.1.0.zh.md", ".github/workflows/release.yml"]:
+                "docs/RELEASE-NOTES-v4.1.0.md", "docs/RELEASE-NOTES-v4.1.0.zh.md",
+                "agent-bpm.html", "ops-lab.html", "js/zh/agent-bpm.js", "js/zh/ops-lab.js",
+                "js/process-engine/modeler.js", "js/process-engine/replay.js", "js/process-engine/share.js",
+                "js/process-engine/agent-step.js", "js/process-engine/ops.js",
+                "tests/modeler_replay.test.mjs", "tests/agent_step.test.mjs", "tests/ops_lab.test.mjs", "tests/v42_play.py",
+                "docs/PRD-v4.2.0.md", "docs/PRD-v4.2.0.zh.md", "docs/RELEASE-NOTES-v4.2.0.md", "docs/RELEASE-NOTES-v4.2.0.zh.md",
+                "examples/bpms-server/observability/docker-compose.yml", ".github/workflows/release.yml"]:
         if not os.path.exists(rel):
             failures.append("missing " + rel)
     sw = open("sw.js", encoding="utf-8").read()
-    if ("wm-academy-v4.1.0" not in sw or "sandbox.html" not in sw or "js/sandbox/engine.js" not in sw or "run.html" not in sw or "upgrade.html" not in sw
+    if ("wm-academy-v4.2.0" not in sw or "sandbox.html" not in sw or "js/sandbox/engine.js" not in sw or "run.html" not in sw or "upgrade.html" not in sw
             or "scenarios.html" not in sw or "js/scenarios-data.js" not in sw
             or "js/ibm-sources.js" not in sw or "js/verified.js" not in sw
             or "tasks.html" not in sw or "chaos.html" not in sw or "assessor.html" not in sw
             or "engine.html" not in sw or "js/process-engine/engine.js" not in sw
-            or "js/task-engine/engine.js" not in sw):
-        failures.append("service worker cache should be v4.1.0 and include sandbox + scenarios + upgrade + run + task engine + chaos + assessor + process engine")
+            or "js/task-engine/engine.js" not in sw
+            or "agent-bpm.html" not in sw or "ops-lab.html" not in sw
+            or "js/process-engine/modeler.js" not in sw or "js/process-engine/agent-step.js" not in sw):
+        failures.append("service worker cache should be v4.2.0 and include sandbox + scenarios + upgrade + run + task engine + chaos + assessor + process engine + agent lab + ops lab")
     link_re = re.compile(r'\]\(([^)]+)\)')
     for rel in ["README.md", "README.zh-CN.md", "docs/FEATURES.md", "docs/CONTRIBUTING.md", "docs/SOURCES.md",
                 "docs/FEATURES.zh-CN.md", "docs/CONTRIBUTING.zh-CN.md", "docs/SOURCES.zh-CN.md",

@@ -5,18 +5,18 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag, e.g. v4.1.0"
+        description: "Release tag, e.g. v4.2.0"
         required: true
         type: string
       title:
-        description: "Release title, e.g. v4.1.0: Isomorphic Process Engine, Mini Task Engine, Chaos Lab & Migration Assessor"
+        description: "Release title, e.g. v4.2.0: Still Waters, Living Currents"
         required: true
         type: string
       notes_file:
         description: "Path to the release notes file"
         required: false
         type: string
-        default: docs/RELEASE-NOTES-v4.1.0.md
+        default: docs/RELEASE-NOTES-v4.2.0.md
       prerelease:
         description: "Mark this GitHub Release as a prerelease"
         required: false

@@ -30,7 +30,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check JavaScript syntax
         run: |
-          for f in js/*.js js/zh/*.js js/sandbox/*.js js/task-engine/*.js js/chaos/*.js js/assessor/*.js js/process-engine/*.js sw.js; do node --check "$f"; done
+          for f in js/*.js js/zh/*.js js/sandbox/*.js js/task-engine/*.js js/chaos/*.js js/assessor/*.js js/process-engine/*.js js/agent-bpm/*.js js/ops-lab/*.js sw.js; do node --check "$f"; done
       - name: Check bilingual knowledge base
         run: node tests/check_bilingual_kb.mjs
       - name: Run Java helper tests
@@ -75,3 +75,11 @@ jobs:
         run: node examples/bpms-server/e2e.js
       - name: Play the Process Engine studio (desktop and phone, English and Chinese)
         run: python tests/engine_play.py
+      - name: Test the visual modeler and time-travel replay
+        run: node tests/modeler_replay.test.mjs
+      - name: Test the Agent × BPMS guardrail adapter
+        run: node tests/agent_step.test.mjs
+      - name: Test the Day-2 operations lab
+        run: node tests/ops_lab.test.mjs
+      - name: Play modeler, agent lab and ops lab (desktop and phone, English and Chinese)
+        run: python tests/v42_play.py

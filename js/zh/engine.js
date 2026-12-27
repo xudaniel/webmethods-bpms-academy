@@ -1,17 +1,22 @@
 window.ZH = window.ZH || {};
 ZH.title = "Process Engine 工作室 — IBM webMethods BPMS 学院";
-ZH.description = "同构教学 Process Engine：同一套令牌内核可在浏览器运行，也可连接本地 Node 服务器。作者 Daniel Yuanpeng Xu。不是 IBM 软件。";
+ZH.description = "同构教学 Process Engine：可视化 BPMN 建模、时间旅行回放、令牌与 Monitor。作者 Daniel Yuanpeng Xu。不是 IBM 软件。";
 ZH.page = Object.assign(ZH.page || {}, {
   "pe.h1": "Process Engine 工作室",
   "pe.lead": "部署模型、看着令牌移动、完成人工任务、关联消息，再到 Monitor 里重新提交。这是教学模拟，不是 IBM 软件。",
   "pe.back": "← 返回课程",
   "pe.tasks": "Task Engine",
   "pe.sandbox": "BPM 沙盒",
+  "pe.agent": "智能体实验室",
+  "pe.ops": "运维实验室",
   "pe.bar.aria": "Process Engine 控制栏",
   "pe.mode": "运行时",
   "pe.mode.local": "本地浏览器引擎（IndexedDB/内存）",
   "pe.mode.remote": "连接后端服务器（http://localhost:8790）",
   "pe.notice": "<strong>这是教学模拟，不是 IBM 软件。</strong>同一套客户端 API 可连接浏览器内引擎，或连接 8790 端口上的 <code>examples/bpms-server</code>。人工任务走 Mini Task Engine。",
+  "pe.tab.run": "运行",
+  "pe.tab.modeler": "建模器",
+  "pe.tab.monitor": "Monitor",
   "pe.def.h": "流程定义与 BPMN 2.0",
   "pe.template": "模板",
   "pe.load": "加载模板",
@@ -36,11 +41,28 @@ ZH.page = Object.assign(ZH.page || {}, {
   "pe.dlq.h": "死信队列",
   "pe.dlq.replay": "重放第一条死信",
   "pe.inbox.h": "人工任务收件箱",
+  "pe.mod.h": "可视化 BPMN 2.0 建模器",
+  "pe.mod.p": "添加节点、拖动位置、连接顺序流，再把模型部署进实时内核。这是教学模拟，不是 IBM 软件。",
+  "pe.connect": "连接所选节点",
+  "pe.deployrun": "部署并运行",
+  "pe.share": "复制分享链接",
+  "pe.xml.export": "导出 XML",
+  "pe.xml.import": "导入 XML",
+  "pe.inspect.h": "属性检查器",
+  "pe.issues.h": "结构校验",
   "pe.mon.h": "Monitor：暂停、恢复、重新提交",
   "pe.suspend": "暂停",
   "pe.resume": "恢复",
   "pe.cancel": "取消",
   "pe.stepid": "步骤",
   "pe.resubmit": "从该步骤重新提交",
-  "pe.audit.h": "审计轨迹"
+  "pe.audit.h": "审计轨迹",
+  "pe.tt.h": "时间旅行事件回放",
+  "pe.tt.p": "按内核有序事件日志重建实例状态。引用：diagnose.05、diagnose.06、repair.06。",
+  "pe.tt.play": "播放",
+  "pe.tt.pause": "暂停",
+  "pe.tt.back": "后退一步",
+  "pe.tt.fwd": "前进一步",
+  "pe.tt.diff": "管道差异",
+  "pe.tt.pipe": "当前帧的管道"
 });

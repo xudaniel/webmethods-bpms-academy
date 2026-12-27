@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>Day-2 Operations Lab — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="Teaching lab for process-model versions, in-flight migration, load, Storage Cleaner and OpenTelemetry export. By Daniel Yuanpeng Xu. Not IBM software.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/labs.css">
+</head>
+<body class="run-page labs-page ops-page">
+<header>
+  <h1 data-i18n="op.h1">Day-2 Operations Lab</h1>
+  <p data-i18n="op.lead">Keep v1 instances running, deploy v2, migrate only when the mapping is safe, then watch load, latency and Storage Cleaner reclaim.</p>
+  <p><a href="index.html" style="color:#fff" data-i18n="op.back">← Back to the course</a> · <a href="engine.html" style="color:#fff" data-i18n="op.engine">Process Engine studio</a> · <a href="agent-bpm.html" style="color:#fff" data-i18n="op.agent">Agent lab</a></p>
+</header>
+<main>
+  <p class="callout" data-i18n="op.notice"><strong>A teaching simulation, not IBM software.</strong> Coexistence follows the documented idea that a running instance stays on the version it started with. Updating a running instance is a separate, cited action (diagnose.03, diagnose.04). Storage Cleaner facts: engine-ops.01, engine-ops.03. Quality of service: engine.01, engine.07.</p>
+  <div id="op-toast" class="lab-toast" hidden role="status"></div>
+
+  <section class="card">
+    <h2 data-i18n="op.ver.h">Multi-version coexistence and migration</h2>
+    <div class="lab-actions">
+      <button class="btn" type="button" id="op-deploy-v1" data-i18n="op.v1">Deploy v1</button>
+      <label>N <input id="op-n" type="number" value="3" min="1" max="8"></label>
+      <button class="btn secondary" type="button" id="op-spawn" data-i18n="op.spawn">Spawn in-flight instances</button>
+      <button class="btn" type="button" id="op-deploy-v2" data-i18n="op.v2">Deploy v2</button>
+    </div>
+    <p id="op-new" class="lab-empty" data-i18n="op.nonew">No v2 instance yet.</p>
+    <table class="lab-table"><thead><tr><th>ID</th><th>Version</th><th>Status</th><th>Tokens</th></tr></thead><tbody id="op-list"></tbody></table>
+    <h3 data-i18n="op.map.h">Step mapping v1 → v2</h3>
+    <textarea id="op-map" class="pe-json" rows="8"></textarea>
+    <div class="lab-actions">
+      <button class="btn secondary" type="button" id="op-dry" data-i18n="op.dry">Dry-run preview</button>
+      <button class="btn secondary" type="button" id="op-unsafe" data-i18n="op.unsafe">Drop wait-state mapping</button>
+      <button class="btn" type="button" id="op-migrate" data-i18n="op.mig">Safe batch migration</button>
+    </div>
+    <pre class="lab-pre" id="op-preview"></pre>
+    <h3 data-i18n="op.audit.h">Migration audit log</h3>
+    <pre class="lab-pre" id="op-mig-audit"></pre>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="op.load.h">Load generator and Storage Cleaner</h2>
+    <div class="lab-actions">
+      <label><span data-i18n="op.conc">Concurrency</span> <input id="op-conc" type="number" value="4"></label>
+      <label><span data-i18n="op.fault">Fault rate</span> <input id="op-fault" type="number" value="0.1" step="0.05" min="0" max="1"></label>
+      <label><span data-i18n="op.qos">QoS</span>
+        <select id="op-qos">
+          <option value="persisted" data-i18n="op.qos.p">Persisted / Audit Logged</option>
+          <option value="volatile" data-i18n="op.qos.v">Volatile</option>
+        </select>
+      </label>
+      <label><span data-i18n="op.retain">Retention rows</span> <input id="op-retain" type="number" value="40"></label>
+      <label><span data-i18n="op.clean">Cleaner batch</span> <input id="op-clean" type="number" value="12"></label>
+      <button class="btn" type="button" id="op-load" data-i18n="op.tick">Run load tick</button>
+    </div>
+    <div class="lab-metrics">
+      <div><strong data-i18n="op.ch.tp">Throughput</strong><div id="op-chart-tp"></div></div>
+      <div><strong>P95</strong><div id="op-chart-p95"></div></div>
+      <div><strong data-i18n="op.ch.q">Queue depth</strong><div id="op-chart-q"></div></div>
+      <div><strong>DLQ</strong><div id="op-chart-dlq"></div></div>
+      <div><strong data-i18n="op.ch.a">Audit rows vs cleaner</strong><div id="op-chart-audit"></div></div>
+    </div>
+    <pre class="lab-pre" id="op-metrics"></pre>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="op.obs.h">Prometheus and OpenTelemetry</h2>
+    <p data-i18n="op.obs.p">Start <code>examples/bpms-server</code> and scrape <code>GET /metrics</code>. Download an OTLP JSON trace for a recent instance. Compose files live in <code>examples/bpms-server/observability/</code>.</p>
+    <button class="btn" type="button" id="op-otlp" data-i18n="op.otlp">Download OTLP JSON</button>
+  </section>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.2.0" id="version">v4.2.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/ops-lab.js"></script>
+<script>I18N.page();</script>
+<script src="js/task-engine/engine.js"></script>
+<script src="js/task-engine/data.js"></script>
+<script type="module" src="js/ops-lab/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

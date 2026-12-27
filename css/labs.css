@@ -41,7 +41,13 @@
 .engine-page .pe-node.hold rect { fill: #fcf4d6; stroke: #b28600; }
 .engine-page .pe-node.ok rect { fill: #defbe6; stroke: #24a148; }
 .engine-page .pe-node.bad rect { fill: #fff1f1; stroke: #da1e28; }
-.engine-page .pe-json { width: 100%; box-sizing: border-box; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .82rem; padding: .5rem; border: 1px solid var(--border); border-radius: 8px; }
+.engine-page .pe-json, .agent-page .pe-json, .ops-page .pe-json { width: 100%; box-sizing: border-box; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .82rem; padding: .5rem; border: 1px solid var(--border); border-radius: 8px; }
+.engine-page .pe-canvas { min-height: 280px; touch-action: none; }
+.engine-page .pe-node.sel rect { stroke: #0f62fe; stroke-width: 2; }
+.engine-page .pe-flow.sel { stroke: #0f62fe; stroke-width: 2; }
+.engine-page .pe-inspect label, .agent-page label, .ops-page label { display: block; margin: .35rem 0; }
+.engine-page .pe-inspect input { width: 100%; }
+.ops-page .lab-metrics > div { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: .4rem; }
 .engine-page select, .engine-page input, .engine-page textarea { max-width: 100%; }
 .engine-page .lab-bar select { max-width: min(100%, 16rem); width: min(100%, 16rem); }
 .engine-page .lab-bar label { max-width: 100%; }

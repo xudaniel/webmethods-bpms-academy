@@ -12,13 +12,19 @@ export function createKernel(runtime) {
   const { store, clock, transport, services, tasks } = runtime;
 
   async function audit(instanceId, tokenId, nodeId, op, detail) {
+    let pipeline = null;
+    if (instanceId) {
+      const inst = await store.getInstance(instanceId);
+      if (inst) pipeline = clone(inst.pipeline || {});
+    }
     const entry = {
       at: clock.now(),
       instanceId,
       tokenId: tokenId || null,
       nodeId: nodeId || null,
       op,
-      detail: detail == null ? null : clone(detail)
+      detail: detail == null ? null : clone(detail),
+      pipeline
     };
     await store.appendAudit(entry);
     if (transport) await transport.publish({ type: "audit", ...entry });

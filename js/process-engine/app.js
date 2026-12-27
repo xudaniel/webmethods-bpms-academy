@@ -2,6 +2,7 @@
 import { createBrowserEngine } from "./browser-runtime.js";
 import { createLocalClient, createRemoteClient } from "./client.js";
 import { templates } from "./templates.js";
+import { createStudioUi } from "./studio-ui.js";
 
 const L = window.L || ((en) => en);
 const $ = (id) => document.getElementById(id);
@@ -17,6 +18,7 @@ let client = null;
 let currentDef = templates[0];
 let currentInst = null;
 let snapshot = null;
+let studio = null;
 
 function labelOf(node) {
   if (!node) return "";
@@ -71,6 +73,7 @@ async function refresh() {
   }
   $("pe-clock").textContent = engine && engine.clock ? new Date(engine.clock.now()).toISOString().replace(".000Z", "Z") : new Date().toISOString();
   $("pe-ir").textContent = JSON.stringify(currentDef, null, 2);
+  if (studio) studio.syncFromDefinition(currentDef);
   if (currentInst) {
     const got = await client.getInstance(currentInst.id);
     snapshot = got.snapshot;
@@ -206,5 +209,13 @@ $("pe-resubmit").addEventListener("click", async () => {
   await refresh();
 });
 
+studio = createStudioUi({
+  toast,
+  refresh,
+  client: () => client,
+  instance: () => currentInst,
+  setDefinition: (d) => { currentDef = d; },
+  setInstance: (i) => { currentInst = i; }
+});
 connect("local").catch((e) => toast(e.message, true));
-window.PE_APP = { refresh, client: () => client };
+window.PE_APP = { refresh, client: () => client, studio: () => studio };
