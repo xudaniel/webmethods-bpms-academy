@@ -5,6 +5,24 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.2.0] — 2026-12-27
+
+Still Waters, Living Currents（静水深流）. A visual BPMN 2.0 modeler and time-travel replay on the Process Engine studio, an Agent × BPMS guardrails lab for banking and insurance teaching cases, and a Day-2 operations lab with version coexistence, load charts, Prometheus metrics and OTLP JSON. **Author: Daniel Yuanpeng Xu.**
+
+### Added
+- 🎨 **Visual BPMN 2.0 modeler** on `engine.html`: palette, drag, connect, inspector, structural validation, BPMN XML import/export, Deploy & Run, and a shareable `#model=` link.
+- ⏪ **Time-travel event replay** in Monitor: Play / Pause / Step Back / Step Forward / slider, token highlighting and Pipeline Diff, rebuilt from the kernel audit log.
+- 🛡️ **Agent × BPMS guardrails lab** (`agent-bpm.html`): offline teaching agent, optional in-memory BYO endpoint, DMN gate, Mini Task Engine human review, three regulated templates (claims, AML/KYC, credit).
+- 📈 **Day-2 operations lab** (`ops-lab.html`): v1/v2 coexistence, safe migration with dry-run, load generator, Storage Cleaner simulator, SVG charts, OTLP download.
+- 📡 **`examples/bpms-server`**: `GET /metrics` (Prometheus) and `GET /telemetry/otlp` (OTLP JSON), plus `observability/` compose files.
+- 📄 Bilingual PRD and release notes: `docs/PRD-v4.2.0.md`, `docs/PRD-v4.2.0.zh.md`, `docs/RELEASE-NOTES-v4.2.0.md`, `docs/RELEASE-NOTES-v4.2.0.zh.md`.
+
+### Changed
+- Version strings that name the current release (footer, service-worker cache, `CITATION.cff`, badges) are **v4.2.0**. The service worker caches `agent-bpm.html`, `ops-lab.html` and the new Process Engine modules.
+
+### Notes
+- Teaching simulations on `engine.html`, `agent-bpm.html` and `ops-lab.html` are not IBM software. Compare: [v4.1.0...v4.2.0](https://github.com/xudaniel/webmethods-bpms-academy/compare/v4.1.0...v4.2.0).
+
 ## [4.1.0] — 2026-12-27
 
 Isomorphic Process Engine studio, Mini Task Engine and Approval Inbox, Chaos Lab, 10.15 → 12.1 Migration Assessor, practical Java topics, a JavaScript Process Engine example, five more Basics 101 lessons, four official-IBM-sources-only knowledge topics, and fuller Canada/US disclaimer terms. Since the last published GitHub Release (`v3.4.0`) this also includes the BPM Sandbox (`v4.0.0`) and Report-a-fact (`v3.5.0`). **Author: Daniel Yuanpeng Xu.**
@@ -449,6 +467,7 @@ See the [product requirements](docs/PRD.md).
 ## [0.1.0] — 2026-11-14
 - Initial interactive course: architecture, lifecycle, BPMN, patterns, cases, simulator, Agent Scan Lab, market, glossary and quiz (PR #1).
 
+[4.2.0]: https://github.com/Xudaniel/webmethods-bpms-academy/compare/v4.1.0...v4.2.0
 [4.1.0]: https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.1.0
 [2.1.0]: https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v2.1.0
 [2.0.0]: https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v2.0.0

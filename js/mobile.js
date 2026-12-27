@@ -9,6 +9,8 @@ window.PHONE = {
   branches: [
     ["sandbox.html", "BPM Sandbox", "Use Designer, My Inbox, Monitor and Rules"],
     ["engine.html", "Process Engine studio", "Tokens, BPMN, Monitor, local or server"],
+    ["agent-bpm.html", "Agent guardrails lab", "DMN gate, human review, audit"],
+    ["ops-lab.html", "Day-2 operations lab", "Versions, load, metrics, OTLP"],
     ["tasks.html", "Task Engine inbox", "Claim, delegate, complete, escalate"],
     ["run.html", "Run it for real", "A real Process Engine, after the lab"],
     ["scenarios.html", "Solve real problems", "Upgrade, without MWS, stuck instances, performance"],

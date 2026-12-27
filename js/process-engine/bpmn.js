@@ -231,3 +231,5 @@ export function exportBpmn(definition) {
 export function roundTrip(definition) {
   return parseBpmn(exportBpmn(definition));
 }
+
+export { parseBpmn as importBpmnXml, exportBpmn as exportBpmnXml };

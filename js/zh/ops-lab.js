@@ -1,0 +1,36 @@
+window.ZH = window.ZH || {};
+ZH.title = "Day-2 运维实验室 — IBM webMethods BPMS 学院";
+ZH.description = "教学实验室：流程模型版本、在途迁移、负载、Storage Cleaner 和 OpenTelemetry 导出。作者 Daniel Yuanpeng Xu。不是 IBM 软件。";
+ZH.page = Object.assign(ZH.page || {}, {
+  "op.h1": "Day-2 运维实验室",
+  "op.lead": "让 v1 实例继续跑，部署 v2，只在映射安全时迁移，再观察负载、延迟和 Storage Cleaner 回收。",
+  "op.back": "← 返回课程",
+  "op.engine": "Process Engine 工作室",
+  "op.agent": "智能体实验室",
+  "op.notice": "<strong>这是教学模拟，不是 IBM 软件。</strong>共存遵循已记录的观念：运行中的实例留在它启动时的版本上。更新运行中的实例是另一项有出处的操作（diagnose.03、diagnose.04）。Storage Cleaner 事实：engine-ops.01、engine-ops.03。服务质量：engine.01、engine.07。",
+  "op.ver.h": "多版本共存与迁移",
+  "op.v1": "部署 v1",
+  "op.spawn": "生成在途实例",
+  "op.v2": "部署 v2",
+  "op.nonew": "还没有 v2 实例。",
+  "op.map.h": "步骤映射 v1 → v2",
+  "op.dry": "预演",
+  "op.unsafe": "去掉等待步骤映射",
+  "op.mig": "安全批量迁移",
+  "op.audit.h": "迁移审计日志",
+  "op.load.h": "负载发生器与 Storage Cleaner",
+  "op.conc": "并发",
+  "op.fault": "故障率",
+  "op.qos": "服务质量",
+  "op.qos.p": "持久化 / 审计记录",
+  "op.qos.v": "易失",
+  "op.retain": "保留行数",
+  "op.clean": "清理批次",
+  "op.tick": "跑一轮负载",
+  "op.ch.tp": "吞吐",
+  "op.ch.q": "队列深度",
+  "op.ch.a": "审计行与清理",
+  "op.obs.h": "Prometheus 与 OpenTelemetry",
+  "op.obs.p": "启动 <code>examples/bpms-server</code> 并抓取 <code>GET /metrics</code>。下载最近一个实例的 OTLP JSON 轨迹。Compose 文件在 <code>examples/bpms-server/observability/</code>。",
+  "op.otlp": "下载 OTLP JSON"
+});

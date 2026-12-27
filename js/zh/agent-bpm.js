@@ -1,0 +1,35 @@
+window.ZH = window.ZH || {};
+ZH.title = "AI 智能体 × BPMS 护栏实验室 — IBM webMethods BPMS 学院";
+ZH.description = "教学实验室：在 DMN 护栏和人工复核任务之后编排 AI 智能体。作者 Daniel Yuanpeng Xu。不是 IBM 软件。";
+ZH.page = Object.assign(ZH.page || {}, {
+  "ab.h1": "AI 智能体 × BPMS 护栏实验室",
+  "ab.lead": "运行确定性教学智能体，把它的 JSON 交给 DMN 闸门，并把例外升级到人工任务。",
+  "ab.back": "← 返回课程",
+  "ab.engine": "Process Engine 工作室",
+  "ab.ops": "运维实验室",
+  "ab.notice": "<strong>这是教学模拟，不是 IBM 软件。</strong>默认智能体是离线模拟器。可选的 OpenAI 兼容接口只留在内存里，不会写入 localStorage。事实：engine.01、diagnose.01、repair.06。",
+  "ab.pick.h": "选择一个受监管模板",
+  "ab.template": "模板",
+  "ab.scenario": "边缘情况",
+  "ab.sc.ok": "顺利路径",
+  "ab.sc.low": "置信度低",
+  "ab.sc.pol": "违反策略",
+  "ab.sc.tool": "幻觉工具调用",
+  "ab.sc.to": "超时",
+  "ab.run": "运行智能体步骤",
+  "ab.t1": "保险理赔分流：低金额且清楚的理赔自动结案；高金额或低置信度的理赔升级。",
+  "ab.t2": "反洗钱 / KYC 警报调查：智能体汇总证据；DMN 检查风险分和 PEP/制裁标记；可疑交易报告复核交给合规官。",
+  "ab.t3": "对公信贷审批：智能体提取财务比率；DMN 评估政策限额和偿债覆盖率；例外交给信贷委员会。",
+  "ab.byo.h": "可选自带接口（仅内存）",
+  "ab.byo.p": "关闭此项即可完全离线。密钥只保存在本页内存中。",
+  "ab.byo.on": "使用 OpenAI 兼容的 /v1/chat/completions",
+  "ab.model": "模型",
+  "ab.key": "API 密钥",
+  "ab.tokens": "令牌上限",
+  "ab.pipe.h": "管道与 DMN 护栏",
+  "ab.audit.h": "不可变的智能体审计",
+  "ab.hitl.h": "人工介入收件箱",
+  "ab.mon.h": "Monitor：修改并重新提交",
+  "ab.mon.p": "查看审计轨迹，修改护栏或载荷，再从失败或升级的步骤重新提交。",
+  "ab.resubmit": "重新提交"
+});

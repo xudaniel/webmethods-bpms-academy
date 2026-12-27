@@ -26,4 +26,8 @@ State is stored with Node `node:sqlite` when the runtime provides it, otherwise 
 | `POST /api/messages` | Correlate a message (`correlationKey`, `idempotencyKey`) |
 | `GET /api/messages/dlq` | Inspect the dead-letter queue |
 | `GET /api/events` | Server-Sent Events |
+| `GET /metrics` | Prometheus text exposition |
+| `GET /telemetry/otlp` | OpenTelemetry OTLP JSON traces |
 | `/rest/pub/opentask` | Task Engine REST, same shape as `examples/task-engine-server` |
+
+Optional Prometheus and Grafana files: [`observability/`](observability/README.md).

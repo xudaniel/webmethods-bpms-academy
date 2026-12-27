@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.1.0"><img alt="Release v4.1.0" src="https://img.shields.io/badge/release-v4.1.0-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.2.0"><img alt="Release v4.2.0" src="https://img.shields.io/badge/release-v4.2.0-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -13,7 +13,7 @@
 
 ### [▶ Open the course and pick your role](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 
-**New in v4.1.0:** the [Process Engine studio](https://xudaniel.github.io/webmethods-bpms-academy/engine.html), [Task Engine inbox](https://xudaniel.github.io/webmethods-bpms-academy/tasks.html), [Chaos Lab](https://xudaniel.github.io/webmethods-bpms-academy/chaos.html) and [Migration assessor](https://xudaniel.github.io/webmethods-bpms-academy/assessor.html) · [release notes](docs/RELEASE-NOTES-v4.1.0.md) · [v4.0.0 notes](docs/RELEASE-NOTES-v4.0.0.md) · [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
+**New in v4.2.0:** Still Waters, Living Currents — the [Process Engine studio](https://xudaniel.github.io/webmethods-bpms-academy/engine.html) modeler and time-travel replay, the [Agent guardrails lab](https://xudaniel.github.io/webmethods-bpms-academy/agent-bpm.html) and the [Day-2 operations lab](https://xudaniel.github.io/webmethods-bpms-academy/ops-lab.html) · [release notes](docs/RELEASE-NOTES-v4.2.0.md) · [v4.1.0 notes](docs/RELEASE-NOTES-v4.1.0.md) · [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 
 <p>
   <img src="assets/screenshots/role-picker.png" width="31%" alt="Who are you? Pick a role and get a personal path">
@@ -30,8 +30,8 @@
 | # | Product | You get | You need |
 | --- | --- | --- | --- |
 | 1 | **Browser course** | Role path, cited knowledge base, [10-minute course](https://xudaniel.github.io/webmethods-bpms-academy/#crash), [reading version](https://xudaniel.github.io/webmethods-bpms-academy/read.html) | A browser |
-| 2 | **Sandbox, quest and lab** | [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html) (Designer, My Inbox, Monitor, Rules and a server you can break; eight missions), [Task Engine inbox](https://xudaniel.github.io/webmethods-bpms-academy/tasks.html), [Process Engine studio](https://xudaniel.github.io/webmethods-bpms-academy/engine.html), [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html), [30-minute lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab) | A browser (no engine) |
-| 3 | **Solve real problems** | [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html) (10.15 → 12.1, official IBM pages only, with a readiness report to print or email) · [Migration assessor](https://xudaniel.github.io/webmethods-bpms-academy/assessor.html) · [Scenarios](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html) · [Chaos Lab](https://xudaniel.github.io/webmethods-bpms-academy/chaos.html) | A browser, and the facts of your own system |
+| 2 | **Sandbox, quest and lab** | [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html) (Designer, My Inbox, Monitor, Rules and a server you can break; eight missions), [Task Engine inbox](https://xudaniel.github.io/webmethods-bpms-academy/tasks.html), [Process Engine studio](https://xudaniel.github.io/webmethods-bpms-academy/engine.html), [Agent guardrails lab](https://xudaniel.github.io/webmethods-bpms-academy/agent-bpm.html), [BPMS Quest](https://xudaniel.github.io/webmethods-bpms-academy/play.html), [30-minute lab](https://xudaniel.github.io/webmethods-bpms-academy/#lab) | A browser (no engine) |
+| 3 | **Solve real problems** | [Upgrade planner](https://xudaniel.github.io/webmethods-bpms-academy/upgrade.html) (10.15 → 12.1, official IBM pages only, with a readiness report to print or email) · [Migration assessor](https://xudaniel.github.io/webmethods-bpms-academy/assessor.html) · [Scenarios](https://xudaniel.github.io/webmethods-bpms-academy/scenarios.html) · [Chaos Lab](https://xudaniel.github.io/webmethods-bpms-academy/chaos.html) · [Day-2 operations lab](https://xudaniel.github.io/webmethods-bpms-academy/ops-lab.html) | A browser, and the facts of your own system |
 | 4 | **Run it for real** | [BPM 12.1 Process Engine track](https://xudaniel.github.io/webmethods-bpms-academy/run.html) · [files](examples/run-for-real/README.md) | IBM entitlement, license, Docker |
 
 Also: [classroom kit](https://xudaniel.github.io/webmethods-bpms-academy/kit.html) · [executive briefs](https://xudaniel.github.io/webmethods-bpms-academy/brief.html) · [optimization primer](https://xudaniel.github.io/webmethods-bpms-academy/optimization.html)

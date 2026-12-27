@@ -1,0 +1,28 @@
+{
+  "title": "Academy BPMS teaching metrics",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Instances started",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "expr": "bpms_instances_started_total", "legendFormat": "started" }]
+    },
+    {
+      "type": "timeseries",
+      "title": "Active instances and DLQ",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "bpms_active_instances", "legendFormat": "active" },
+        { "expr": "bpms_dlq_depth", "legendFormat": "dlq" }
+      ]
+    },
+    {
+      "type": "heatmap",
+      "title": "Step duration",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 8 },
+      "targets": [{ "expr": "bpms_step_duration_ms_bucket", "legendFormat": "{{le}}" }]
+    }
+  ]
+}

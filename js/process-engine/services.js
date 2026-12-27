@@ -1,5 +1,6 @@
 // ServiceRegistry: mock JS handlers in the browser, HTTP/REST and local JS on Node.
 import { clone } from "./util.js";
+import { runAgentStep } from "./agent-step.js";
 
 export class ServiceRegistry {
   constructor() {
@@ -44,7 +45,19 @@ export function defaultBrowserServices() {
     echo: async (input) => clone(input),
     creditCheck: async (input) => ({ creditOk: Number(input.amount || 0) < 20000, score: 720 }),
     increment: async (input) => ({ n: Number(input.n || 0) + 1 }),
-    pickItem: async (input) => ({ picked: input.item || input, ok: true })
+    pickItem: async (input) => ({ picked: input.item || input, ok: true }),
+    recordDecision: async (input) => ({ recorded: true, gate: input.gate || "approve" }),
+    runAgent: async (input, ctx) => {
+      const kind = (ctx && ctx.node && ctx.node.agentKind) || input.kind || "claims";
+      const result = await runAgentStep({
+        kind,
+        input,
+        scenario: input.agentScenario || "ok",
+        endpoint: input.agentEndpoint || null
+      });
+      if (!result.ok) throw Object.assign(new Error(result.error || "agent failed"), { code: result.code || "AGENT" });
+      return { agent: result.output, agentAudit: result.audit, confidence: result.output.confidence };
+    }
   });
 }
 

@@ -5,6 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createNodeEngine } from "../../js/process-engine/node-runtime.js";
+import { createMetrics, observeStart, observeComplete, observeFail, setDlq, setActive, renderPrometheus } from "../../js/process-engine/metrics.js";
+import { auditToOtlp, recentOtlp } from "../../js/process-engine/otlp.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -48,6 +50,7 @@ export async function createApp(options) {
     storeOptions: { dir: dataDir, prefer: process.env.PE_STORE || "auto" },
     memory: !!opt.memory
   });
+  const metrics = opt.metrics || createMetrics();
   let ticker = null;
   if (engine.clock.kind === "system") {
     ticker = setInterval(() => {
@@ -68,6 +71,29 @@ export async function createApp(options) {
     if (req.method === "GET" && (url.pathname === "/health" || url.pathname === "/rest/pub/opentask/health")) {
       const instances = await engine.listInstances();
       return send(res, 200, { ok: true, status: "UP", store: engine.store.kind, instances: instances.length, now: engine.clock.now() });
+    }
+
+    if (req.method === "GET" && url.pathname === "/metrics") {
+      const instances = await engine.listInstances();
+      const dlq = await engine.listDlq();
+      setActive(metrics, instances.filter((i) => i.status === "Started" || i.status === "Suspended").length);
+      setDlq(metrics, (dlq || []).length);
+      return send(res, 200, renderPrometheus(metrics), "text/plain; version=0.0.4; charset=utf-8");
+    }
+
+    if (req.method === "GET" && url.pathname === "/telemetry/otlp") {
+      const id = url.searchParams.get("instanceId");
+      if (id) {
+        const snap = await engine.snapshot(id);
+        if (!snap.instance) return send(res, 404, { ok: false, code: "NO_INSTANCE" });
+        return send(res, 200, auditToOtlp(id, snap.audit || []));
+      }
+      const instances = await engine.listInstances();
+      const audits = {};
+      for (const inst of instances.slice(-8)) {
+        audits[inst.id] = (await engine.snapshot(inst.id)).audit || [];
+      }
+      return send(res, 200, recentOtlp(instances.slice(-8), audits));
     }
 
     if (url.pathname === "/api/events" && req.method === "GET") {
@@ -104,6 +130,9 @@ export async function createApp(options) {
     if (url.pathname === "/api/instances" && req.method === "POST") {
       const body = await readBody(req);
       const instance = await engine.start(body.definitionId || body.modelId, body.pipeline || body.document || {});
+      observeStart(metrics);
+      if (instance.status === "Completed") observeComplete(metrics, 1);
+      if (instance.status === "Failed") observeFail(metrics, 1);
       return send(res, 200, { ok: true, instance, snapshot: await engine.snapshot(instance.id) });
     }
     if (parts[0] === "api" && parts[1] === "instances" && parts[2]) {
@@ -223,6 +252,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   app.server.listen(port, "127.0.0.1", () => {
     const actual = app.server.address().port;
     console.log(`BPMS Process Engine server on http://127.0.0.1:${actual}`);
-    console.log("GET /health  /api/definitions  /api/instances  /api/events  /rest/pub/opentask");
+    console.log("GET /health  /metrics  /telemetry/otlp  /api/definitions  /api/instances  /api/events  /rest/pub/opentask");
   });
 }

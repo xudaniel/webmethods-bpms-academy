@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f62fe">
 <title>Process Engine Studio — IBM webMethods BPMS Academy</title>
 <meta name="author" content="Daniel Yuanpeng Xu">
-<meta name="description" content="Isomorphic teaching Process Engine: run the same token kernel in the browser or against a local Node server. By Daniel Yuanpeng Xu. Not IBM software.">
+<meta name="description" content="Isomorphic teaching Process Engine: visual BPMN modeler, time-travel replay, tokens and Monitor. By Daniel Yuanpeng Xu. Not IBM software.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/labs.css">
@@ -15,7 +15,7 @@
 <header>
   <h1 data-i18n="pe.h1">Process Engine Studio</h1>
   <p data-i18n="pe.lead">Deploy a model, watch tokens move, complete a user task, correlate a message, then resubmit from Monitor. A teaching simulation, not IBM software.</p>
-  <p><a href="index.html" style="color:#fff" data-i18n="pe.back">← Back to the course</a> · <a href="tasks.html" style="color:#fff" data-i18n="pe.tasks">Task Engine</a> · <a href="sandbox.html" style="color:#fff" data-i18n="pe.sandbox">BPM Sandbox</a></p>
+  <p><a href="index.html" style="color:#fff" data-i18n="pe.back">← Back to the course</a> · <a href="tasks.html" style="color:#fff" data-i18n="pe.tasks">Task Engine</a> · <a href="sandbox.html" style="color:#fff" data-i18n="pe.sandbox">BPM Sandbox</a> · <a href="agent-bpm.html" style="color:#fff" data-i18n="pe.agent">Agent lab</a> · <a href="ops-lab.html" style="color:#fff" data-i18n="pe.ops">Ops lab</a></p>
 </header>
 <div class="lab-bar" role="region" aria-label="Process Engine controls" data-i18n-attr="aria-label:pe.bar.aria">
   <label><span data-i18n="pe.mode">Runtime</span>
@@ -30,7 +30,13 @@
 <main>
   <p class="callout" data-i18n="pe.notice"><strong>A teaching simulation, not IBM software.</strong> The same client API talks to the in-browser engine or to <code>examples/bpms-server</code> on port 8790. User tasks flow through the Mini Task Engine.</p>
   <div id="pe-toast" class="lab-toast" hidden role="status"></div>
+  <div class="lab-tabs" role="tablist">
+    <button type="button" class="on" data-pe-tab="run" data-i18n="pe.tab.run">Run</button>
+    <button type="button" data-pe-tab="modeler" data-i18n="pe.tab.modeler">Modeler</button>
+    <button type="button" data-pe-tab="monitor" data-i18n="pe.tab.monitor">Monitor</button>
+  </div>
 
+  <div data-pe-pane="run">
   <section class="card">
     <h2 data-i18n="pe.def.h">Process definition and BPMN 2.0</h2>
     <div class="lab-actions">
@@ -83,7 +89,34 @@
     <h2 data-i18n="pe.inbox.h">User task inbox</h2>
     <div id="pe-inbox"></div>
   </section>
+  </div>
 
+  <div data-pe-pane="modeler" hidden>
+    <section class="card">
+      <h2 data-i18n="pe.mod.h">Visual BPMN 2.0 modeler</h2>
+      <p data-i18n="pe.mod.p">Add nodes, drag them, connect sequence flows, then deploy the model into the live kernel. Teaching simulation, not IBM software.</p>
+      <div id="pe-palette" class="lab-actions"></div>
+      <div class="lab-actions">
+        <button class="btn secondary" type="button" id="pe-connect" data-i18n="pe.connect">Connect selected</button>
+        <button class="btn" type="button" id="pe-deploy-run" data-i18n="pe.deployrun">Deploy &amp; Run</button>
+        <button class="btn secondary" type="button" id="pe-share" data-i18n="pe.share">Copy Share Link</button>
+        <button class="btn secondary" type="button" id="pe-xml-export" data-i18n="pe.xml.export">Export XML</button>
+        <button class="btn secondary" type="button" id="pe-xml-import" data-i18n="pe.xml.import">Import XML</button>
+      </div>
+      <div class="lab-split">
+        <div id="pe-modeler" class="pe-graph pe-canvas"></div>
+        <div>
+          <h3 data-i18n="pe.inspect.h">Inspector</h3>
+          <div id="pe-inspect" class="pe-inspect"></div>
+          <h3 data-i18n="pe.issues.h">Validation</h3>
+          <div id="pe-issues"></div>
+        </div>
+      </div>
+      <textarea id="pe-xml" class="pe-json" rows="8"></textarea>
+    </section>
+  </div>
+
+  <div data-pe-pane="monitor" hidden>
   <section class="card">
     <h2 data-i18n="pe.mon.h">Monitor: suspend, resume, resubmit</h2>
     <div class="lab-actions">
@@ -96,8 +129,26 @@
     <h3 data-i18n="pe.audit.h">Audit trail</h3>
     <pre class="lab-pre" id="pe-audit"></pre>
   </section>
+  <section class="card">
+    <h2 data-i18n="pe.tt.h">Time-travel event replay</h2>
+    <p data-i18n="pe.tt.p">Rebuild instance state from the ordered kernel event log. Citations: diagnose.05, diagnose.06, repair.06.</p>
+    <div class="lab-actions">
+      <button class="btn" type="button" id="pe-replay-play" data-i18n="pe.tt.play">Play</button>
+      <button class="btn secondary" type="button" id="pe-replay-pause" data-i18n="pe.tt.pause">Pause</button>
+      <button class="btn secondary" type="button" id="pe-replay-back" data-i18n="pe.tt.back">Step Back</button>
+      <button class="btn secondary" type="button" id="pe-replay-fwd" data-i18n="pe.tt.fwd">Step Forward</button>
+      <input id="pe-replay-slider" type="range" min="0" max="0" value="0">
+    </div>
+    <p id="pe-replay-status" class="lab-empty"></p>
+    <div id="pe-replay-graph" class="pe-graph"></div>
+    <h3 data-i18n="pe.tt.diff">Pipeline Diff</h3>
+    <pre class="lab-pre" id="pe-diff"></pre>
+    <h3 data-i18n="pe.tt.pipe">Pipeline at this frame</h3>
+    <pre class="lab-pre" id="pe-replay-pipe"></pre>
+  </section>
+  </div>
 </main>
-<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.1.0" id="version">v4.1.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.2.0" id="version">v4.2.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
 <script src="js/i18n.js"></script>
 <script src="js/zh/engine.js"></script>
 <script>I18N.page();</script>

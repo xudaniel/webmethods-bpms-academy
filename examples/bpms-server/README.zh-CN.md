@@ -26,4 +26,8 @@ node examples/bpms-server/server.js
 | `POST /api/messages` | 按 `correlationKey`、`idempotencyKey` 关联消息 |
 | `GET /api/messages/dlq` | 查看死信队列 |
 | `GET /api/events` | Server-Sent Events |
+| `GET /metrics` | Prometheus 文本格式 |
+| `GET /telemetry/otlp` | OpenTelemetry OTLP JSON 轨迹 |
 | `/rest/pub/opentask` | Task Engine REST，形状与 `examples/task-engine-server` 相同 |
+
+可选的 Prometheus 与 Grafana 文件见 [`observability/`](observability/README.md)。
