@@ -30,13 +30,23 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check JavaScript syntax
         run: |
-          for f in js/*.js js/zh/*.js js/sandbox/*.js sw.js; do node --check "$f"; done
+          for f in js/*.js js/zh/*.js js/sandbox/*.js js/task-engine/*.js js/chaos/*.js js/assessor/*.js sw.js; do node --check "$f"; done
       - name: Check bilingual knowledge base
         run: node tests/check_bilingual_kb.mjs
       - name: Run Java helper tests
         run: examples/java-bpms/run-tests.sh
       - name: Test the JavaScript Process Engine example
         run: node examples/js-process-engine/test.js
+      - name: Test the Mini Task Engine
+        run: node tests/task_engine.test.mjs
+      - name: Test the local Task Engine REST server
+        run: node examples/task-engine-server/e2e.js
+      - name: Test the Chaos Lab
+        run: node tests/chaos_lab.test.mjs
+      - name: Test the Migration Assessor
+        run: node tests/assessor.test.mjs
+      - name: Check bilingual lab pages
+        run: node tests/check_bilingual_labs.mjs
       - name: Warn about facts not reviewed in 90 days
         run: node tests/check_fact_age.mjs
       - name: Check bilingual scenario track
@@ -53,3 +63,5 @@ jobs:
         run: python tests/smoke_test.py
       - name: Play the BPM Sandbox (eight missions, English and Chinese, phone width)
         run: python tests/sandbox_play.py
+      - name: Play Task Engine, Chaos Lab and Migration Assessor (desktop and phone, English and Chinese)
+        run: python tests/labs_play.py

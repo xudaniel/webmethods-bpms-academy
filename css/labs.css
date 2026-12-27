@@ -1,0 +1,41 @@
+/* Shared layout for Task Engine, Chaos Lab and Migration Assessor. Academy design; no IBM screens. */
+.labs-page main { max-width: 1100px; }
+.labs-page header p, .labs-page header a { overflow-wrap: anywhere; }
+.labs-page main p, .labs-page main li, .labs-page main td, .labs-page main th { overflow-wrap: anywhere; }
+.labs-page select, .labs-page input { max-width: 100%; box-sizing: border-box; }
+.labs-page .sb-form { grid-template-columns: 1fr; }
+.labs-page .lab-pre { max-width: 100%; }
+.lab-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: center; padding: .5rem .75rem; background: #fff; border-bottom: 1px solid var(--border); font-size: .9rem; }
+.lab-bar select, .lab-bar input { font: inherit; padding: .3rem .4rem; border: 1px solid var(--border); border-radius: 8px; max-width: 14rem; }
+.lab-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .8rem; }
+.lab-tabs button { font: inherit; font-size: .88rem; padding: .35rem .7rem; border: 1px solid var(--border); border-radius: 999px; background: #fff; cursor: pointer; }
+.lab-tabs button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.lab-metrics { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); margin: .6rem 0; }
+.lab-metrics .tile { text-align: left; }
+.lab-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.lab-table th, .lab-table td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.lab-table th { font-size: .78rem; color: var(--muted); }
+.lab-table tr.sel td { background: var(--primary-light); }
+.lab-status { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 600; border: 1px solid var(--border); background: #f2f4f8; }
+.lab-status.ok { background: #defbe6; border-color: var(--success); color: #0e6027; }
+.lab-status.run { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+.lab-status.bad { background: #fff1f1; border-color: var(--danger); color: #a2191f; }
+.lab-status.hold { background: #fcf4d6; border-color: #b28600; color: #684e00; }
+.lab-pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f2f4f8; padding: .6rem; border-radius: 8px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .8rem; max-height: 16rem; overflow-y: auto; }
+.lab-split { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .lab-split { grid-template-columns: 3fr 2fr; } }
+.lab-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.lab-actions .btn { padding: .35rem .7rem; }
+.lab-choice { display: block; width: 100%; text-align: left; margin: .35rem 0; }
+.lab-choice.ok { border-color: var(--success); background: #f6fff8; }
+.lab-choice.bad { border-color: var(--danger); background: #fff1f1; }
+.lab-score { font-size: 1.4rem; font-weight: 700; }
+.lab-empty { color: var(--muted); font-style: italic; }
+.lab-toast { margin: 0 0 .75rem; padding: .6rem .8rem; border-radius: 10px; background: #defbe6; border: 1px solid var(--success); }
+.lab-toast.bad { background: #fff1f1; border-color: var(--danger); }
+@media (max-width: 640px) {
+  .lab-table, .lab-table thead, .lab-table tbody, .lab-table th, .lab-table td, .lab-table tr { display: block; }
+  .lab-table thead { display: none; }
+  .lab-table tr { border: 1px solid var(--border); border-radius: 10px; margin: .5rem 0; padding: .4rem; }
+  .lab-table td { border: 0; padding: .2rem .3rem; }
+}

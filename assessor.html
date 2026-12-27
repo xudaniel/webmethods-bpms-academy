@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>Upgrade &amp; Post-MWS Migration Assessor — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="Configure a webMethods estate and get a cited 10.15 to 12.1 and Post-MWS migration assessment, with a Markdown report. By Daniel Yuanpeng Xu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/labs.css">
+</head>
+<body class="run-page labs-page assessor-page">
+<header>
+  <h1 data-i18n="as.h1">Upgrade &amp; Post-MWS Migration Assessor</h1>
+  <p data-i18n="as.lead">Describe the estate in front of you. The assessor scores risk and effort from this academy's verified IBM facts, then writes a Markdown report.</p>
+  <p><a href="index.html" style="color:#fff" data-i18n="as.back">← Back to the course</a> · <a href="upgrade.html" style="color:#fff" data-i18n="as.planner">Upgrade planner</a></p>
+</header>
+<main>
+  <p class="callout" data-i18n="as.notice"><strong>Personal project. Not IBM advice.</strong> Every IBM claim links to a knowledge-base fact already checked on a public IBM page. Scores are this academy's planning aid (<span class="pill">Author's view</span>). Where IBM's public pages are silent, the report says so.</p>
+
+  <article class="card" id="as-form-card">
+    <h2 data-i18n="as.form.h">Environment profile</h2>
+    <form id="as-form" class="sb-form"></form>
+  </article>
+
+  <article class="card" id="as-score-card">
+    <h2 data-i18n="as.score.h">Risk and effort</h2>
+    <div class="lab-metrics" id="as-scores"></div>
+    <div id="as-risks"></div>
+  </article>
+
+  <article class="card">
+    <h2 data-i18n="as.road.h">Phased roadmap</h2>
+    <div id="as-phases"></div>
+  </article>
+
+  <article class="card">
+    <h2 data-i18n="as.comp.h">Affected APIs, components and examples</h2>
+    <ul id="as-comps"></ul>
+  </article>
+
+  <article class="card">
+    <h2 data-i18n="as.export.h">Export Markdown assessment report</h2>
+    <p data-i18n="as.export.p">The report is built in this browser. Download it or copy it to the clipboard.</p>
+    <div class="lab-actions">
+      <button class="btn" type="button" id="as-download" data-i18n="as.download">Download Markdown</button>
+      <button class="btn secondary" type="button" id="as-copy" data-i18n="as.copy">Copy to clipboard</button>
+    </div>
+    <pre class="lab-pre" id="as-md"></pre>
+  </article>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0" id="version">v4.0.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/assessor.js"></script>
+<script>I18N.page();</script>
+<script src="js/assessor/data.js"></script>
+<script src="js/assessor/engine.js"></script>
+<script src="js/assessor/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

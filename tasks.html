@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>Task Engine &amp; Approval Inbox — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="A teaching Task Engine in the browser: claim, release, delegate, complete, escalate, and watch a process pause on a user task. By Daniel Yuanpeng Xu. Not IBM software.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/labs.css">
+</head>
+<body class="run-page labs-page tasks-page">
+<header>
+  <h1 data-i18n="te.h1">Task Engine &amp; Approval Inbox</h1>
+  <p data-i18n="te.lead">Queue a purchase approval, claim it, delegate it, and watch the process resume. A teaching simulation, not IBM software.</p>
+  <p><a href="index.html" style="color:#fff" data-i18n="te.back">← Back to the course</a></p>
+</header>
+<div class="lab-bar" role="region" aria-label="Task Engine controls" data-i18n-attr="aria-label:te.bar.aria">
+  <label><span data-i18n="te.user">Signed in as</span> <select id="te-user"></select></label>
+  <span id="te-clock" class="sb-clock"></span>
+  <button class="btn secondary" type="button" id="te-hour" data-i18n="te.hour">+1 hour</button>
+  <button class="btn secondary" type="button" id="te-day" data-i18n="te.sla">Advance SLA</button>
+</div>
+<main>
+  <p class="callout" data-i18n="te.notice"><strong>A teaching simulation, not IBM software.</strong> IBM keeps a task Active after Accept; this lab names that accepted task Accepted so Claim and Release are easy to see. Facts: <a href="index.html#kb-tasks">Task Engine and human work</a>. Local REST server: <a href="examples/task-engine-server/README.md">examples/task-engine-server</a>.</p>
+  <div id="te-toast" class="lab-toast" hidden role="status"></div>
+  <div class="lab-tabs" id="te-tabs">
+    <button type="button" class="on" data-tab="inbox" data-i18n="te.tab.inbox">Approver inbox</button>
+    <button type="button" data-tab="admin" data-i18n="te.tab.admin">Admin / Monitor</button>
+  </div>
+
+  <section class="card" id="te-start">
+    <h2 data-i18n="te.start.h">Start a purchase process</h2>
+    <p data-i18n="te.start.p">The process pauses at the manager user task. Completing the task resumes the instance.</p>
+    <div class="lab-actions">
+      <label><span data-i18n="te.order">Order</span> <input id="te-order" value="PO-1001"></label>
+      <label><span data-i18n="te.amount">Amount</span> <input id="te-amount" type="number" value="1200"></label>
+      <button class="btn" type="button" id="te-start-btn" data-i18n="te.start.btn">Start process</button>
+    </div>
+    <p id="te-process" class="lab-empty" data-i18n="te.start.empty">No instance yet.</p>
+  </section>
+
+  <section class="card" id="te-inbox">
+    <h2 data-i18n="te.inbox.h">Approver inbox</h2>
+    <div class="lab-actions">
+      <label><span data-i18n="te.filter.queue">Queue</span>
+        <select id="te-filter-queue"><option value="">All</option><option>Managers</option><option>Directors</option></select>
+      </label>
+      <label><span data-i18n="te.filter.status">Status</span>
+        <select id="te-filter-status"><option value="">All</option><option>Active</option><option>Accepted</option><option>Completed</option><option>Suspended</option><option>Expired</option><option>Error</option></select>
+      </label>
+    </div>
+    <div class="lab-split">
+      <div>
+        <table class="lab-table" id="te-inbox-table">
+          <thead><tr><th>ID</th><th data-i18n="te.col.name">Name</th><th data-i18n="te.col.status">Status</th><th data-i18n="te.col.queue">Queue</th><th>SLA</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="te-detail">
+        <p class="lab-empty" data-i18n="te.detail.empty">Select a task to inspect its payload.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="te-admin" hidden>
+    <h2 data-i18n="te.admin.h">Admin / Monitor</h2>
+    <div class="lab-metrics" id="te-metrics"></div>
+    <div class="lab-actions">
+      <button class="btn secondary" type="button" id="te-escalate" data-i18n="te.escalate">Escalate</button>
+      <button class="btn secondary" type="button" id="te-suspend" data-i18n="te.suspend">Suspend</button>
+      <button class="btn secondary" type="button" id="te-resume" data-i18n="te.resume">Resume</button>
+    </div>
+    <h3 data-i18n="te.audit.h">State-transition audit trail</h3>
+    <pre class="lab-pre" id="te-audit"></pre>
+    <h3 data-i18n="te.inst.h">Process instances</h3>
+    <pre class="lab-pre" id="te-instances"></pre>
+  </section>
+
+  <article class="card">
+    <p class="sources" data-i18n="te.src">Cited facts: tasks.01, tasks.04, tasks.05, tasks.07, task-rules.02, task-rules.05, java-task-engine.08. Also try the <a href="sandbox.html">BPM Sandbox</a> inbox and the <a href="chaos.html">Chaos Lab</a> SLA scenario.</p>
+  </article>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0" id="version">v4.0.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/tasks.js"></script>
+<script>I18N.page();</script>
+<script src="js/task-engine/engine.js"></script>
+<script src="js/task-engine/data.js"></script>
+<script src="js/task-engine/runtime.js"></script>
+<script src="js/task-engine/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

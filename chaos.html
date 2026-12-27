@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f62fe">
+<title>Troubleshooting &amp; Fault-Injection Lab — IBM webMethods BPMS Academy</title>
+<meta name="author" content="Daniel Yuanpeng Xu">
+<meta name="description" content="Chaos Lab: inject four webMethods BPMS failure modes, inspect Monitor views, diagnose, fix and resubmit. Teaching simulation by Daniel Yuanpeng Xu.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f62fe'/%3E%3Cpath d='M7 16h6l3-6 3 12 3-6h3' stroke='white' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/labs.css">
+</head>
+<body class="run-page labs-page chaos-page">
+<header>
+  <h1 data-i18n="ch.h1">Troubleshooting &amp; Fault-Injection Lab</h1>
+  <p data-i18n="ch.lead">Inject a real BPMS failure mode, read the Monitor view, name the cause, apply a fix, then Resubmit.</p>
+  <p><a href="index.html" style="color:#fff" data-i18n="ch.back">← Back to the course</a> · <a href="sandbox.html" style="color:#fff" data-i18n="ch.sandbox">BPM Sandbox</a> · <a href="tasks.html" style="color:#fff" data-i18n="ch.tasks">Task Engine</a></p>
+</header>
+<main>
+  <p class="callout" data-i18n="ch.notice"><strong>A teaching simulation, not IBM software.</strong> Each pass/fail result cites verified knowledge-base facts. The SLA scenario uses the Mini Task Engine.</p>
+  <div id="ch-toast" class="lab-toast" hidden role="status"></div>
+
+  <article class="card">
+    <h2 data-i18n="ch.pick.h">Pick a fault</h2>
+    <div class="grid" id="ch-toc"></div>
+  </article>
+
+  <article class="card" id="ch-lab" hidden>
+    <h2 id="ch-title"></h2>
+    <p id="ch-symptom"></p>
+    <div class="lab-actions">
+      <button class="btn" type="button" id="ch-inject" data-i18n="ch.inject">Inject fault</button>
+      <button class="btn secondary" type="button" id="ch-resubmit" data-i18n="ch.resubmit">Resubmit</button>
+      <button class="btn secondary" type="button" id="ch-verify" data-i18n="ch.verify">Verify</button>
+    </div>
+    <div class="lab-split">
+      <div>
+        <h3 data-i18n="ch.monitor.h">Simulated Monitor</h3>
+        <p id="ch-inst"></p>
+        <h4 data-i18n="ch.steps">Step tree</h4>
+        <pre class="lab-pre" id="ch-steps"></pre>
+        <h4 data-i18n="ch.pipe">Pipeline snapshot</h4>
+        <pre class="lab-pre" id="ch-pipe"></pre>
+      </div>
+      <div>
+        <h4 data-i18n="ch.audit">Audit log</h4>
+        <pre class="lab-pre" id="ch-audit"></pre>
+        <h4 data-i18n="ch.queue">Task / queue state</h4>
+        <pre class="lab-pre" id="ch-queue"></pre>
+      </div>
+    </div>
+    <h3 data-i18n="ch.diag.h">Diagnose the root cause</h3>
+    <div id="ch-causes"></div>
+    <h3 data-i18n="ch.fix.h">Apply a fix</h3>
+    <div id="ch-fixes"></div>
+    <p id="ch-result"></p>
+    <p class="sources" id="ch-facts"></p>
+  </article>
+</main>
+<footer>Created by <strong>Daniel Yuanpeng Xu</strong> · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0" id="version">v4.0.0</a> · © 2026 · <a href="https://github.com/Xudaniel/webmethods-bpms-academy/blob/main/LICENSE-CONTENT.md">CC BY 4.0</a> · personal project · not affiliated with IBM or any IBM competitor · <a href="index.html">course</a></footer>
+<script src="js/i18n.js"></script>
+<script src="js/zh/chaos.js"></script>
+<script>I18N.page();</script>
+<script src="js/task-engine/engine.js"></script>
+<script src="js/task-engine/data.js"></script>
+<script src="js/task-engine/runtime.js"></script>
+<script src="js/chaos/data.js"></script>
+<script src="js/chaos/engine.js"></script>
+<script src="js/chaos/app.js"></script>
+<script src="js/mobile.js"></script>
+</body>
+</html>

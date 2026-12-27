@@ -8,6 +8,10 @@ Versions follow [Semantic Versioning](https://semver.org/).
 Java knowledge for BPM steps: four cited topics with complete Java examples, plus the helper classes those examples call.
 
 ### Added
+- 📥 **Task Engine & Approval Inbox** (`tasks.html`, EN + 中文): a teaching Task Engine with claim, release, delegate, complete, SLA escalate/expire and a process that pauses on a user task. Local `/rest/pub/opentask` server in `examples/task-engine-server/`, with an end-to-end script that also runs `TaskEngineRestClient`.
+- 🧪 **Chaos Lab** (`chaos.html`, EN + 中文): inject correlation mismatch, duplicate delivery, human-task SLA expiry and UM/JMS retry exhaustion; inspect Monitor views; diagnose, fix and Resubmit. Citations point at verified knowledge-base facts.
+- 🧭 **Upgrade & Post-MWS Migration Assessor** (`assessor.html`, EN + 中文): environment profile, risk and effort from verified facts, phased roadmap, Markdown download and copy.
+
 - ☕ **Four knowledge-base topics on practical Java in webMethods BPMS, EN + 中文** (33 topics, 276 facts):
   - **Java services for BPM steps** (`java-services`): IData, IDataCursor, IDataUtil, Service.doInvoke, ServiceException, mapping services, Retry Count and service audit logging.
   - **Calling Process Engine and Monitor from Java** (`java-process-engine`): WmPRT services, `pub.prt.jms:send`, correlation lookup, `logCustomID`, `changeProcessStatus` and an external `Context` client.
