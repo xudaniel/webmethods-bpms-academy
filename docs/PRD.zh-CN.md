@@ -5,7 +5,7 @@
 > ### ✍️ 作者和产品负责人：**Daniel Yuanpeng Xu**
 > IBM webMethods BPMS 学院由 Daniel 创建。课程体系、知识库、使用指南、示意图、动手实验、这份 PRD 和每一段「作者观点」，都由他构思、设计、主导、审阅并发布；每一个版本也由他维护。[GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
 
-**状态：** 已上线 · **当前版本：** [v4.0.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0)，2026 年 12 月 10 日 · **首个版本：** v1.0.0，2026 年 11 月 15 日
+**状态：** 已上线 · **当前版本：** [v4.1.0](https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.1.0)，2026 年 12 月 27 日 · **首个版本：** v1.0.0，2026 年 11 月 15 日
 **网站：** <https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh> · **更新日志：** [CHANGELOG.md](../CHANGELOG.md)
 
 > 独立学习资料。不是 IBM 官方网站，与 IBM 无关，也未获 IBM 认可。本文只使用公开信息。
@@ -14,7 +14,7 @@
 
 - **是什么：** 一个免费、手机优先的网站，教 IBM webMethods BPMS：它是什么、实际怎么运行、日常怎么用，以及 AI 智能体到来之后流程平台为什么更重要。全站中英双语，可以装到手机上，离线可用，打印效果干净。
 - **给谁用：** 首先是**新手**和**客户**；其次是**每天使用产品的人**（业务用户、流程开发者、业务分析师、运维）；还有讲授它的**讲师和售前**。
-- **现在有什么（v4.0.0）：** BPM 沙盒，读者通过八个任务亲手使用 Designer、My Inbox、Monitor、Rules 和一台服务器（[PRD-v4.0.0.zh.md](PRD-v4.0.0.zh.md)）；26 个课程栏目；带出处的知识库（33 个主题、276 条事实）；身份路线、使用指南、速查卡和自测；10 分钟速成和 Basics 101；动手实验；模拟器、修图闯关、值班演练和小游戏；面向受监管行业的合规控制和高管简报；23 章的阅读版；优化入门页；不用电脑也能上课的不插电课堂套件；「在真引擎上跑」（自己启动一台有出处的 BPM 12.1 Process Engine）；只用 IBM 官方来源做成的 10.15 → 12.1 升级规划；以及「实战场景」轨（升级、没有 MWS、卡住/失败的实例、Process Engine 性能）。身份选择是正门。README 收成一屏。
+- **现在有什么（v4.1.0）：** 同构 Process Engine 工作室（`engine.html`）、迷你 Task Engine 与审批收件箱（`tasks.html`）、故障注入实验室（`chaos.html`）和 10.15 → 12.1 迁移评估（`assessor.html`）；BPM 沙盒，读者通过八个任务亲手使用 Designer、My Inbox、Monitor、Rules 和一台服务器（[PRD-v4.0.0.zh.md](PRD-v4.0.0.zh.md)）；26 个课程栏目；带出处的知识库（33 个主题、276 条事实）；身份路线、使用指南、速查卡和自测；10 分钟速成和 Basics 101；动手实验；模拟器、修图闯关、值班演练和小游戏；面向受监管行业的合规控制和高管简报；23 章的阅读版；优化入门页；不用电脑也能上课的不插电课堂套件；「在真引擎上跑」（自己启动一台有出处的 BPM 12.1 Process Engine）；只用 IBM 官方来源做成的 10.15 → 12.1 升级规划；以及「实战场景」轨（升级、没有 MWS、卡住/失败的实例、Process Engine 性能）。身份选择是正门。README 收成一屏。
 
 ## 2. 要解决的问题
 
@@ -74,7 +74,7 @@
 
 ## 6. 范围和验收标准
 
-### 6.1 产品现在包含的内容（v4.0.0）
+### 6.1 产品现在包含的内容（v4.1.0）
 
 下面每一项都由冒烟测试在每个拉取请求上检查：手机宽度（390 × 844），不能有 JavaScript 错误。
 
@@ -171,12 +171,13 @@ v1.0.0 包括：「从这里开始」讲解、IBM webMethods 品牌、7 个主�
 **Daniel Yuanpeng Xu** 是作者和产品负责人，在多伦多从事业务流程和决策自动化方向的产品管理工作。他确定产品方向、定义用户和范围、挑选并核实公开来源、撰写「作者观点」框架、主导并审阅每一处改动，并决定每一次发布。本学院是他的独立作品，与 IBM 无关，也未获 IBM 认可。
 
 - **联系：** [GitHub @Xudaniel](https://github.com/Xudaniel) · [LinkedIn](https://www.linkedin.com/in/danielxuvision/)
-- **引用：** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v4.0.0). https://github.com/xudaniel/webmethods-bpms-academy
+- **引用：** Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (v4.1.0). https://github.com/xudaniel/webmethods-bpms-academy
 
 ## 14. 版本历史
 
 | 版本 | 日期 | 发布内容 |
 | --- | --- | --- |
+| 4.1.0 | 2026-12-27 | 同构 Process Engine 工作室、迷你 Task Engine 与审批收件箱、故障注入实验室、10.15 → 12.1 迁移评估，以及实用 Java 主题、JavaScript Process Engine 示例、Basics 101 再加五课、四个仅使用 IBM 官方来源的知识主题，和面向加拿大与美国读者的更完整免责条款。[RELEASE-NOTES-v4.1.0.zh.md](RELEASE-NOTES-v4.1.0.zh.md) |
 | 4.0.0 | 2026-12-10 | BPM 沙盒：浏览器里一套能用的 BPM（Request、Designer、My Inbox、Monitor、Rules、Server，八个任务），遵循 IBM 公开的 12.1 文档，每条行为都有出处，并由 32 个引擎测试和一套中英文通关测试保护。[PRD-v4.0.0.zh.md](PRD-v4.0.0.zh.md) |
 | 3.5.0 | 2026-12-06 | 向真实读者学习：知识库每条事实的编号都能打开预先填好的 GitHub「报告一条事实」表单；用户测试延长到 20 分钟，新增升级任务和核对事实任务；新增结果记录（`docs/user-tests/RESULTS.md`）。 |
 | 3.4.0 | 2026-12-06 | 可信与复用：升级规划和实战场景共用一份 IBM 来源清单，并在 CI 里检查；每周 IBM 文档复核，发现变化就开 issue；「最近一次对照 IBM 官方页面核对」日期；升级规划的准备度报告（打印、PDF、Markdown）；内容采用 CC BY 4.0、代码采用 MIT；实战场景的步骤按编号引用事实目录（#136）。 |

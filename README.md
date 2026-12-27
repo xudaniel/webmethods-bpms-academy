@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://xudaniel.github.io/webmethods-bpms-academy/#start"><img alt="Live site" src="https://img.shields.io/badge/live-pick_your_role-8a3ffc"></a>
-  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.0.0"><img alt="Release v4.0.0" src="https://img.shields.io/badge/release-v4.0.0-24a148"></a>
+  <a href="https://github.com/Xudaniel/webmethods-bpms-academy/releases/tag/v4.1.0"><img alt="Release v4.1.0" src="https://img.shields.io/badge/release-v4.1.0-24a148"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/phone-installable_·_offline-161616">
   <a href="https://github.com/Xudaniel"><img alt="Author: Daniel Yuanpeng Xu" src="https://img.shields.io/badge/author-Daniel_Yuanpeng_Xu-0f62fe"></a>
 </p>
@@ -13,7 +13,7 @@
 
 ### [▶ Open the course and pick your role](https://xudaniel.github.io/webmethods-bpms-academy/#start)
 
-**New in v4.0.0:** the [BPM Sandbox](https://xudaniel.github.io/webmethods-bpms-academy/sandbox.html), a working BPM in the browser · [release notes](docs/RELEASE-NOTES-v4.0.0.md) · [v3.0.0 notes](docs/RELEASE-NOTES-v3.0.0.md) · [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
+**New in v4.1.0:** the [Process Engine studio](https://xudaniel.github.io/webmethods-bpms-academy/engine.html), [Task Engine inbox](https://xudaniel.github.io/webmethods-bpms-academy/tasks.html), [Chaos Lab](https://xudaniel.github.io/webmethods-bpms-academy/chaos.html) and [Migration assessor](https://xudaniel.github.io/webmethods-bpms-academy/assessor.html) · [release notes](docs/RELEASE-NOTES-v4.1.0.md) · [v4.0.0 notes](docs/RELEASE-NOTES-v4.0.0.md) · [中文版](https://xudaniel.github.io/webmethods-bpms-academy/?lang=zh)
 
 <p>
   <img src="assets/screenshots/role-picker.png" width="31%" alt="Who are you? Pick a role and get a personal path">
@@ -50,7 +50,7 @@ He set the product direction, defined the audiences and scope, chose and checked
 
 ### How to cite
 
-> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 4.0.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
+> Xu, Daniel Yuanpeng (2026). *IBM webMethods BPMS Academy* (Version 4.1.0) [Interactive course]. https://github.com/xudaniel/webmethods-bpms-academy
 
 GitHub's **Cite this repository** button (from [`CITATION.cff`](CITATION.cff)) gives the same citation in APA and BibTeX. If you reuse or adapt any material, please credit **Daniel Yuanpeng Xu** and link to this repository.
 
