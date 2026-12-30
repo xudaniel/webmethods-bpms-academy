@@ -42,6 +42,12 @@ async def main():
                 if modeler not in body:
                     fail(f"engine.html ({lang}, {width}) missing modeler")
                 await pg.click("#pe-palette [data-add='serviceTask']")
+                if await pg.locator("#pe-palette [data-add='inclusiveGateway']").count() != 1:
+                    fail(f"engine.html ({lang}, {width}) missing inclusive gateway palette")
+                if await pg.locator("#pe-palette [data-add='subProcess']").count() != 1:
+                    fail(f"engine.html ({lang}, {width}) missing subprocess palette")
+                if await pg.locator("#pe-palette [data-add='callActivity']").count() != 1:
+                    fail(f"engine.html ({lang}, {width}) missing call activity palette")
                 if await pg.locator("#pe-modeler svg").count() != 1:
                     fail(f"engine.html ({lang}, {width}) modeler canvas missing")
                 if deploy not in await pg.inner_text("body"):

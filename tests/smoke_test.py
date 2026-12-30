@@ -1086,7 +1086,7 @@ async def main():
                 "agent-bpm.html", "ops-lab.html", "js/zh/agent-bpm.js", "js/zh/ops-lab.js",
                 "js/process-engine/modeler.js", "js/process-engine/replay.js", "js/process-engine/share.js",
                 "js/process-engine/agent-step.js", "js/process-engine/ops.js",
-                "tests/modeler_replay.test.mjs", "tests/agent_step.test.mjs", "tests/ops_lab.test.mjs", "tests/v42_play.py",
+                "tests/modeler_replay.test.mjs", "tests/process_design.test.mjs", "tests/agent_step.test.mjs", "tests/ops_lab.test.mjs", "tests/v42_play.py",
                 "docs/PRD-v4.2.0.md", "docs/PRD-v4.2.0.zh.md", "docs/RELEASE-NOTES-v4.2.0.md", "docs/RELEASE-NOTES-v4.2.0.zh.md",
                 "examples/bpms-server/observability/docker-compose.yml", ".github/workflows/release.yml"]:
         if not os.path.exists(rel):

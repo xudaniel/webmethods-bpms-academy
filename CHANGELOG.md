@@ -5,6 +5,9 @@ Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Process Engine modeler now draws inclusive gateways, subprocesses, call activities, loops with Maximum Iterations, and AND join timeouts. The kernel marks a dead or timed-out AND join as Unsatisfied Join and can send a loop overflow to a user task. Citations: process-design.01, process-design.02, process-design.06, process-design.08, process-design.09. Teaching simulation, not IBM software.
+
 ## [4.2.0] — 2026-12-27
 
 Still Waters, Living Currents（静水深流）. A visual BPMN 2.0 modeler and time-travel replay on the Process Engine studio, an Agent × BPMS guardrails lab for banking and insurance teaching cases, and a Day-2 operations lab with version coexistence, load charts, Prometheus metrics and OTLP JSON. **Author: Daniel Yuanpeng Xu.**

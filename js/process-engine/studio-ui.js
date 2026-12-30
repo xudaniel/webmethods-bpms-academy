@@ -1,5 +1,5 @@
 // Modeler, time-travel replay and share-link UI for engine.html. Teaching simulation, not IBM software.
-import { PALETTE, emptyModel, fromDefinition, toDefinition, addNode, moveNode, connect, updateNode, updateFlow, removeItem, validateModel, ensureLayout } from "./modeler.js";
+import { PALETTE, emptyModel, fromDefinition, toDefinition, addNode, moveNode, connect, updateNode, updateFlow, removeItem, validateModel, ensureLayout, scopeGraph, findNode } from "./modeler.js";
 import { replayAt, replayDiff } from "./replay.js";
 import { hashFor, readShareHash, shareUrl } from "./share.js";
 import { importBpmnXml, exportBpmnXml } from "./bpmn.js";
@@ -27,6 +27,7 @@ function svgPoint(svg, event) {
 export function createStudioUi(hooks) {
   let model = fromDefinition(templates[0]);
   let selected = null;
+  let scopeId = null;
   let connectFrom = null;
   let drag = null;
   let playTimer = null;
@@ -58,10 +59,11 @@ export function createStudioUi(hooks) {
     const box = $(targetId);
     if (!box) return;
     ensureLayout(model);
-    const nodes = (model.nodes || []).concat(model.boundaryEvents || []);
+    const graph = targetId === "pe-modeler" ? scopeGraph(model, scopeId) : { nodes: model.nodes || [], flows: model.flows || [] };
+    const nodes = (graph.nodes || []).concat(targetId === "pe-modeler" && !scopeId ? (model.boundaryEvents || []) : []);
     const w = Math.max(320, box.clientWidth || 640);
     const h = 280;
-    const lines = (model.flows || []).map((f) => {
+    const lines = (graph.flows || []).map((f) => {
       const a = model.layout[f.from], b = model.layout[f.to];
       if (!a || !b) return "";
       const sel = selected === f.id ? " sel" : "";
@@ -74,18 +76,22 @@ export function createStudioUi(hooks) {
     box.innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img">${lines}${rects}</svg>`;
   }
 
+  function knownIds() {
+    return templates.map((t) => t.id).concat([model.id]);
+  }
+
   function renderIssues() {
-    const issues = validateModel(model);
+    const issues = validateModel(model, knownIds());
     $("pe-issues").innerHTML = issues.length
-      ? issues.map((d) => `<button type="button" class="lab-choice bad" data-issue="${d.nodeId || d.flowId || ""}">${d.code}: ${d.message}</button>`).join("")
+      ? issues.map((d) => `<button type="button" class="lab-choice ${d.severity === "warning" ? "" : "bad"}" data-issue="${d.nodeId || d.flowId || ""}">${d.code}: ${d.message}</button>`).join("")
       : `<p class="lab-status ok">${L("Model is structurally valid.", "模型结构有效。")}</p>`;
   }
 
   function fillInspector() {
     const box = $("pe-inspect");
     if (!selected) { box.innerHTML = `<p class="lab-empty">${L("Select a node or flow.", "请选择节点或连线。")}</p>`; return; }
-    const node = model.nodes.find((n) => n.id === selected) || model.boundaryEvents.find((b) => b.id === selected);
-    const flow = model.flows.find((f) => f.id === selected);
+    const node = findNode(model, selected);
+    const flow = (scopeGraph(model, scopeId).flows || []).find((f) => f.id === selected) || model.flows.find((f) => f.id === selected);
     if (flow) {
       box.innerHTML = `<label>${L("Condition", "条件")}<input id="insp-cond" value="${flow.condition || ""}"></label>
         <label><input id="insp-def" type="checkbox" ${flow.default ? "checked" : ""}> ${L("Default", "默认")}</label>
@@ -99,7 +105,14 @@ export function createStudioUi(hooks) {
       <label>SLA / timer <input id="insp-sla" value="${node.sla || node.duration || ""}"></label>
       <label>${L("Retry count", "重试次数")}<input id="insp-retry" type="number" value="${(node.retry && node.retry.max) || 0}"></label>
       <label>${L("Error boundary target", "错误边界目标")}<input id="insp-err" value="${node.to || ""}"></label>
+      <label>${L("Called model", "被调用模型")}<input id="insp-call" value="${node.calledElement || ""}"></label>
+      <label>${L("Loop condition", "循环条件")}<input id="insp-loop" value="${(node.loop && node.loop.condition) || ""}"></label>
+      <label>${L("Maximum iterations", "最大迭代")}<input id="insp-max" type="number" value="${(node.loop && node.loop.max) || ""}"></label>
+      <label>${L("Overflow target", "超限目标")}<input id="insp-over" value="${(node.loop && node.loop.exceededTo) || ""}"></label>
+      <label>${L("Join timeout", "合流超时")}<input id="insp-join" value="${node.joinTimeout || ""}"></label>
       <button class="btn" type="button" id="insp-save">${L("Save", "保存")}</button>
+      ${node.type === "subProcess" ? `<button class="btn secondary" type="button" id="insp-open">${L("Open subprocess", "打开子流程")}</button>` : ""}
+      ${scopeId ? `<button class="btn secondary" type="button" id="insp-up">${L("Back to parent", "返回父流程")}</button>` : ""}
       <button class="btn secondary" type="button" id="insp-del">${L("Remove", "删除")}</button>`;
   }
 
@@ -131,6 +144,15 @@ export function createStudioUi(hooks) {
     }
     if ($("insp-retry")) patch.retry = { max: Number($("insp-retry").value) || 0, backoffMs: 10 };
     if ($("insp-err") && $("insp-err").value) patch.to = $("insp-err").value;
+    if ($("insp-call") && $("insp-call").value) patch.calledElement = $("insp-call").value;
+    if ($("insp-loop") && $("insp-loop").value) {
+      patch.loop = {
+        condition: $("insp-loop").value,
+        max: Number($("insp-max") && $("insp-max").value) || 0,
+        exceededTo: ($("insp-over") && $("insp-over").value) || undefined
+      };
+    }
+    if ($("insp-join") && $("insp-join").value) patch.joinTimeout = $("insp-join").value;
     model = updateNode(model, selected, patch);
     if (patch.id) selected = patch.id;
     renderModeler();
@@ -144,7 +166,7 @@ export function createStudioUi(hooks) {
       if (!g) { selected = null; fillInspector(); return; }
       const id = g.dataset.id;
       if (connectFrom && connectFrom !== id) {
-        model = connect(model, connectFrom, id);
+        model = connect(model, connectFrom, id, null, scopeId);
         connectFrom = null;
         selected = id;
         renderModeler();
@@ -196,7 +218,7 @@ export function createStudioUi(hooks) {
   }
 
   async function deployAndRun() {
-    const issues = validateModel(model);
+    const issues = validateModel(model, knownIds()).filter((d) => d.severity !== "warning");
     if (issues.length) { toast(issues[0].message, true); return; }
     const def = toDefinition(model);
     const client = hooks.client();
@@ -220,7 +242,7 @@ export function createStudioUi(hooks) {
     $("pe-palette").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-add]");
       if (!btn) return;
-      const added = addNode(model, btn.dataset.add);
+      const added = addNode(model, btn.dataset.add, null, scopeId);
       model = added.model;
       selected = added.id;
       renderModeler();
@@ -231,6 +253,13 @@ export function createStudioUi(hooks) {
     });
     $("pe-inspect").addEventListener("click", (e) => {
       if (e.target.id === "insp-save") applyInspector();
+      if (e.target.id === "insp-open" && selected) {
+        const node = findNode(model, selected);
+        scopeId = (node && (node.subProcessId || node.id)) || selected;
+        selected = null;
+        renderModeler();
+      }
+      if (e.target.id === "insp-up") { scopeId = null; selected = null; renderModeler(); }
       if (e.target.id === "insp-del" && selected) { model = removeItem(model, selected); selected = null; renderModeler(); }
     });
     $("pe-issues").addEventListener("click", (e) => {
@@ -285,7 +314,7 @@ export function createStudioUi(hooks) {
   }
 
   function syncFromDefinition(def) {
-    if (def) model = fromDefinition(def);
+    if (def) { model = fromDefinition(def); scopeId = null; }
   }
 
   bind();
