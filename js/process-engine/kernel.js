@@ -147,6 +147,16 @@ export function createKernel(runtime) {
 
   async function arriveJoin(inst, token, node, g) {
     const ins = incoming(g, node.id);
+    if (node.type === NODE.AND) {
+      const failed = (await store.listTokens(inst.id)).filter((t) => t.status === TOK.FAILED);
+      if (ins.some((f) => failed.some((t) => t.nodeId === f.from))) {
+        token.status = TOK.WAITING;
+        token.wait = { type: "join", nodeId: node.id };
+        await store.putToken(token);
+        await markUnsatisfiedJoin(inst, node.id);
+        return;
+      }
+    }
     token.status = TOK.WAITING;
     token.wait = { type: "join", nodeId: node.id };
     await store.putToken(token);
@@ -158,9 +168,64 @@ export function createKernel(runtime) {
     }
     if (node.type === NODE.AND) needed = ins.length;
     if (waiting.length >= needed) {
+      await clearJoinTimers(inst, node.id);
       for (const w of waiting) await completeToken(w);
       const next = await newToken(inst, node.id, { scopeId: token.scopeId, joined: true });
       await leave(inst, next, node, g);
+      return;
+    }
+    if (node.type === NODE.AND && node.joinTimeout) await armJoinTimeout(inst, token, node);
+  }
+
+  async function armJoinTimeout(inst, token, node) {
+    const timers = await store.listTimers();
+    if (timers.some((t) => t.kind === "join" && t.instanceId === inst.id && t.nodeId === node.id)) return;
+    await store.putTimer({
+      id: uid(store.seq(), "tmr"),
+      instanceId: inst.id,
+      tokenId: token.id,
+      nodeId: node.id,
+      due: resolveDue({ duration: node.joinTimeout }, clock.now()),
+      kind: "join",
+      interrupting: true
+    });
+  }
+
+  async function clearJoinTimers(inst, nodeId) {
+    const timers = await store.listTimers();
+    for (const t of timers) {
+      if (t.instanceId === inst.id && t.kind === "join" && t.nodeId === nodeId) await store.deleteTimer(t.id);
+    }
+  }
+
+  async function markUnsatisfiedJoin(inst, nodeId) {
+    const tokens = await store.listTokens(inst.id);
+    const waiting = tokens.filter((t) => t.nodeId === nodeId && t.wait && t.wait.type === "join");
+    for (const w of waiting) {
+      w.status = TOK.FAILED;
+      w.error = "Unsatisfied Join";
+      w.wait = null;
+      await store.putToken(w);
+    }
+    inst.pipeline.unsatisfiedJoin = nodeId;
+    inst.status = INST.FAILED;
+    inst.error = "Unsatisfied Join at " + nodeId;
+    await audit(inst.id, null, nodeId, "UnsatisfiedJoin", { nodeId });
+    await clearJoinTimers(inst, nodeId);
+  }
+
+  async function checkDeadJoins(inst, def) {
+    const g = graph(def);
+    const tokens = await store.listTokens(inst.id);
+    const failed = tokens.filter((t) => t.status === TOK.FAILED);
+    if (!failed.length) return;
+    for (const node of Object.values(g.nodes)) {
+      if (node.type !== NODE.AND) continue;
+      const waiting = tokens.filter((t) => t.nodeId === node.id && t.wait && t.wait.type === "join");
+      if (!waiting.length) continue;
+      const ins = incoming(g, node.id);
+      const dead = ins.some((f) => failed.some((t) => t.nodeId === f.from || t.nodeId === node.id));
+      if (dead) await markUnsatisfiedJoin(inst, node.id);
     }
   }
 
@@ -242,10 +307,10 @@ export function createKernel(runtime) {
       }
     }
     await failToken(token, err.message);
-    inst.status = INST.FAILED;
     inst.error = err.message;
     inst.failedNode = node.id;
     await compensate(inst, def);
+    await checkDeadJoins(inst, def);
     return false;
   }
 
@@ -436,10 +501,18 @@ export function createKernel(runtime) {
       if (node.loop) {
         token.loopCount = (token.loopCount || 0) + 1;
         const max = node.loop.max || 100;
-        if (token.loopCount < max && evaluateBool(node.loop.condition, { pipeline: inst.pipeline })) {
+        const again = evaluateBool(node.loop.condition, { pipeline: inst.pipeline });
+        if (token.loopCount < max && again) {
           await store.putToken(token);
           await audit(inst.id, token.id, node.id, "Loop", { count: token.loopCount });
           return;
+        }
+        if (again && token.loopCount >= max) {
+          await audit(inst.id, token.id, node.id, "IterationsExceeded", { count: token.loopCount, max });
+          if (node.loop.exceededTo) {
+            await moveToken(token, node.loop.exceededTo);
+            return;
+          }
         }
       }
       await leave(inst, token, node, g);
@@ -513,10 +586,11 @@ export function createKernel(runtime) {
   }
 
   async function finishScope(inst, token, def) {
-    const parent = token.parentTokenId ? await store.getToken(token.parentTokenId) : null;
     const tokens = await store.listTokens(inst.id);
     const live = tokens.filter((t) => t.scopeId === token.scopeId && (t.status === TOK.ACTIVE || t.status === TOK.WAITING));
     if (live.length) return;
+    const parent = tokens.find((t) => t.wait && t.wait.type === "subprocess" && t.wait.scope === token.scopeId)
+      || (token.parentTokenId ? await store.getToken(token.parentTokenId) : null);
     if (parent && parent.wait && parent.wait.type === "subprocess") {
       const g = graph(def);
       const node = g.nodes[parent.nodeId];
@@ -590,6 +664,12 @@ export function createKernel(runtime) {
         }
       }
       await leave(inst, token, node, g);
+      await checkpoint(inst);
+      return;
+    }
+    if (timer.kind === "join") {
+      const waiting = (await store.listTokens(inst.id)).filter((t) => t.nodeId === timer.nodeId && t.wait && t.wait.type === "join");
+      if (waiting.length) await markUnsatisfiedJoin(inst, timer.nodeId);
       await checkpoint(inst);
       return;
     }

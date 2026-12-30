@@ -19,6 +19,12 @@ let currentDef = templates[0];
 let currentInst = null;
 let snapshot = null;
 let studio = null;
+let connecting = null;
+
+async function ready() {
+  if (connecting) await connecting;
+  if (!client) throw new Error("engine is not connected");
+}
 
 function labelOf(node) {
   if (!node) return "";
@@ -120,6 +126,7 @@ function fillTemplates() {
 fillTemplates();
 $("pe-mode").addEventListener("change", () => connect($("pe-mode").value).catch((e) => toast(e.message, true)));
 $("pe-load").addEventListener("click", async () => {
+  await ready();
   const id = $("pe-template").value;
   currentDef = templates.find((t) => t.id === id) || templates[0];
   await client.deploy({ definition: currentDef });
@@ -144,6 +151,7 @@ $("pe-import").addEventListener("change", async (e) => {
   await refresh();
 });
 $("pe-start").addEventListener("click", async () => {
+  await ready();
   $("pe-corr").value = $("pe-order").value;
   const started = await client.start(currentDef.id, {
     orderId: $("pe-order").value,
@@ -217,5 +225,5 @@ studio = createStudioUi({
   setDefinition: (d) => { currentDef = d; },
   setInstance: (i) => { currentInst = i; }
 });
-connect("local").catch((e) => toast(e.message, true));
+connecting = connect("local").catch((e) => toast(e.message, true));
 window.PE_APP = { refresh, client: () => client, studio: () => studio };

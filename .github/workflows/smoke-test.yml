@@ -77,6 +77,8 @@ jobs:
         run: python tests/engine_play.py
       - name: Test the visual modeler and time-travel replay
         run: node tests/modeler_replay.test.mjs
+      - name: Test process-design modeler and kernel paths
+        run: node tests/process_design.test.mjs
       - name: Test the Agent × BPMS guardrail adapter
         run: node tests/agent_step.test.mjs
       - name: Test the Day-2 operations lab

@@ -42,7 +42,7 @@ ZH.page = Object.assign(ZH.page || {}, {
   "pe.dlq.replay": "重放第一条死信",
   "pe.inbox.h": "人工任务收件箱",
   "pe.mod.h": "可视化 BPMN 2.0 建模器",
-  "pe.mod.p": "添加节点、拖动位置、连接顺序流，再把模型部署进实时内核。这是教学模拟，不是 IBM 软件。",
+  "pe.mod.p": "添加节点、拖动位置、连接顺序流，再把模型部署进实时内核。包容网关、子流程、调用活动、循环和合流超时走同一套内核。引用：process-design.01、process-design.02、process-design.06、process-design.08、process-design.09。这是教学模拟，不是 IBM 软件。",
   "pe.connect": "连接所选节点",
   "pe.deployrun": "部署并运行",
   "pe.share": "复制分享链接",

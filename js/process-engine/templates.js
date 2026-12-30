@@ -108,12 +108,19 @@ export const subprocessLab = {
       id: "inner",
       nodes: [
         { id: "innerStart", type: "startEvent", scope: "inner" },
-        { id: "innerEcho", type: "serviceTask", service: "echo", scope: "inner" },
+        { id: "innerSplit", type: "parallelGateway", scope: "inner" },
+        { id: "innerA", type: "serviceTask", service: "echo", scope: "inner" },
+        { id: "innerB", type: "serviceTask", service: "echo", scope: "inner" },
+        { id: "innerJoin", type: "parallelGateway", scope: "inner", joinTimeout: "PT30S" },
         { id: "innerEnd", type: "endEvent", scope: "inner" }
       ],
       flows: [
-        { id: "if1", from: "innerStart", to: "innerEcho" },
-        { id: "if2", from: "innerEcho", to: "innerEnd" }
+        { id: "if1", from: "innerStart", to: "innerSplit" },
+        { id: "if2", from: "innerSplit", to: "innerA" },
+        { id: "if3", from: "innerSplit", to: "innerB" },
+        { id: "if4", from: "innerA", to: "innerJoin" },
+        { id: "if5", from: "innerB", to: "innerJoin" },
+        { id: "if6", from: "innerJoin", to: "innerEnd" }
       ]
     }
   ]
@@ -194,4 +201,41 @@ export const retryLab = {
   ]
 };
 
-export const templates = [orderToCash, gatewayLab, subprocessLab, creditCheck, loopLab, eventLab, retryLab];
+export const retryOverflow = {
+  id: "RetryOverflow",
+  name: bilingual("Loop overflow to a person", "循环超限转人工"),
+  nodes: [
+    { id: "start", type: "startEvent", name: bilingual("Start", "开始") },
+    { id: "retry", type: "serviceTask", service: "increment", loop: { condition: "pipeline.n < 100", max: 3, exceededTo: "review" }, name: bilingual("Retry", "重试") },
+    { id: "review", type: "userTask", role: "Managers", sla: "PT8H", name: bilingual("Review overflow", "复核超限") },
+    { id: "end", type: "endEvent", name: bilingual("End", "结束") }
+  ],
+  flows: [
+    { id: "f1", from: "start", to: "retry" },
+    { id: "f2", from: "retry", to: "end" },
+    { id: "f3", from: "review", to: "end" }
+  ]
+};
+
+export const joinTimeoutLab = {
+  id: "JoinTimeoutLab",
+  name: bilingual("AND join timeout", "AND 合流超时"),
+  nodes: [
+    { id: "start", type: "startEvent" },
+    { id: "split", type: "parallelGateway" },
+    { id: "fast", type: "serviceTask", service: "echo" },
+    { id: "slow", type: "intermediateCatchEvent", event: "timer", duration: "PT30S" },
+    { id: "join", type: "parallelGateway", joinTimeout: "PT5S" },
+    { id: "end", type: "endEvent" }
+  ],
+  flows: [
+    { id: "f1", from: "start", to: "split" },
+    { id: "f2", from: "split", to: "fast" },
+    { id: "f3", from: "split", to: "slow" },
+    { id: "f4", from: "fast", to: "join" },
+    { id: "f5", from: "slow", to: "join" },
+    { id: "f6", from: "join", to: "end" }
+  ]
+};
+
+export const templates = [orderToCash, gatewayLab, subprocessLab, creditCheck, loopLab, eventLab, retryLab, retryOverflow, joinTimeoutLab];
